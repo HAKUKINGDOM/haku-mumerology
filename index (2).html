@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>俺様ハクの数秘術</title>
+<style>
+:root{--bg:#fffaf3;--fg:#2b2118;--card:#fff;--line:#e6d8c3;--accent:#c9772b;--ok:#1f7a3d;--ng:#b3261e;--mute:#7a6a58;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1812;--fg:#f3e9da;--card:#2a231a;--line:#463b2c;--accent:#e8a05a;--ok:#6fd08b;--ng:#ff8a80;--mute:#b5a58f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Hiragino Sans","Meiryo",sans-serif;line-height:1.7;padding:16px}
+main{max-width:640px;margin:0 auto}
+h1{font-size:1.3rem;margin:.2em 0}
+h2{font-size:1.1rem;margin:0 0 .4em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mute)}
+input{font-size:1.1rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:5.5em}
+input.y{width:6.5em}
+button{font-size:1rem;padding:9px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+button.sub{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:4px 10px;font-size:.85rem}
+.master{display:inline-block;font-size:.75rem;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;vertical-align:middle;margin-left:6px}
+.step{font-family:ui-monospace,Consolas,monospace;font-size:.92rem;margin:.1em 0;word-break:break-all}
+.err{color:var(--ng);font-weight:700}
+.mute{color:var(--mute);font-size:.85rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+.ok{color:var(--ok);font-weight:700}.ng{color:var(--ng);font-weight:700}
+.head{text-align:center;font-weight:700;font-size:1.05rem;margin:18px 0 8px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.trio .t{background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center;padding:10px 4px}
+.trio .tn{font-size:2rem;font-weight:700;color:var(--accent);line-height:1.2}
+.trio .tl{font-size:.75rem;color:var(--mute)}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.rc .top{display:flex;align-items:center;gap:14px}
+.rc .circle{flex:none;width:76px;height:76px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:700}
+.rc .ttl{font-size:1.1rem;font-weight:700;line-height:1.4}
+.rc .sub{font-size:.8rem;color:var(--mute)}
+.rc .exp{margin:.7em 0 .3em;font-size:.95rem}
+.rc details{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.rc summary,.mon summary{cursor:pointer;color:var(--accent);font-size:.9rem}
+.mnote{margin-top:6px;font-size:.85rem;color:var(--mute)}
+details.card>summary{font-weight:700}
+.sec{margin:.6em 0}.sec b{display:block;font-size:.85rem;color:var(--accent)}
+.msg{background:var(--bg);border-left:4px solid var(--accent);padding:6px 10px;border-radius:6px;margin-top:8px}
+.todo{color:var(--mute);font-size:.85rem;border:1px dashed var(--line);border-radius:8px;padding:8px;margin:8px 0}
+.mon{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.mon summary{font-weight:700;color:var(--fg);font-size:1rem}
+.mon .n{color:var(--accent);font-size:1.2rem;margin:0 6px}
+.hero{margin:0 auto 12px;max-width:480px}.hero img{display:block;width:100%;height:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#printdoc{display:none}
+#printbtn{display:none;margin:10px 0}
+@media print{
+@page{size:A4;margin:0}
+html,body{margin:0;padding:0;height:auto;background:#fffaf0;color:#3a2a14;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:none;margin:0;padding:0}
+main>*{display:none!important}
+main>#printdoc{display:block!important}
+.pp{box-sizing:border-box;width:100%;height:127.00vw;margin:0 auto;padding:3.100vw 4.871vw 3.100vw;overflow:hidden;background:#fffaf0;border:0.266vw solid #c9a24a;border-radius:1.329vw;position:relative;break-inside:avoid;page-break-inside:avoid;font-size:1.469vw;line-height:1.5;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Hiragino Sans","Meiryo",serif}
+.pp+.pp{break-before:page;page-break-before:always}
+.pp *{box-sizing:border-box}
+.pp b{font-weight:700}
+.ph{display:flex;gap:3.100vw;align-items:center;margin-bottom:1.107vw}
+.ph img{width:15.057vw;height:15.057vw;flex:none;display:block}
+.pt{flex:1;text-align:center}
+.pk{font-size:1.737vw;letter-spacing:.2em;color:#8a6414}
+.pn{font-size:3.158vw;font-weight:700;color:#5b3a0c;line-height:1.3;margin:0.443vw 0}
+.pd{font-size:1.816vw;margin-bottom:1.107vw}
+.chips{display:flex;gap:1.107vw;justify-content:center}
+.chips span{border:0.133vw solid #c9a24a;border-radius:0.886vw;padding:0.443vw 1.329vw;background:#fff3d6;font-size:1.342vw;line-height:1.3;text-align:center}
+.chips span b{display:block;font-size:2.527vw;color:#8a5a0a}
+h3.bar{margin:0 0 0.886vw;padding:0.443vw 1.329vw;background:#c9a24a;color:#fff;font-size:1.658vw;border-radius:0.664vw;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.550vw;margin-bottom:1.107vw}
+.cd{border:0.133vw solid #d9bd7a;border-radius:0.886vw;padding:1.107vw 1.329vw;background:#fffdf7;overflow:hidden}
+.cd .ct{display:flex;align-items:center;gap:1.107vw;margin-bottom:0.664vw}
+.cd .cb{flex:none;width:4.871vw;height:4.871vw;border-radius:50%;background:#c9a24a;color:#fff;font-size:2.369vw;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cd .ctt{font-weight:700;font-size:1.548vw;line-height:1.35;color:#5b3a0c}
+.cd .cs{font-size:1.184vw;color:#8a7650;line-height:1.35}
+.pp p{margin:0 0 0.620vw}
+.pp p b{display:block;font-size:1.295vw;color:#a1720f;margin-bottom:0.089vw}
+.yr{display:grid;grid-template-columns:1fr 1fr;gap:0 2.214vw;border:0.133vw solid #d9bd7a;border-radius:0.886vw;padding:1.107vw 1.329vw;background:#fffdf7}
+.yr .yh{grid-column:1/3;display:flex;gap:1.329vw;align-items:center;margin-bottom:0.664vw}
+.yr .msg2,.mc .msg2{grid-column:1/3;background:#fff3d6;border-left:0.531vw solid #c9a24a;padding:0.664vw 1.107vw;border-radius:0.443vw;margin-top:0.221vw}
+.mh{text-align:center;font-size:1.737vw;font-weight:700;color:#5b3a0c;margin:0 0 1.329vw;padding-bottom:0.664vw;border-bottom:0.177vw solid #c9a24a}
+.mg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:1.550vw;height:111.34vw}
+.mc{border:0.133vw solid #d9bd7a;border-radius:0.886vw;padding:1.019vw 1.329vw;background:#fffdf7;overflow:hidden;break-inside:avoid}
+.mc .mt{display:flex;align-items:center;gap:1.107vw;margin-bottom:0.443vw}
+.mc .mn{font-size:1.895vw;font-weight:700;color:#5b3a0c}
+.mc .mb{width:3.764vw;height:3.764vw;border-radius:50%;background:#c9a24a;color:#fff;font-size:1.895vw;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mc .mk{font-size:1.153vw;color:#8a7650;margin-left:auto}
+.mc .mth{font-weight:700;font-size:1.469vw;color:#7a540c;margin-bottom:0.443vw;line-height:1.4}
+.mc .msg2{margin-top:0.354vw;padding:0.531vw 0.886vw}
+.ft{position:absolute;left:0;right:0;bottom:1.329vw;text-align:center;font-size:1.184vw;color:#8a7650}
+}
+</style>
+</head>
+<body>
+<main>
+<figure class="hero"><img src="hakusama-main.png" width="1254" height="1254" alt="王冠とマントをまとった茶白猫のハク様。「俺様ハクの数秘術」の看板と水晶玉" decoding="async"></figure>
+<div id="printdoc"></div>
+<h1 class="sr">俺様ハクの数秘術</h1>
+<p class="mute noprint">生年月日を入れると、運命数・誕生日数・今年の運勢と12か月の流れが出ます。</p>
+
+<div class="card noprint">
+  <h2>生年月日を入れてください</h2>
+  <div class="row">
+    <label>年<input id="y" class="y" type="number" inputmode="numeric" placeholder="1990"></label>
+    <label>月<input id="m" type="number" inputmode="numeric" placeholder="5"></label>
+    <label>日<input id="d" type="number" inputmode="numeric" placeholder="20"></label>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <label>運勢を見る年（初期値は今年）<input id="py" class="y" type="number" inputmode="numeric"></label>
+    <button id="go">計算する</button>
+  </div>
+  <p id="msg" class="err"></p>
+</div>
+
+<div id="result"></div>
+<button id="printbtn" class="noprint">年間運勢と12か月をPDFで保存</button>
+<p id="pdfhint" class="mute noprint"></p>
+<details id="pdfhelp" class="mute noprint" style="display:none;margin:6px 0">
+  <summary>PDFの保存方法（スマホ・パソコン）</summary>
+  <p><b>パソコン（Chrome・Edge）</b>：印刷画面の「送信先」を「PDFに保存」にし、用紙「A4」、余白「なし」、「背景のグラフィック」をオンにして保存します。</p>
+  <p><b>iPhone（Safari）</b>：印刷画面で、プレビューを2本指で広げて拡大 → 左下または右上の共有ボタン →「ファイルに保存」。</p>
+  <p><b>Android（Chrome）</b>：印刷画面の「プリンタ」を「PDFに保存」にして、下の保存ボタンを押します。</p>
+  <p>LINE・Instagramなどアプリ内の画面では保存できないことがあります。SafariやChromeで開き直してください。</p>
+</details>
+
+<details class="card noprint"><summary>開発用：計算テスト</summary>
+  <p class="mute">手計算で出した「正解」と、プログラムの答えを自動で見比べます。✕ が出たら計算にミスがあります。</p>
+  <button id="runTests">全テストを実行</button>
+  <p id="summary" style="font-weight:700"></p>
+  <div class="scroll"><table>
+    <thead><tr><th>メモ</th><th>生年月日 / 対象年</th><th>正解 運/誕/年</th><th>結果 運/誕/年</th><th>判定</th><th></th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table></div>
+</details>
+</main>
+
+<script>
+const MASTER = [11, 22, 33];
+
+/* ===== 解説データ（ここだけ直せば文章が変わります） =====
+   運命数（12種）・誕生日数（11種）：n=題名 k=キーワード p=基本的な性格 t=才能 s=得意なこと w=注意点 a=テーマとアドバイス
+   形：LIFE[数字] = {n:"題名", p:"基本的な性格", t:"才能", s:"得意なこと", w:"注意点", a:"テーマとアドバイス"} */
+const LIFE = {
+1:{n:"先頭を歩く孤高の王",k:"始動・独立",p:"「自分の道は自分で決める」。それが運命数1の流儀じゃ。誰かの足跡をなぞるより、まだ誰も踏んでおらぬ新雪に、最初の一歩をつけたい。負けず嫌いで、決めたら動きが早い。堂々とした態度の奥には「ちゃんとやれておるかのう」という繊細さも潜んでおるが、俺様にはお見通しじゃ。",t:"ゼロから物事を始める力じゃ。みなが立ち止まる場面で「こっちじゃ」と言える決断力は、王の素質そのものじゃぞ。",s:"新しい企画の立ち上げ、方針を決めること、前例のない場所での一番乗り。独自のやり方を貫くことも得意じゃ。",w:"「俺様がやったほうが早い」は便利な言葉じゃが、使いすぎると、気づけば周りに誰もおらぬ、ということになりかねん。頼ることは弱さではなく、王の大事な仕事じゃ。",a:"先頭に立つだけでなく、「ついていきたい」と思われる王になることが課題じゃ。強さを見せる日と、肉球の力を抜く日の両方を持つがよい。"},
+2:{n:"そっと寄り添う名参謀",k:"調和・共感",p:"場の空気や相手の気持ちを感じ取る感度の高さが、運命数2の持ち味じゃ。争うより、みなが心地よくいられる形を探したがる。ひなたで喉を鳴らすような穏やかさがある一方、ひげ（アンテナ）が繊細な分、傷つきやすい面もあるのう。",t:"人と人のあいだに入り、ほどよくつなぎ、場をやわらげる力じゃ。目立たぬが、国になくてはならぬ才能じゃぞ。",s:"聞き役、サポート役、橋渡し。誰かの「言葉にならぬ気持ち」をくみ取ること。二人三脚で進める仕事も向いておる。",w:"相手に合わせすぎて、自分の本音を後回しにしがちじゃ。「どちらでもいいよ」が口ぐせになっておらぬか？ 飲み込んだ言葉が重なると、ある日ふいに爪が出るぞ。",a:"自分の気持ちも、れっきとした「意見」じゃ。そっと出して構わぬ。寄り添う優しさは、自分自身にも向けてやるがよい。"},
+3:{n:"陽だまりをつくる表現者",k:"表現・楽しさ",p:"運命数3がそこにいるだけで、場がぱっと明るくなる。好奇心いっぱいで遊び心があり、おしゃべりも楽しい。猫じゃらしを見つけた子猫のように、面白いものには全力で飛びつくのじゃ。その明るさの裏で、気分の波に振り回される日もあるがのう。",t:"思ったことを、言葉や形にして届ける力じゃ。その一言で、人は笑い、肩の力が抜ける。これは立派な魔法じゃぞ。",s:"話す、書く、描く、盛り上げる。アイデアを出すことや、人を楽しませること。ひらめきを形にする場面で輝くのじゃ。",w:"あれもこれも気になって、仕上げる前に次へ飛びつきがちじゃ。それと、本当に大事な気持ちを冗談でごまかすクセはないか？ 笑いの陰に本音をしまいこむでないぞ。",a:"楽しむことを、真剣にやるのじゃ。そなたが楽しそうにしておること自体が、周りへの贈り物になる。堂々と陽だまりの真ん中に座るがよい。"},
+4:{n:"コツコツ積み上げる城の石工",k:"土台・継続",p:"運命数4は、安心を生む人じゃ。約束を守り、段取りを整え、一歩ずつ確かめて進む。派手さはなくとも、いるだけで「ここは大丈夫じゃ」と思わせる。猫でいえば、日当たりも風通しも知り尽くした、特等席の主じゃな。",t:"物事を形にし、積み上げて続ける力じゃ。才能とは、ひらめきだけではない。続けられることも、れっきとした才能じゃぞ。",s:"計画を立てること、仕組みを整えること、細かい確認、責任をもって最後までやり抜くこと。信頼を少しずつ積むのも得意じゃ。",w:"きちんとしすぎるあまり、予定外のことに固まりやすい。「こうあるべき」が強くなると、自分にも人にも厳しくなるぞ。休むのも仕事のうちじゃ。",a:"しっかりした土台の上で、少し遊んでみることじゃ。完璧でなくとも、城は立つ。たまには屋根の上で昼寝をしてみるがよい。"},
+5:{n:"どこへでも跳ぶ自由な冒険猫",k:"自由・変化",p:"同じ場所に長くいると、しっぽがそわそわしてくる。それが運命数5じゃ。新しい風が好きで、順応も早く、どこへ行っても馴染める。塀から塀へひらりと渡るような身軽さで、退屈な日常を面白い日常に変えてしまうのう。",t:"変化を恐れず、むしろ楽しめる力じゃ。状況が変わっても軽やかに着地できるのは、猫に負けぬ身のこなしじゃぞ。",s:"新しい環境になじむこと、人と出会うこと、情報を集めて発信すること。臨機応変な対応や、いろいろな経験を結びつけること。",w:"自由を求めるあまり、飽きっぽくなったり、約束が軽くなったりしがちじゃ。あちこち跳ぶうちに、足元に何も残らぬと寂しいぞ。",a:"自由とは、好き放題のことではない。「自分で選んだ」と胸を張れることじゃ。冒険の途中で、ひとつだけ大事な拠点を持つと、いっそう軽やかに跳べるぞ。"},
+6:{n:"みんなを包むあたたかな守り手",k:"愛情・責任",p:"困っておる者を見ると放っておけない。それが運命数6の情の厚さじゃ。家族や仲間のために動くのが自然で、居場所を心地よく整えるのも上手い。子猫の毛づくろいをする母猫のごとく、世話を焼いてこそ落ち着くのじゃな。",t:"人を思いやり、支える力じゃ。美しいものや心地よいものを見分けるセンスも、あわせて持っておる。",s:"世話をすること、相談に乗ること、場を整えること。責任ある立場で人をまとめることや、バランスよく調整することも向いておる。",w:"頼られると断れぬうえ、「こんなにしてあげたのに」と思い始めたら、それは疲れておる合図じゃぞ。世話の焼きすぎで、相手が自分で育つ機会を奪うこともある。",a:"自分も、世話される側になってよいのじゃ。愛を配る者は、まず自分の器を満たすがよい。たまには俺様のように、ただ撫でられておれ。"},
+7:{n:"静かに真理を探る塔の賢者",k:"探究・内省",p:"物事の奥にある「なぜ」を知りたがる探求者、それが運命数7じゃ。ひとりの時間が好きで、考えごとをしておるときがいちばん落ち着く。窓辺からじっと外を眺める猫のように、一見ぼんやりして見えて、頭の中ではいろいろ回っておる。その観察眼は鋭いぞ。",t:"深く考え、本質を見抜く力じゃ。表面の情報に流されず、自分なりの答えにたどり着く。この分析力と直感は、立派な宝じゃぞ。",s:"調べること、分析、専門性を深めること。ひとつのことを突き詰める集中力も、静かに考えて答えを出すことも得意じゃ。",w:"考えすぎて動けなくなったり、「どうせ分かってもらえぬ」と心を閉ざしたりしがちじゃ。決めつける前に、少しだけ言葉にしてみよ。",a:"知ったことは、分かち合ってこそ光る。塔にこもるだけでなく、ときどき窓を開けて、考えを聞かせてやるのじゃ。聞きたい者は、案外おるぞ。"},
+8:{n:"力と責任を背負う玉座の実務家",k:"実現・成果",p:"目標を決めたらやり遂げる。現実を動かす実力者の数字が、運命数8じゃ。意志が強く、責任ある立場を任されることも多い。縄張りを見回る王のようにどっしり構えておるが、内心では「期待に応えねば」と思っておるのじゃろう。",t:"物事を形にして、成果へ導く力じゃ。人や資源をまとめ、大きな流れをつくる。いわば国をまとめる才覚じゃな。",s:"目標設定、マネジメント、交渉、計画を現実にすること。大きな仕事や責任を任されたときに、力を発揮するのじゃ。",w:"成果に全力で突っ込み、休むことを忘れがちじゃ。「結果が出なければ価値がない」と自分を測りだしたら要注意じゃぞ。力の使い方次第で、強引に見えることもある。",a:"力は、守りたいもののためにあるのじゃ。豊かさとは、手に入れた量だけでなく、分かち合える温かさでもある。玉座の背もたれに、たまにはもたれるがよい。"},
+9:{n:"広い心で見守る夕暮れの賢王",k:"共感・完結",p:"人の痛みがよく分かり、誰かのために何かしたいという気持ちが自然と湧いてくる。それが運命数9じゃ。理想が高く、視野も広い。夕暮れの窓辺から街じゅうを静かに見守る猫のような、大きな包容力があるのう。",t:"共感する力と、広い視野じゃ。立場の違う人々の気持ちを理解し、大きな視点で物事を見渡せる。人の心をほぐす力は、俺様も一目置いておるぞ。",s:"人の話を受け止めること、誰かを支える活動、ものごとを大きな視点でとらえること。芸術的な感性を活かすことにも向いておる。",w:"与えるばかりで、報われぬと感じて疲れてしまうことがある。それと、終わったことを手放すのが少し苦手じゃ。抱えた荷物は、時には下ろしてよいのじゃぞ。",a:"手放すことは、失うことではない。新しいものが入る場所をつくることじゃ。その優しさを、まず自分にも向けてやれ。すると、見える景色がもっとやわらかくなるぞ。"},
+11:{n:"夜の屋根で月を読む直感の預言者",k:"直感・ひらめき・感受性",p:"理屈より先に「分かってしまう」。それが運命数11じゃ。人の気持ちや場の空気を、ひげどころか全身で受け取ってしまう。夜の屋根の上で、月の満ち欠けにそっと耳を澄ます猫のような人じゃのう。理想が高く、ひらめきの強さは群を抜いておるが、そのぶん心も揺れやすい。",t:"目に見えぬものを感じ取る力と、それを人に伝えて灯りにする力じゃ。その一言で、迷っていた者が「それじゃ」と顔を上げる。これは、数ある数字の中でもなかなか稀な才能じゃぞ。",s:"直感を頼りにしたひらめきの発想、人の心に届く言葉や表現、悩んでいる人の背中をそっと押すこと。芸術、創作、カウンセリングのような分野とも相性がよい。",w:"受け取る力が強いぶん、人混みや人の感情に疲れやすいぞ。感じすぎて眠れぬ夜もあろう。理想と現実の差に落ち込み、「どうせ自分は」と殻にこもるのも、この数字の悪いクセじゃ。",a:"直感は、使い方次第で大きな灯りになる。ただし灯りも、油が切れれば消えてしまう。ひとりで静かに休む時間を、予定にきちんと入れておくがよい。迷ったら「2」の優しさに戻って、身近な人にそっと寄り添うところから始めるのじゃ。"},
+22:{n:"王国の設計図を引く大建築家",k:"構想の実現・現実化・スケール",p:"頭の中に、でっかい城が建っておる。それが運命数22じゃ。夢を語るだけで終わらず、「どうすれば実現できるか」まで考えられる、数字の中でも珍しい現実派の大物じゃのう。気づけば、周りの者が「この人についていけば何かできそうじゃ」と集まってくる。そんな不思議な求心力も持っておる。",t:"大きな理想を、計画と手順に落とし込んで形にする力じゃ。多くの人を巻き込み、長い時間をかけて、ひとつの大きなものを築き上げる。運命数4の堅実さを、王国の規模にまで広げたような才覚じゃぞ。",s:"大きなプロジェクトの設計、組織や仕組みづくり、人を束ねて目標へ導くこと。長期戦で粘り強く進めることも得意じゃ。",w:"スケールが大きいぶん、プレッシャーも大きい。「やるべきことが多すぎる」と固まってしまったり、完璧を求めて自分を追い込んだりしがちじゃ。ときには、構想が大きすぎて手がつけられず、何も動かぬまま終わることもあるぞ。",a:"どんな大きな城も、最初の一個の石からじゃ。まずは今日置ける石をひとつ置くがよい。できぬ日は、石を数えず、屋根の上で昼寝をするのじゃ。王が倒れては、城は建たぬぞ。"},
+33:{n:"縁側にみんなが集まる慈愛の守護者",k:"無条件の愛・癒し・奉仕",p:"気づけば、みなが寄ってくる。それが運命数33じゃ。縁側で丸くなっていると、町じゅうの猫が集まってくる、あの場所のような人じゃのう。見返りを求めずに与える優しさがあり、誰かの役に立てることが、そのまま喜びになる。数字の中でも、とりわけ愛の深い数じゃ。",t:"人を癒し、育て、励ます力じゃ。理屈でなく、ただそばにいるだけで、安心させてしまう。運命数6の面倒見のよさを、さらに広い範囲に届けるような愛情の持ち主じゃぞ。",s:"人を育てること、癒しや支えの仕事、困っている人のための活動。みなが安心して集まれる「場」をつくることも得意じゃ。",w:"優しさが大きいぶん、全員を救おうとして自分がくたくたになりがちじゃ。「自分が頑張れば」と抱え込み、気づけば自分の気持ちが置き去りになる。そして、他人の問題まで背負いこむクセにも気をつけるのじゃ。",a:"まず、自分に注ぐのじゃ。自分の器が満ちておれば、周りへの優しさも自然にあふれる。全員を救えずとも、そなたがそこにおることが、すでに誰かの救いになっておる。たまには、撫でられる側にも回るがよい。"}
+};
+const BIRTH = {
+1:{n:"一番乗りが日常の流儀",k:"先手・率直・自立",p:"会議でも飲み会でも、最初に口を開くのは誕生日数1の人じゃ。迷っておる時間がもったいなくて、思い立ったらもう動いておる。新しい箱を見つけたら、誰より先に入ってみる猫のようなものじゃな。さっぱりした物言いで、裏表がない。",t:"空気を読むより先に、まず行動する才能じゃ。誰かが動くのを待っておる場面で、ぽんと口火を切れる。この「最初の一声」は、周りにとって何よりの助けになるぞ。",s:"その場の判断、段取りの切り出し、自分で選んで進めること。ひとりで任された仕事を、さくさく片づけることも得意じゃ。",w:"率直さが、ときに「きつい」と受け取られることがある。悪気がなくとも、相手が心の準備をしておらぬこともあるぞ。結論を言う前に、ひと呼吸おくだけで印象はぐんと変わるのじゃ。",a:"先に動けるのは、もう立派な武器じゃ。あとは「ついてきておるか？」と、ときどき振り返ってやるだけでよい。待ってくれる王は、頼もしいものじゃぞ。"},
+2:{n:"気配りがにじむ膝のうえの名手",k:"気配り・協調・聞き上手",p:"誰かの声のトーンが少し変わっただけで、「何かあったかのう」と気づいてしまう。それが誕生日数2の日常じゃ。疲れた人の膝に、そっと乗ってくる猫のような存在で、特別なことをせずとも、そばにおると空気がやわらぐ。",t:"相手の気持ちに合わせて、ちょうどよい距離感をつくる才能じゃ。話の聞き方、うなずきのタイミング、言葉の選び方が、自然に身についておる。",s:"相談を受けること、場の雰囲気を整えること、二人以上のあいだの調整。誰かの陰でそっと支える仕事も得意じゃ。",w:"人の顔色を見すぎて、自分の「やりたい」が見えなくなることがあるぞ。頼まれごとも、つい引き受けてしまうじゃろう。断るのは冷たいことではない。長く優しくおるための工夫じゃ。",a:"気配りは、使うほど減る力でもある。ひとりでぼーっとする時間で、きちんと充電するのじゃ。その気遣いは、そなたが思うより、ずっと周りに届いておるぞ。"},
+3:{n:"口を開けば場が華やぐ陽気な語り部",k:"愛嬌・ユーモア・発信力",p:"何気ない雑談が、やけに楽しい。それが誕生日数3の持ち味じゃ。話しかけられると思わず返事をしてしまう猫のように、会話のテンポがよく、愛嬌がある。喜怒哀楽が顔に出やすく、そこがまた憎めぬのじゃのう。",t:"ありふれた出来事を、面白い話に変える才能じゃ。電車で見かけた小さな出来事でも、そなたが話せば笑い話になる。これは練習で身につくものではないぞ。",s:"雑談、盛り上げ役、文章や絵などでの表現。人前で話すことや、SNSで発信することも向いておる。",w:"思ったことをすぐ口に出して、「しまった」と思う場面があるかもしれぬ。また、機嫌が表情や態度に出やすいので、疲れておる日は周りに気づかれやすいぞ。",a:"そなたの「楽しい」は、人に伝染する力を持っておる。ただ、自分の中にしまっておきたい気持ちも、大事にしてやるがよい。話す日と、黙ってしっぽを揺らす日があってよいのじゃ。"},
+4:{n:"毎日の定位置を守る安定の番人",k:"きちんと・誠実・手堅さ",p:"決まった時間に起き、決まった場所に座り、決まったごはんを待つ。そういう「毎日の型」を大切にするのが誕生日数4じゃ。約束の時間には必ず来るし、言ったことは必ずやる。「あの人に頼めば間違いない」と言われるのは、まさにこの数字じゃのう。",t:"地道な作業を、ていねいに続ける才能じゃ。派手ではないが、周りが気づかぬ細かいところを、そっと整えておる。縁の下の力持ちとは、そなたのことじゃぞ。",s:"スケジュール管理、書類や持ち物の整理、手順を守った作業。同じことを正確にくり返すことも得意じゃ。",w:"急な予定変更や「ノリで決めよう」が少し苦手じゃ。融通がきかぬと言われると、ちょっとしょんぼりするじゃろう。それと、自分のやり方を人にも求めすぎぬよう、気をつけるのじゃ。",a:"きちんと続けられること自体が、すでに才能じゃ。ただ、たまには型を外して、気まぐれな寄り道を楽しんでみるがよい。意外な発見が、そなたの毎日を豊かにしてくれるぞ。"},
+5:{n:"気づけば別の部屋にいる好奇心の旅人",k:"好奇心・機転・身軽さ",p:"さっきまでここにいたはずが、気づけば別の部屋におる。誕生日数5は、そんな身軽さじゃ。興味のアンテナが広く、新しい話題や場所にすぐ飛びつく。人との距離の取り方も軽やかで、初対面でもすっと打ち解けるのう。",t:"急な変化にも「どれ、やってみるか」と対応できる機転じゃ。予定が崩れても、むしろ楽しんでしまう。この柔軟さは、周りの者にとって頼もしいぞ。",s:"臨機応変な対応、情報収集、人との出会い、ちょっとした冒険や旅。いくつかのことを同時に進めることも得意じゃ。",w:"同じことの繰り返しは、あくびが出てしまうじゃろう。気分が乗らぬと、約束や締め切りを後回しにしがちじゃ。また、あれこれ手を出して、持ち物が増えすぎることもあるぞ。",a:"好奇心は、そなたの大切な燃料じゃ。ただ、ときどき「これだけは続ける」と決めたものを、ひとつ持っておくがよい。身軽さに、少しの重みが加わると、旅はもっと味わい深くなるぞ。"},
+6:{n:"ぬくもりを分けてくれる湯たんぽ",k:"思いやり・世話好き・美意識",p:"差し入れ、気づかいの一言、さりげなく整えた部屋。誕生日数6は、そういう小さな優しさが自然に出る人じゃ。寒い日にふと寄ってくる、あったかい湯たんぽのような猫じゃのう。身近な人の様子が気になって仕方なく、つい世話を焼いてしまう。",t:"相手が「ほしい」と思う前に、必要なものに気づく才能じゃ。居心地のよい空間や、美しいものを見分ける目も、そなたの得意とするところじゃぞ。",s:"おもてなし、場を整えること、身近な人のサポート。料理や部屋づくり、色合わせなど、暮らしを心地よくする工夫も得意じゃ。",w:"人の頼みを断れず、自分の時間が減ってしまうことがあるぞ。また、よかれと思ってしたことが、相手には少し重いこともある。「気づいても、あえて待つ」という優しさも覚えておくのじゃ。",a:"そなたのぬくもりは、すでに周りに届いておる。次は、そのぬくもりで自分自身も温めてやるがよい。自分のための小さなごほうびを、ひとつ用意しておくのじゃ。"},
+7:{n:"暗がりからじっと見ている観察の名人",k:"観察・集中・独自の視点",p:"にぎやかな場でも、ふと気づくと少し離れたところから全体を眺めておる。それが誕生日数7じゃ。棚の上から部屋じゅうを見下ろす猫のように、人の言葉の裏や、細かな違和感をすっと拾う。口数は多くなくとも、言うときは的を射ておるのう。",t:"一人で深く集中する力と、独自の視点じゃ。みなが流してしまうことに「それは違うのでは」と気づく。この目は、そなたの大きな武器じゃぞ。",s:"調べもの、細かな分析、ひとり作業への没頭。ものごとの仕組みを理解することや、専門的な知識を身につけることも得意じゃ。",w:"人付き合いに、エネルギーを使いやすいぞ。誘いを断りたくなる日があっても、悪いことではない。ただ、何も言わぬままだと「何を考えておるか分からぬ」と思われがちじゃ。",a:"ひとりの時間は、そなたの大切な充電器じゃ。堂々と確保してよい。そのうえで、気づいたことを短くでも口にすれば、みなはそなたの視点を、きっと喜ぶぞ。"},
+8:{n:"いつの間にか仕切り役になる一番いい座布団の主",k:"段取り・統率・現実感覚",p:"グループでの食事会でも、気づけば「どこにする？」と決める役になっておる。それが誕生日数8じゃ。家のなかで一番いい座布団を、さらりと確保しておる猫のごとく、自然と中心的な立場に収まるのう。現実的で、損得やお金の感覚も確かじゃ。",t:"状況を見て、人や物事を動かす才能じゃ。誰が何をすれば全体がうまく回るか、直感で分かっておる。責任を引き受ける力も、人並み以上じゃぞ。",s:"段取りと配分、人への指示出し、数字やお金の管理。目標に向けて、必要なことを逆算して動くことも得意じゃ。",w:"「任せる」より「自分がやる」方が早く感じて、抱え込みがちじゃ。言い方がきつくなり、周りに圧を与えてしまう日もあるぞ。そなたの当たり前は、他の者にとって当たり前ではないのじゃ。",a:"仕切る力は、人を動かす力であり、人を守る力でもある。ときには、決める役を誰かに譲ってみよ。座布団の端に座るのも、悪くないものじゃぞ。"},
+9:{n:"そっと隣に座ってくれる心やさしい聞き役",k:"思いやり・包容力・感性",p:"誰かが落ち込んでいると、何も言わずに隣に来て、ただ一緒におる。それが誕生日数9の自然な振る舞いじゃ。弱っている人のそばに黙って寄り添う、猫のような存在じゃのう。心が広く、人の違いを受け止める度量がある。",t:"相手を責めずに受け止める才能と、豊かな感性じゃ。音楽、映画、風景など、美しいものに心が動く。そしてその心の動きを、誰かと分け合える人でもあるぞ。",s:"人の話をじっくり聞くこと、いろいろな立場の人と付き合うこと、芸術的な表現。誰かの気持ちを理解しようとする姿勢も、得意じゃ。",w:"人の悩みを自分のことのように抱え込み、疲れてしまうことがあるぞ。また、人を信じすぎて、少しがっかりする場面もあるじゃろう。線引きは、冷たさではなく、自分を守る知恵じゃ。",a:"そなたの共感力は、誰かの救いになっておる。ただし、聞き役を引き受けたら、自分の話を聞いてもらう日も作るのじゃ。受け止めてもらうことも、心の栄養じゃぞ。"},
+11:{n:"何もない空間をじっと見つめる直感の人",k:"鋭い勘・繊細さ・ひらめき",p:"理由は説明できぬのに、「あの人、何か隠しておるな」「今日は何かある気がする」と感じることがある。それが誕生日数11の日常じゃ。何もない壁の先を、ふとじっと見つめる猫のように、そなたには見えぬものが見えておるのかもしれぬのう。感受性が豊かで、ささいなことにも心が動く。",t:"ふとした瞬間に降ってくるひらめきと、人の本音を察する力じゃ。説明のつかぬ勘が、後になって「当たっておった」と気づくこともあるじゃろう。",s:"人の気持ちの察知、発想の飛躍が求められる場面、言葉にならぬ思いを形にすること。創作や、人を励ます場面で力を発揮するのじゃ。",w:"人の感情や場の空気を受け取りすぎて、気づかぬうちにぐったりすることがあるぞ。気持ちの波も大きく、元気な日と沈む日の差に、自分でも戸惑うじゃろう。",a:"勘は、使い方次第で頼もしい味方になる。ただし、当たりはずれは気にしすぎぬことじゃ。静かな場所で休む時間を、自分のためにちゃんと用意してやるがよい。"},
+22:{n:"高い棚から全体を見渡す段取りの王",k:"全体設計・実行力・頼られ力",p:"部屋の一番高い棚に登って、全体を見渡しておる。それが誕生日数22じゃ。細かな作業をしておっても、頭の隅には「全体の流れ」がある。周りから「どうしたらいいと思う？」と相談されることが多く、気づけばみなの司令塔になっておるのう。",t:"ばらばらのものを、ひとつの形にまとめ上げる才能じゃ。人、時間、お金、手順を、頭の中でさっと組み立ててしまう。この全体設計の力は、日常のあらゆる場面で光るぞ。",s:"イベントやプロジェクトの段取り、チームの調整、長い目での計画づくり。複雑な状況を、すっきり整理することも得意じゃ。",w:"頼られすぎて、役割が増える一方になりがちじゃ。「ちゃんとやらねば」が強く、肩に力が入りやすいぞ。また、完璧にできぬと、必要以上に落ち込んでしまうこともあるじゃろう。",a:"全体が見えるぶん、自分の疲れも見えにくい。今日の石をひとつだけ置いたら、休んでよいのじゃ。棚の上でも、ちゃんと丸くなって眠るのじゃぞ。"}
+};
+
+// パーソナルイヤー：t=今年のテーマ c=チャンスや追い風 w=気をつけたいこと a=おすすめの過ごし方 m=ハク様の一言
+const PY_TEXT = {
+1:{k:"始まり",t:"新しい9年の幕開け。自分で決めて動き出す年じゃ。",c:"新しい仕事・学び・出会いなど、ゼロから始める場面で追い風が吹きやすい。",w:"準備を待ちすぎぬこと。ただし一人で突っ走らず、協力も取り入れるのじゃ。",a:"やりたいことを3つ書き、1つを今月中に動かす。",m:"新しい箱が置かれたぞ。堂々と飛び込め。着地に失敗しても、俺様は笑わぬ。たぶんな。"},
+2:{k:"協力・待つ",t:"種を育てる年じゃ。協力することと、待つことが力になる。",c:"誰かと組む、相談する場面から、一人では気づけぬヒントが見つかりやすい。",w:"結果を急がぬこと。人に合わせすぎず、本音も伝えるのじゃ。",a:"大切な人とゆっくり話し、返事は一晩寝かせてみる。",m:"ひなたで待つのも立派な作戦じゃ。獲物は、追うより近づいてくることもあるぞ。"},
+3:{k:"表現・交流",t:"心の中のものを、言葉や形にして外へ出す年じゃ。",c:"交流や発信、創作の機会に恵まれやすい。雑談から面白い縁が生まれるかもしれぬ。",w:"予定の詰めすぎと、言葉の軽さに気をつけるのじゃ。",a:"日記・SNS・絵などで気持ちを出す。予定の間に空白の日を1日入れる。",m:"そなたの笑顔は小さな灯りじゃ。堂々と灯せ。ただし遊び疲れての寝落ちは、程々にのう。"},
+4:{k:"土台づくり",t:"足元を固め、暮らしと仕事の土台を整える年じゃ。",c:"地道な努力が形になりやすい。勉強、仕組みづくり、片づけがはかどりやすい。",w:"真面目に頑張りすぎて息が詰まりやすい。休む日を先に予定へ入れるのじゃ。",a:"持ち物・お金・予定を見直す。毎日10分、続けたいことを決める。",m:"城は一日では建たぬ。今日置いた石は、明日の足場になる。玉座から見ておるぞ。"},
+5:{k:"変化・挑戦",t:"風向きが変わり、動いて試して広げる年じゃ。",c:"環境の変化や新しい出会い、予定外の誘いが増えやすい。「ちょっと行ってみる」が転機になる。",w:"勢いで決めて後から困らぬよう、大きな決断は一晩置くのじゃ。",a:"行ったことのない場所や人に触れてみる。大きな約束の前に本心を確かめる。",m:"塀の向こうが気になるなら、ひらりと跳べ。着地だけは足元を見るのじゃぞ。"},
+6:{k:"家庭・愛情",t:"身近な人とのつながりと、暮らしを温める年じゃ。",c:"頼られる場面が増え、思いやりが巡って返ってきやすい。住まいや暮らしの見直しにも向く。",w:"全部を引き受けずともよい。自分の疲れにも気づいてやるのじゃ。",a:"大切な人と食事やお茶の時間を持つ。部屋に自分の落ち着く一角をつくる。",m:"そなたの優しさで周りがぽかぽかじゃ。そなたも毛布にくるまってよいのじゃぞ。"},
+7:{k:"内省・学び",t:"立ち止まって内側を見つめる、充電の年じゃ。",c:"ひとりの時間や学びが充実しやすい。これからの方向を見直すきっかけも訪れやすい。",w:"焦りや孤独を感じる日もあろう。悩みは一人で抱えず、ひとことだけ人に話すのじゃ。",a:"読書や勉強の時間を確保する。散歩し、気づきをノートに書く。",m:"窓辺でぼんやりする日があってよい。それは次の跳躍の準備じゃ。急がず探すがよい。"},
+8:{k:"成果・現実化",t:"積み重ねが形になり、現実が動きやすい年じゃ。",c:"責任ある役割や評価の機会が訪れやすい。仕事やお金の考え方を見直すのにもよい。",w:"無理と強引さに注意じゃ。収支や契約は冷静に確認するのじゃぞ。",a:"目標を数字と期限で書く。睡眠と休日を先に予定へ入れる。",m:"力を見せるときじゃ。ただし王の仕事は命令ではなく、みなが動きやすい道を開くことじゃぞ。"},
+9:{k:"区切り・手放し",t:"9年の流れの締めくくり。整えて、次へ進む準備の年じゃ。",c:"終わらせてよいものに気づきやすく、整理することで新しい余白が生まれやすい。",w:"寂しさは自然なものじゃ。勢いで大きな決断をせず、手放すものはゆっくり選ぶのじゃ。",a:"持ち物やデータを整理する。感謝を伝えたい人にひとこと連絡する。",m:"空にした箱には、新しいものがちゃんと入る。身軽になったそなたは、来年さらに跳べるぞ。"}
+};
+
+// パーソナルマンス：t=その月のテーマ f=起こりやすい流れ w=気をつけたいこと a=おすすめの行動 m=ハク様の一言
+const PM_TEXT = {
+1:{t:"始動の月。小さく始めるのに向く。",f:"思い立ったことを動かしやすく、決断が早まりやすい。",w:"勢い任せで、周りを置き去りにせぬようにな。",a:"やりたいことを1つ選び、今日のうちに着手する。",m:"最初の一歩は小さくてよい。肉球ひとつ分でも、前は前じゃ。"},
+2:{t:"調整の月。ペースを落として整える。",f:"話し合いや連携が進みやすく、待つことで動く物事もある。",w:"相手に合わせすぎて、本音を飲み込まぬようにな。",a:"相談や連絡を丁寧に。返事は急がず一晩置く。",m:"ひなたで待つのも作戦じゃ。焦らず、ひげを澄ませておれ。"},
+3:{t:"表現と交流の月。",f:"人と会う、発信するなど、外へ向かう動きが楽しくなりやすい。",w:"予定の詰めすぎと、言葉の軽さに注意じゃ。",a:"気持ちを書く・話す機会をつくる。空白の日を1日残す。",m:"楽しむのも仕事のうちじゃ。ただし遊び疲れての寝落ちは程々にな。"},
+4:{t:"土台を整える月。",f:"片づけ、手続き、基礎固めなどの地味な作業がはかどりやすい。",w:"頑張りすぎて息が詰まらぬように。完璧は目指さずともよい。",a:"お金・持ち物・予定のうち、1つを見直す。",m:"城は石を積んで建つのじゃ。今日の1個で十分じゃぞ。"},
+5:{t:"動いて広げる月。",f:"誘いや予定外の出来事、新しい出会いが増えやすい。",w:"勢いで決めて後悔せぬよう。休息も忘れずにな。",a:"行ったことのない場所や人に触れる。大きな決断は一晩置く。",m:"塀の向こうが気になるなら、ひらりと跳べ。着地は足元を見るのじゃ。"},
+6:{t:"身近な人を温める月。",f:"家族・友人・職場など近い関係に光が当たり、頼られる場面が増えやすい。",w:"引き受けすぎて、自分が後回しにならぬようにな。",a:"身近な人と食事やお茶の時間を。自分へのごほうびも1つ。",m:"そなたも毛布にくるまってよい。与える日と、もらう日をつくるのじゃ。"},
+7:{t:"立ち止まって考える月。",f:"ひとりの時間や学びに向き、考えが整理されやすい。",w:"考えこんで孤立せぬよう。信頼できる人にひとこと話すのじゃ。",a:"静かな時間を確保し、気づきをノートに書く。",m:"窓辺でぼんやりも立派な仕事じゃ。次の跳躍の準備をしておるのじゃぞ。"},
+8:{t:"形にして動かす月。",f:"仕事やお金など現実面に動きが出やすく、評価される場面もある。",w:"無理と強引さに注意。収支や契約は冷静に確認するのじゃ。",a:"目標を数字と期限で書く。睡眠と休日を先に予定へ入れる。",m:"王の仕事は命令ではない。みなが動きやすい道を開くことじゃぞ。"},
+9:{t:"手放して整える月。",f:"終わらせてよいものや、感謝を伝えたい相手に気づきやすい。",w:"勢いで大きな決断をせぬように。寂しさは自然なものじゃ。",a:"持ち物やデータを1か所整理し、感謝をひとこと伝える。",m:"空にした箱には新しいものが入る。しっぽで掃き清めてやろう。"}
+};
+
+/* ===== 計算（運命数・誕生日数は従来どおり） ===== */
+function digitsOf(n){ return String(n).split('').map(Number); }
+
+// 11・22・33が出たら止める還元（運命数・誕生日数用）
+function reduceNumber(n){
+  const lines = []; let cur = n;
+  while (cur > 9 && !MASTER.includes(cur)){
+    const ds = digitsOf(cur), s = ds.reduce((a,b)=>a+b,0);
+    lines.push(ds.join('+') + ' = ' + s); cur = s;
+  }
+  return { start: n, lines, result: cur, master: MASTER.includes(cur) };
+}
+
+// 必ず1桁まで還元（パーソナルイヤー・パーソナルマンス用。11・22・33も残さない）
+function reduceFull(n){
+  const lines = []; let cur = n, viaMaster = MASTER.includes(n);
+  while (cur > 9){
+    const ds = digitsOf(cur), s = ds.reduce((a,b)=>a+b,0);
+    lines.push(ds.join('+') + ' = ' + s); cur = s;
+    if (MASTER.includes(cur)) viaMaster = true;
+  }
+  return { start: n, lines, result: cur, master: false, viaMaster };
+}
+
+function validate(y, m, d){
+  if (![y,m,d].every(Number.isInteger)) return '年・月・日をすべて整数で入力してください。';
+  if (y < 1900 || y > 2100) return '年は 1900〜2100 の範囲で入力してください。';
+  if (m < 1 || m > 12) return '月は 1〜12 で入力してください。';
+  const dt = new Date(y, m-1, d); dt.setFullYear(y);
+  if (dt.getFullYear() !== y || dt.getMonth() !== m-1 || dt.getDate() !== d){
+    const last = new Date(y, m, 0).getDate();
+    if (m === 2 && d === 29) return y + '年はうるう年ではないので、2月29日は存在しません。（2月は' + last + '日まで）';
+    return y + '年' + m + '月は ' + last + '日までです。';
+  }
+  return null;
+}
+
+function joinDigits(parts){ return parts.map(p => digitsOf(p).join('+')).join(' + '); }
+
+function calcAll(y, m, d, target){
+  const lpSum = [...digitsOf(y), ...digitsOf(m), ...digitsOf(d)].reduce((a,b)=>a+b,0);
+  const life = { expr: joinDigits([y,m,d]) + ' = ' + lpSum, ...reduceNumber(lpSum) };
+
+  const bdSum = digitsOf(d).reduce((a,b)=>a+b,0);
+  const bd = (d <= 9 || MASTER.includes(d))
+    ? { expr: String(d), start: d, lines: [], result: d, master: MASTER.includes(d) }
+    : { expr: digitsOf(d).join('+') + ' = ' + bdSum, ...reduceNumber(bdSum) };
+
+  const pySum = [...digitsOf(m), ...digitsOf(d), ...digitsOf(target)].reduce((a,b)=>a+b,0);
+  const py = { expr: joinDigits([m,d,target]) + ' = ' + pySum, ...reduceFull(pySum) };
+
+  const months = [];
+  for (let mo = 1; mo <= 12; mo++){
+    const sum = py.result + mo;
+    months.push({ mo, expr: py.result + ' + ' + mo + ' = ' + sum, ...reduceFull(sum) });
+  }
+  return { life, bd, py, months };
+}
+
+/* ===== 表示 ===== */
+function sec(label, text){ return '<div class="sec"><b>' + label + '</b>' + text + '</div>'; }
+
+function box(num, title, sub, explain, r, howto, bodyHtml){
+  const lines = [r.expr, ...r.lines].map(t => '<div class="step">' + t + '</div>').join('');
+  let note = '';
+  if (r.master) note = '<div class="mnote">' + r.result + ' は「マスターナンバー」という特別な数字です。1桁にまとめず、そのまま使います。</div>';
+  else if (r.viaMaster) note = '<div class="mnote">途中で 11・22・33 が出ても、この数字では残さず、1桁になるまで足します。</div>';
+  return '<div class="rc"><div class="top"><div class="circle">' + r.result + '</div>' +
+    '<div><div class="sub">' + num + '</div><div class="ttl">' + title +
+    (r.master ? '<span class="master">マスターナンバー</span>' : '') + '</div><div class="sub">' + sub + '</div></div></div>' +
+    '<div class="exp">' + explain + '</div>' + (bodyHtml || '') +
+    '<details><summary>計算の過程を見る</summary><div class="mute" style="margin:6px 0">' + howto + '</div>' + lines + note + '</details></div>';
+}
+
+function lifeBody(data, n){
+  const t = data[n];
+  return '<div class="sec"><b>「' + t.n + '」</b><span class="mute">キーワード：' + t.k + '</span></div>' +
+    sec('基本的な性格', t.p) + sec('生まれ持った才能', t.t) + sec('得意なこと', t.s) +
+    sec('苦手なこと・注意点', t.w) + sec('人生のテーマとアドバイス', t.a);
+}
+
+function pyBody(n){
+  const t = PY_TEXT[n];
+  return sec('今年のテーマ', t.t) + sec('チャンスや追い風', t.c) + sec('気をつけたいこと', t.w) +
+         sec('おすすめの過ごし方', t.a) + '<div class="msg">🐱 ' + t.m + '</div>';
+}
+
+function monthBlock(r){
+  const t = PM_TEXT[r.result];
+  return '<details class="mon"><summary>' + r.mo + '月<span class="n">' + r.result + '</span>' + t.t + '</summary>' +
+    sec('起こりやすい流れ', t.f) + sec('気をつけたいこと', t.w) + sec('おすすめの行動', t.a) +
+    '<div class="msg">🐱 ' + t.m + '</div>' +
+    '<div class="mute" style="margin-top:6px">計算：' + r.expr + (r.lines.length ? ' → ' + r.lines.join(' → ') : '') + '</div></details>';
+}
+
+/* ===== 印刷（PDF）用の紙面：A4縦3ページ。画面の表示とは別に作ります ===== */
+function ppP(l, t){ return '<p><b>' + l + '</b>' + t + '</p>'; }
+function ppCard(label, r, t){
+  return '<div class="cd"><div class="ct"><div class="cb">' + r.result + '</div><div><div class="cs">' + label + '</div>' +
+    '<div class="ctt">「' + t.n + '」</div><div class="cs">キーワード：' + t.k + '</div></div></div>' +
+    ppP('基本的な性格', t.p) + ppP('生まれ持った才能', t.t) + ppP('得意なこと', t.s) + ppP('苦手なこと・注意点', t.w) + ppP('人生のテーマとアドバイス', t.a) + '</div>';
+}
+function ppMonth(r){
+  const t = PM_TEXT[r.result];
+  return '<div class="mc"><div class="mt"><span class="mn">' + r.mo + '月</span><span class="mb">' + r.result + '</span></div>' +
+    '<div class="mth">' + t.t + '</div>' + ppP('起こりやすい流れ', t.f) + ppP('気をつけたいこと', t.w) + ppP('おすすめの行動', t.a) +
+    '<div class="msg2">🐱 ' + t.m + '</div></div>';
+}
+function buildPrint(r, y, m, d, py, imgSrc){
+  const Y = PY_TEXT[r.py.result];
+  const who = y + '年' + m + '月' + d + '日生まれ';
+  const page1 = '<section class="pp"><div class="ph"><img src="' + imgSrc + '" alt="ハク様"><div class="pt">' +
+    '<div class="pk">俺様ハクの数秘術</div><div class="pn">' + py + '年の鑑定書</div><div class="pd">' + who + '</div>' +
+    '<div class="chips"><span>運命数<b>' + r.life.result + '</b></span><span>誕生日数<b>' + r.bd.result + '</b></span><span>' + py + '年の運勢数<b>' + r.py.result + '</b></span></div></div></div>' +
+    '<h3 class="bar">基本性格</h3><div class="two">' + ppCard('運命数', r.life, LIFE[r.life.result]) + ppCard('誕生日数', r.bd, BIRTH[r.bd.result]) + '</div>' +
+    '<h3 class="bar">' + py + '年 年間総合運（パーソナルイヤー ' + r.py.result + '）</h3><div class="yr">' +
+    '<div class="yh"><div class="cs">キーワード：' + Y.k + '</div></div>' +
+    '<div>' + ppP('今年のテーマ', Y.t) + ppP('チャンスや追い風', Y.c) + '</div><div>' + ppP('気をつけたいこと', Y.w) + ppP('おすすめの過ごし方', Y.a) + '</div>' +
+    '<div class="msg2">🐱 ' + Y.m + '</div></div><div class="ft">1 / 3</div></section>';
+  const half = (a, b, n) => '<section class="pp"><div class="mh">' + who + '　' + py + '年 月別鑑定（' + a + '〜' + b + '月）</div><div class="mg">' +
+    r.months.slice(a - 1, b).map(ppMonth).join('') + '</div><div class="ft">' + n + ' / 3</div></section>';
+  return page1 + half(1, 6, 2) + half(7, 12, 3);
+}
+
+function show(){
+  const y = parseInt(document.getElementById('y').value, 10);
+  const m = parseInt(document.getElementById('m').value, 10);
+  const d = parseInt(document.getElementById('d').value, 10);
+  const py = parseInt(document.getElementById('py').value, 10);
+  const msg = document.getElementById('msg'), out = document.getElementById('result');
+  const e = validate(y, m, d);
+  if (e){ msg.textContent = e; out.innerHTML = ''; return; }
+  if (!Number.isInteger(py) || py < 1900 || py > 2100){
+    msg.textContent = '運勢を見る年は 1900〜2100 で入力してください。'; out.innerHTML = ''; return;
+  }
+  msg.textContent = '';
+  const r = calcAll(y, m, d, py);
+  const trio = '<div class="trio">' + [['運命数', r.life.result], ['誕生日数', r.bd.result], [py + '年の運勢数', r.py.result]]
+    .map(x => '<div class="t"><div class="tn">' + x[1] + '</div><div class="tl">' + x[0] + '</div></div>').join('') + '</div>';
+  document.getElementById('printdoc').innerHTML = buildPrint(r, y, m, d, py, document.querySelector('.hero img').getAttribute('src'));
+  out.innerHTML =
+    '<div class="head">' + y + '年' + m + '月' + d + '日生まれのあなたの数字</div>' + trio +
+    box('① 運命数', 'ライフパスナンバー', '生まれ持った人生の土台', '生年月日すべてから出る、いちばん基本になる数字です。', r.life, '生年月日の数字を全部足します。', lifeBody(LIFE, r.life.result)) +
+    box('② 誕生日数', 'バースデーナンバー', '持ち前の個性', '生まれた「日」だけから出る、あなたらしさを表す数字です。', r.bd, '生まれた日の数字だけを使います。', lifeBody(BIRTH, r.bd.result)) +
+    box('③ ' + py + '年の運勢', 'パーソナルイヤー', '今年1年のテーマ（' + py + '年1月1日〜12月31日）', 'キーワード：' + PY_TEXT[r.py.result].k, r.py, '生まれた月 + 日 + ' + py + '年 を全部足し、1桁になるまで足します。', pyBody(r.py.result)) +
+    '<div class="head">' + py + '年 1月〜12月の流れ（パーソナルマンス）</div>' +
+    '<p class="mute">パーソナルイヤー（' + r.py.result + '）+ 月の数字 を足して、1桁にしています。月をタップすると開きます。</p>' +
+    r.months.map(monthBlock).join('');
+}
+
+/* ===== PDF（印刷用レイアウト） =====
+   公開ページ内では印刷ボタンが動かないため、自分のパソコン（ファイルを開く）やGitHub Pagesでだけボタンを出します */
+const canPrint = location.protocol === 'file:' || /github\.io$/.test(location.hostname) || /[?&]pdf=1/.test(location.search);
+const pb = document.getElementById('printbtn');
+const hint = document.getElementById('pdfhint');
+const help = document.getElementById('pdfhelp');
+// LINE・Instagram などのアプリ内ブラウザは、印刷（PDF保存）が使えないことが多い
+const inApp = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|TikTok|Twitter/i.test(navigator.userAgent);
+function savePdf(){
+  hint.className = 'mute noprint';
+  // まだ計算していないときは、白紙のPDFにならないよう案内だけ出す
+  if (!document.getElementById('printdoc').innerHTML.trim()){
+    hint.className = 'err noprint';
+    hint.textContent = '先に生年月日を入れて「計算する」を押してください。結果が出てから、PDFで保存できます。';
+    return;
+  }
+  if (inApp){
+    hint.className = 'err noprint';
+    hint.textContent = 'このアプリ内の画面ではPDF保存ができないことがあります。右上のメニューから「Safariで開く」「ブラウザで開く」を選び、通常のブラウザで開き直してください。';
+  } else {
+    hint.textContent = '印刷の画面が出たら、用紙「A4」で「PDFに保存」を選んでください。画面が出ないときは、下の「PDFの保存方法」を見てください。';
+  }
+  try { window.print(); } catch (e) {
+    hint.className = 'err noprint';
+    hint.textContent = 'このブラウザでは印刷画面を開けませんでした。Safari・Chrome・Edge など、通常のブラウザで開き直してください。';
+  }
+}
+if (canPrint){
+  pb.style.display = 'inline-block';
+  help.style.display = 'block';
+  pb.addEventListener('click', savePdf);
+} else hint.textContent = 'PDFにするときは、このページの［書き出し → PDF］を使ってください。';
+
+/* ===== テスト（運勢の年は各行で指定） =====
+   [メモ, 年, 月, 日, 対象年, 運命数, 誕生日数, 年の運勢数, 12か月の正解(なければnull)] */
+const TESTS = [
+  ['基本の例',            1990,5,20,2026, 8,2,8,  [9,1,2,3,4,5,6,7,8,9,1,2]],
+  ['運命数11（29→11）',   1976,12,30,2026, 11,3,7, null],
+  ['うるう日 2/29',       2000,2,29,2026, 6,11,5,  null],
+  ['うるう日 2/29 その2', 1996,2,29,2026, 11,11,5, null],
+  ['誕生日22',            1988,11,22,2026, 5,22,7, null],
+  ['誕生日11・年の運勢1', 2005,7,11,2026, 7,11,1,  [2,3,4,5,6,7,8,9,1,2,3,4]],
+  ['月末31日',            1991,3,31,2026, 9,4,8,   null],
+  ['10日（0が入る）',     1984,10,10,2026, 6,1,3,  null],
+  ['運命数22（和が22）',  1980,1,3,2026,  22,3,5,  null],
+  ['運命数33（和が33）',  1999,1,4,2026,  33,4,6,  null],
+  ['運命数11（38→11）',   1999,2,8,2026,  11,8,2,  null],
+  ['最古の日付',          1900,1,1,2026,  3,1,3,   null],
+  ['年の運勢：和が11→2',  1990,1,2,2024,  22,2,2,  null],
+  ['年の運勢：和が22→4',  1990,3,9,2026,  4,9,4,   null],
+  ['年の運勢：和が33→6',  1990,1,4,1999,  6,4,6,   [7,8,9,1,2,3,4,5,6,7,8,9]],
+  ['年の運勢9・12か月',   1990,1,7,2026,  9,7,9,   [1,2,3,4,5,6,7,8,9,1,2,3]],
+  ['存在しない：平年の2/29', 2023,2,29,2026, null],
+  ['存在しない：4/31',       2024,4,31,2026, null],
+];
+
+function runTests(){
+  const tb = document.getElementById('tbody'); tb.innerHTML = '';
+  let pass = 0;
+  TESTS.forEach((t, i) => {
+    const [name,y,m,d,ty,eL,eB,eP,eM] = t;
+    const err = validate(y, m, d);
+    let expected, actual, ok;
+    if (eL === null){
+      expected = '日付エラー'; actual = err ? '日付エラー' : '通ってしまった'; ok = !!err;
+    } else {
+      expected = eL + ' / ' + eB + ' / ' + eP;
+      if (err){ actual = err; ok = false; }
+      else {
+        const r = calcAll(y, m, d, ty);
+        actual = r.life.result + ' / ' + r.bd.result + ' / ' + r.py.result;
+        ok = actual === expected;
+        // 年の運勢は1〜9のみ（11・22・33を残さない）
+        if (MASTER.includes(r.py.result)) ok = false;
+        // 12か月：1〜9のみ・12個・別の式でも一致
+        const pm = r.months.map(x => x.result);
+        if (pm.length !== 12 || pm.some((v, k) => v < 1 || v > 9 || v !== 1 + ((r.py.result + k + 1 - 1) % 9))) ok = false;
+        if (eM && pm.join() !== eM.join()) ok = false;
+        if (eM) actual += ' ／ 月:' + pm.join(',');
+      }
+      if (eM) expected += ' ／ 月:' + eM.join(',');
+    }
+    if (ok) pass++;
+    tb.insertAdjacentHTML('beforeend',
+      '<tr><td>' + name + '</td><td>' + y + '-' + m + '-' + d + ' / ' + ty + '年</td><td>' + expected + '</td><td>' + actual +
+      '</td><td class="' + (ok ? 'ok' : 'ng') + '">' + (ok ? '〇' : '✕') + '</td>' +
+      '<td><button class="sub" data-i="' + i + '">試す</button></td></tr>');
+  });
+  // 解説データがそろっているかの確認（運命数12種・誕生日数11種・年の運勢9種・月9種）
+  const need = {LIFE:[1,2,3,4,5,6,7,8,9,11,22,33], BIRTH:[1,2,3,4,5,6,7,8,9,11,22]};
+  const miss = [];
+  [['LIFE',LIFE],['BIRTH',BIRTH]].forEach(([nm,obj]) => need[nm].forEach(n => {
+    const t = obj[n]; if (!t || ['n','k','p','t','s','w','a'].some(f => !t[f])) miss.push(nm + n);
+  }));
+  for (let n = 1; n <= 9; n++){
+    if (!PY_TEXT[n] || ['k','t','c','w','a','m'].some(f => !PY_TEXT[n][f])) miss.push('PY' + n);
+    if (!PM_TEXT[n] || ['t','f','w','a','m'].some(f => !PM_TEXT[n][f])) miss.push('PM' + n);
+  }
+  if (Object.keys(LIFE).length !== 12 || Object.keys(BIRTH).length !== 11) miss.push('数');
+  const dok = miss.length === 0; if (dok) pass++;
+  tb.insertAdjacentHTML('beforeend', '<tr><td>解説データ（運命数12・誕生日数11・年9・月9）</td><td>—</td><td>すべてそろっている</td><td>' +
+    (dok ? 'すべてそろっている' : '不足：' + miss.join(',')) + '</td><td class="' + (dok ? 'ok' : 'ng') + '">' + (dok ? '〇' : '✕') + '</td><td></td></tr>');
+  document.getElementById('summary').textContent = pass + ' / ' + (TESTS.length + 1) + ' 件 OK';
+}
+
+document.getElementById('tbody').addEventListener('click', ev => {
+  const b = ev.target.closest('button[data-i]'); if (!b) return;
+  const t = TESTS[+b.dataset.i];
+  document.getElementById('y').value = t[1]; document.getElementById('m').value = t[2];
+  document.getElementById('d').value = t[3]; document.getElementById('py').value = t[4];
+  show(); window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+document.getElementById('py').value = new Date().getFullYear();
+document.getElementById('go').addEventListener('click', show);
+document.getElementById('runTests').addEventListener('click', runTests);
+runTests();
+</script>
+</body>
+</html>
