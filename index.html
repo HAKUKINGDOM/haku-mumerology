@@ -122,6 +122,13 @@ h3.bar{margin:0 0 2mm;padding:1mm 3mm;background:#c9a24a;color:#fff;font-size:10
 <div id="result"></div>
 <button id="printbtn" class="noprint">年間運勢と12か月をPDFで保存</button>
 <p id="pdfhint" class="mute noprint"></p>
+<details id="pdfhelp" class="mute noprint" style="display:none;margin:6px 0">
+  <summary>PDFの保存方法（スマホ・パソコン）</summary>
+  <p><b>パソコン（Chrome・Edge）</b>：印刷画面の「送信先」を「PDFに保存」にし、用紙「A4」、余白「なし」、「背景のグラフィック」をオンにして保存します。</p>
+  <p><b>iPhone（Safari）</b>：印刷画面で、プレビューを2本指で広げて拡大 → 左下または右上の共有ボタン →「ファイルに保存」。</p>
+  <p><b>Android（Chrome）</b>：印刷画面の「プリンタ」を「PDFに保存」にして、下の保存ボタンを押します。</p>
+  <p>LINE・Instagramなどアプリ内の画面では保存できないことがあります。SafariやChromeで開き直してください。</p>
+</details>
 
 <details class="card noprint"><summary>開発用：計算テスト</summary>
   <p class="mute">手計算で出した「正解」と、プログラムの答えを自動で見比べます。✕ が出たら計算にミスがあります。</p>
@@ -348,8 +355,34 @@ function show(){
    公開ページ内では印刷ボタンが動かないため、自分のパソコン（ファイルを開く）やGitHub Pagesでだけボタンを出します */
 const canPrint = location.protocol === 'file:' || /github\.io$/.test(location.hostname) || /[?&]pdf=1/.test(location.search);
 const pb = document.getElementById('printbtn');
-if (canPrint){ pb.style.display = 'inline-block'; pb.addEventListener('click', () => window.print()); }
-else document.getElementById('pdfhint').textContent = 'PDFにするときは、このページの［書き出し → PDF］を使ってください。';
+const hint = document.getElementById('pdfhint');
+const help = document.getElementById('pdfhelp');
+// LINE・Instagram などのアプリ内ブラウザは、印刷（PDF保存）が使えないことが多い
+const inApp = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|TikTok|Twitter/i.test(navigator.userAgent);
+function savePdf(){
+  hint.className = 'mute noprint';
+  // まだ計算していないときは、白紙のPDFにならないよう案内だけ出す
+  if (!document.getElementById('printdoc').innerHTML.trim()){
+    hint.className = 'err noprint';
+    hint.textContent = '先に生年月日を入れて「計算する」を押してください。結果が出てから、PDFで保存できます。';
+    return;
+  }
+  if (inApp){
+    hint.className = 'err noprint';
+    hint.textContent = 'このアプリ内の画面ではPDF保存ができないことがあります。右上のメニューから「Safariで開く」「ブラウザで開く」を選び、通常のブラウザで開き直してください。';
+  } else {
+    hint.textContent = '印刷の画面が出たら、用紙「A4」で「PDFに保存」を選んでください。画面が出ないときは、下の「PDFの保存方法」を見てください。';
+  }
+  try { window.print(); } catch (e) {
+    hint.className = 'err noprint';
+    hint.textContent = 'このブラウザでは印刷画面を開けませんでした。Safari・Chrome・Edge など、通常のブラウザで開き直してください。';
+  }
+}
+if (canPrint){
+  pb.style.display = 'inline-block';
+  help.style.display = 'block';
+  pb.addEventListener('click', savePdf);
+} else hint.textContent = 'PDFにするときは、このページの［書き出し → PDF］を使ってください。';
 
 /* ===== テスト（運勢の年は各行で指定） =====
    [メモ, 年, 月, 日, 対象年, 運命数, 誕生日数, 年の運勢数, 12か月の正解(なければnull)] */
