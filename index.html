@@ -1,473 +1,654 @@
+
+
+
+
+  
+
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>俺様ハクの数秘術</title>
-<style>
-:root{--bg:#fffaf3;--fg:#2b2118;--card:#fff;--line:#e6d8c3;--accent:#c9772b;--ok:#1f7a3d;--ng:#b3261e;--mute:#7a6a58;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1812;--fg:#f3e9da;--card:#2a231a;--line:#463b2c;--accent:#e8a05a;--ok:#6fd08b;--ng:#ff8a80;--mute:#b5a58f;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Hiragino Sans","Meiryo",sans-serif;line-height:1.7;padding:16px}
-main{max-width:640px;margin:0 auto}
-h1{font-size:1.3rem;margin:.2em 0}
-h2{font-size:1.1rem;margin:0 0 .4em}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
-label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mute)}
-input{font-size:1.1rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:5.5em}
-input.y{width:6.5em}
-button{font-size:1rem;padding:9px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
-button.sub{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:4px 10px;font-size:.85rem}
-.master{display:inline-block;font-size:.75rem;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;vertical-align:middle;margin-left:6px}
-.step{font-family:ui-monospace,Consolas,monospace;font-size:.92rem;margin:.1em 0;word-break:break-all}
-.err{color:var(--ng);font-weight:700}
-.mute{color:var(--mute);font-size:.85rem}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:520px}
-th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
-.ok{color:var(--ok);font-weight:700}.ng{color:var(--ng);font-weight:700}
-.head{text-align:center;font-weight:700;font-size:1.05rem;margin:18px 0 8px}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.trio .t{background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center;padding:10px 4px}
-.trio .tn{font-size:2rem;font-weight:700;color:var(--accent);line-height:1.2}
-.trio .tl{font-size:.75rem;color:var(--mute)}
-.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
-.rc .top{display:flex;align-items:center;gap:14px}
-.rc .circle{flex:none;width:76px;height:76px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:700}
-.rc .ttl{font-size:1.1rem;font-weight:700;line-height:1.4}
-.rc .sub{font-size:.8rem;color:var(--mute)}
-.rc .exp{margin:.7em 0 .3em;font-size:.95rem}
-.rc details{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
-.rc summary,.mon summary{cursor:pointer;color:var(--accent);font-size:.9rem}
-.mnote{margin-top:6px;font-size:.85rem;color:var(--mute)}
-details.card>summary{font-weight:700}
-.sec{margin:.6em 0}.sec b{display:block;font-size:.85rem;color:var(--accent)}
-.msg{background:var(--bg);border-left:4px solid var(--accent);padding:6px 10px;border-radius:6px;margin-top:8px}
-.todo{color:var(--mute);font-size:.85rem;border:1px dashed var(--line);border-radius:8px;padding:8px;margin:8px 0}
-.mon{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
-.mon summary{font-weight:700;color:var(--fg);font-size:1rem}
-.mon .n{color:var(--accent);font-size:1.2rem;margin:0 6px}
-.hero{margin:0 auto 12px;max-width:480px}.hero img{display:block;width:100%;height:auto}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#printdoc{display:none}
-#printbtn{display:none;margin:10px 0}
-@media print{
-@page{size:A4;margin:0}
-html,body{margin:0;padding:0;background:#fffaf0;color:#3a2a14;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-main{max-width:none;margin:0;padding:0}
-main>*{display:none!important}
-main>#printdoc{display:block!important}
-.pp{box-sizing:border-box;width:210mm;height:296mm;padding:10mm 12mm 9mm;overflow:hidden;background:#fffaf0;border:0;position:relative;break-after:page;page-break-after:always;font-size:9.3pt;line-height:1.5;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Hiragino Sans","Meiryo",serif}
-.pp:last-child{break-after:auto;page-break-after:auto}
-.pp *{box-sizing:border-box}
-.pp:before{content:"";position:absolute;inset:5mm;border:0.6mm solid #c9a24a;border-radius:3mm;pointer-events:none}
-.pp b{font-weight:700}
-.ph{display:flex;gap:7mm;align-items:center;margin-bottom:3mm}
-.ph img{width:40mm;height:40mm;flex:none;display:block}
-.pt{flex:1;text-align:center}
-.pk{font-size:11pt;letter-spacing:.2em;color:#8a6414}
-.pn{font-size:20pt;font-weight:700;color:#5b3a0c;line-height:1.3;margin:1mm 0}
-.pd{font-size:11.5pt;margin-bottom:2.5mm}
-.chips{display:flex;gap:2.5mm;justify-content:center}
-.chips span{border:0.3mm solid #c9a24a;border-radius:2mm;padding:1mm 3mm;background:#fff3d6;font-size:8.5pt;line-height:1.3;text-align:center}
-.chips span b{display:block;font-size:16pt;color:#8a5a0a}
-h3.bar{margin:0 0 2mm;padding:1mm 3mm;background:#c9a24a;color:#fff;font-size:10.5pt;border-radius:1.5mm;line-height:1.5}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-bottom:3mm}
-.cd{border:0.3mm solid #d9bd7a;border-radius:2mm;padding:2.5mm 3mm;background:#fffdf7;overflow:hidden}
-.cd .ct{display:flex;align-items:center;gap:2.5mm;margin-bottom:1.5mm}
-.cd .cb{flex:none;width:11mm;height:11mm;border-radius:50%;background:#c9a24a;color:#fff;font-size:15pt;font-weight:700;display:flex;align-items:center;justify-content:center}
-.cd .ctt{font-weight:700;font-size:9.8pt;line-height:1.35;color:#5b3a0c}
-.cd .cs{font-size:7.5pt;color:#8a7650;line-height:1.35}
-.pp p{margin:0 0 1.4mm}
-.pp p b{display:block;font-size:8.2pt;color:#a1720f;margin-bottom:.2mm}
-.yr{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm;border:0.3mm solid #d9bd7a;border-radius:2mm;padding:2.5mm 3mm;background:#fffdf7}
-.yr .yh{grid-column:1/3;display:flex;gap:3mm;align-items:center;margin-bottom:1.5mm}
-.yr .msg2,.mc .msg2{grid-column:1/3;background:#fff3d6;border-left:1.2mm solid #c9a24a;padding:1.5mm 2.5mm;border-radius:1mm;margin-top:.5mm}
-.mh{text-align:center;font-size:11pt;font-weight:700;color:#5b3a0c;margin:0 0 3mm;padding-bottom:1.5mm;border-bottom:0.4mm solid #c9a24a}
-.mg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:3.5mm;height:calc(296mm - 19mm - 13mm - 9mm)}
-.mc{border:0.3mm solid #d9bd7a;border-radius:2mm;padding:2.3mm 3mm;background:#fffdf7;overflow:hidden;break-inside:avoid}
-.mc .mt{display:flex;align-items:center;gap:2.5mm;margin-bottom:1mm}
-.mc .mn{font-size:12pt;font-weight:700;color:#5b3a0c}
-.mc .mb{width:8.5mm;height:8.5mm;border-radius:50%;background:#c9a24a;color:#fff;font-size:12pt;font-weight:700;display:flex;align-items:center;justify-content:center}
-.mc .mk{font-size:7.3pt;color:#8a7650;margin-left:auto}
-.mc .mth{font-weight:700;font-size:9.3pt;color:#7a540c;margin-bottom:1mm;line-height:1.4}
-.mc .msg2{margin-top:.8mm;padding:1.2mm 2mm}
-.ft{position:absolute;left:0;right:0;bottom:7mm;text-align:center;font-size:7.5pt;color:#8a7650}
+<html
+  lang="en"
+  
+  data-color-mode="auto" data-light-theme="light" data-dark-theme="dark"
+  data-a11y-animated-images="system" data-a11y-link-underlines="true"
+  data-css-features="site_disable_smooth_scrolling"
+  >
+
+    <style>
+:root {
+  --fontStack-monospace: "Monaspace Neon", ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace !important;
 }
 </style>
-</head>
-<body>
-<main>
-<figure class="hero"><img src="hakusama-main.png" width="1254" height="1254" alt="王冠とマントをまとった茶白猫のハク様。「俺様ハクの数秘術」の看板と水晶玉" decoding="async"></figure>
-<div id="printdoc"></div>
-<h1 class="sr">俺様ハクの数秘術</h1>
-<p class="mute noprint">生年月日を入れると、運命数・誕生日数・今年の運勢と12か月の流れが出ます。</p>
 
-<div class="card noprint">
-  <h2>生年月日を入れてください</h2>
-  <div class="row">
-    <label>年<input id="y" class="y" type="number" inputmode="numeric" placeholder="1990"></label>
-    <label>月<input id="m" type="number" inputmode="numeric" placeholder="5"></label>
-    <label>日<input id="d" type="number" inputmode="numeric" placeholder="20"></label>
+
+
+
+  <head>
+    <meta charset="utf-8">
+  <link rel="dns-prefetch" href="https://github.githubassets.com">
+  <link rel="dns-prefetch" href="https://avatars.githubusercontent.com">
+  <link rel="dns-prefetch" href="https://github-cloud.s3.amazonaws.com">
+  <link rel="dns-prefetch" href="https://user-images.githubusercontent.com/">
+  <link rel="preconnect" href="https://github.githubassets.com" crossorigin>
+  <link rel="preconnect" href="https://avatars.githubusercontent.com">
+
+<script type="importmap">{"imports":{"react":"https://github.githubassets.com/assets/react-420ed070b9bb83cd.js","react-dom":"https://github.githubassets.com/assets/react-dom-3035325c2f69c482.js","react-dom/client":"https://github.githubassets.com/assets/react-dom-client-c7add82856a77939.js","react-is":"https://github.githubassets.com/assets/react-is-913ee40202c4434d.js","react/compiler-runtime":"https://github.githubassets.com/assets/react-compiler-runtime-d8f000062e51da3a.js","react/jsx-dev-runtime":"https://github.githubassets.com/assets/react-jsx-dev-runtime-97a27f92a35f5f3c.js","react/jsx-runtime":"https://github.githubassets.com/assets/react-jsx-runtime-5d7ea885fc67a6cf.js","scheduler":"https://github.githubassets.com/assets/scheduler-d8229947410747eb.js"}}</script>
+<meta name="react-profiling" content="0" data-turbo-transient="true" />
+<meta name="react-import-map" content="react,react-dom,react-dom/client,react-dom/profiling,react-is,react/compiler-runtime,react/jsx-dev-runtime,react/jsx-runtime,scheduler@7ea103372597" data-turbo-track="reload" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/react-420ed070b9bb83cd.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/react-compiler-runtime-d8f000062e51da3a.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/scheduler-d8229947410747eb.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/react-dom-3035325c2f69c482.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/react-dom-client-c7add82856a77939.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/react-is-913ee40202c4434d.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/react-jsx-runtime-5d7ea885fc67a6cf.js" />
+
+  
+  
+
+
+  <link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/light-cd3e72af5b5a0f65.css" /><link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/dark-c5bda6dd9e5905d5.css" /><link data-color-theme="light_high_contrast" crossorigin="anonymous" media="all" rel="stylesheet" data-href="https://github.githubassets.com/assets/light_high_contrast-f75013fb8c82c062.css" /><link data-color-theme="light_colorblind" crossorigin="anonymous" media="all" rel="stylesheet" data-href="https://github.githubassets.com/assets/light_colorblind-a90205d1a04c2269.css" /><link data-color-theme="light_colorblind_high_contrast" crossorigin="anonymous" media="all" rel="stylesheet" data-href="https://github.githubassets.com/assets/light_colorblind_high_contrast-a49824ad1929d1de.css" /><link data-color-theme="light_tritanopia" crossorigin="anonymous" media="all" rel="stylesheet" data-href="https://github.githubassets.com/assets/light_tritanopia-27f006e0a4ec4a4a.css" /><link data-color-theme="light_tritanopia_high_contrast" crossorigin="anonymous" media="all" rel="stylesheet" data-href="https://github.githubassets.com/assets/light_tritanopia_high_contrast-4a558ac9e0b7ce1b.css" /><link data-color-theme="dark_high_contrast" crossorigin="anonymous" media="all" rel="stylesheet" data-href="https://github.githubassets.com/assets/dark_high_contrast-6be201456497091d.css" /><link data-color-theme="dark_colorblind" crossorigin="anonymous" media="all" rel="stylesheet" data-href="https://github.githubassets.com/assets/dark_colorblind-fe10503235bef473.css" /><link data-color-theme="dark_colorblind_high_contrast" crossorigin="anonymous" media="all" rel="stylesheet" data-href="https://github.githubassets.com/assets/dark_colorblind_high_contrast-1fe5dcef3a34df37.css" /><link data-color-theme="dark_tritanopia" crossorigin="anonymous" media="all" rel="stylesheet" data-href="https://github.githubassets.com/assets/dark_tritanopia-ee87048fcf677f2b.css" /><link data-color-theme="dark_tritanopia_high_contrast" crossorigin="anonymous" media="all" rel="stylesheet" data-href="https://github.githubassets.com/assets/dark_tritanopia_high_contrast-ae0e5cf17c397d01.css" /><link data-color-theme="dark_dimmed" crossorigin="anonymous" media="all" rel="stylesheet" data-href="https://github.githubassets.com/assets/dark_dimmed-0cfb2bb9254750b7.css" /><link data-color-theme="dark_dimmed_high_contrast" crossorigin="anonymous" media="all" rel="stylesheet" data-href="https://github.githubassets.com/assets/dark_dimmed_high_contrast-fc1b4de5e24f2a0b.css" />
+
+  <style type="text/css">
+    :root {
+      --tab-size-preference: 4;
+    }
+
+    pre, code {
+      tab-size: var(--tab-size-preference);
+    }
+  </style>
+
+    <link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/primer-primitives-0f17df7d0b69215c.css" />
+    <link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/primer-tailwind-compatible-138c6f02ddefb96b.css" />
+    <link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/global-ae015cf80c31db50.css" />
+    <link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/github-70dd3871fe1c22a3.css" />
+    <link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/tailwind-e9cf5a2c8d1debb5.css" />
+  <link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/repository-7a9d8bf8b88856de.css" />
+<link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/code-48fefd9ce2b80861.css" />
+
+  
+
+  <script type="application/json" id="client-env">{"locale":"en","featureFlags":["actions_caches_react_view","actions_enable_background_steps","actions_new_hosted_runner_image_select_sizes_and_versions","actions_runners_ssr","actions_workflow_language_service_allow_case_function","actions_workflows_react_toggle","agent_author_search_expansion","agent_author_search_expansion_ui_pulls","agent_sessions_ccr_review_effort","ai_resource_search","ai_resource_search_deeplinks","ai_resource_search_install","alternate_user_config_repo","billing_billable_licenses_complete_day","billing_discount_threshold_notification","billing_shared_compute_usage","blocked_user_ui_improvements","browser_stats_fixed_delivery_window","catalyst_lazy_define_indexed","ccr_implement_suggestion_refresh","client_experiment_assignment_forwarding","code_quality_coverage_insights","code_quality_enablement_banner_targeting","code_view_checks_live_updates","code_view_raf_sticky_lines","codespaces_prebuild_region_target_update","coding_agent_third_party_model_ui","command_palette_clear_text_button","command_palette_react","copilot-software-factories","copilot_a11y_enterprise_policies_ui","copilot_a11y_mcp_status","copilot_a11y_model_management","copilot_a11y_org_checkbox_positions","copilot_a11y_property_results_announcements","copilot_agent_snippy","copilot_api_agentic_issue_marshal_yaml","copilot_automation_continuous_history","copilot_automation_repo_mcp_servers","copilot_automations_pagination","copilot_base_model_policy_row","copilot_chat_clear_model_selection_for_default_change","copilot_chat_disable_model_picker_while_streaming","copilot_chat_increase_token_padding","copilot_chat_model_controls","copilot_css_textarea_autosize","copilot_custom_copilots","copilot_custom_copilots_feature_preview","copilot_duplicate_thread","copilot_extensions_removal_on_marketplace","copilot_fix_failed_workflows_all_skus","copilot_hide_hovercard","copilot_immersive_task_hyperlinking","copilot_issue_list_show_more","copilot_mission_control_agent_merge_fix_ci","copilot_mission_control_agent_merge_resolve_conflicts","copilot_mission_control_automation_grouping","copilot_mission_control_awps_batching","copilot_mission_control_create_pull_request_client_tool","copilot_mission_control_create_repository_client_tool","copilot_mission_control_early_stop","copilot_mission_control_environments_web_kickoff","copilot_mission_control_hide_task_list_counts","copilot_mission_control_messaging_app_dm_steering","copilot_mission_control_needs_attention","copilot_mission_control_pinned_tasks","copilot_mission_control_reasoning_effort","copilot_mission_control_reuse_project_workspace","copilot_mission_control_sandbox_request_image_override","copilot_mission_control_session_client_attribution","copilot_mission_control_task_alive_updates","copilot_mission_control_task_route_preloading","copilot_mission_control_task_sharing","copilot_mission_control_use_api_gateway","copilot_org_policy_page_focus_mode","copilot_policy_ui_refresh","copilot_quick_chat_recent_artifact_sessions","copilot_share_active_subthread","copilot_swe_agent_authorization_status_ui","copilot_swe_agent_automation_completed_trigger","copilot_swe_agent_automation_failed_trigger","copilot_swe_agent_automation_repository_owned","copilot_swe_agent_automation_resource_scoped_writes","copilot_swe_agent_code_scanning_alert_trigger","copilot_swe_agent_dependabot_alert_trigger","copilot_swe_agent_discussion_comment_trigger","copilot_swe_agent_discussion_opened_trigger","copilot_swe_agent_discussion_updated_trigger","copilot_swe_agent_hide_model_picker_if_only_auto","copilot_swe_agent_issue_assigned_trigger","copilot_swe_agent_issue_closed_trigger","copilot_swe_agent_issue_comment_trigger","copilot_swe_agent_issue_labeled_trigger","copilot_swe_agent_issue_reopened_trigger","copilot_swe_agent_issue_status_changed_trigger","copilot_swe_agent_mcp_permission_gate","copilot_swe_agent_merge_conflict_trigger","copilot_swe_agent_pr_comment_model_picker","copilot_swe_agent_pull_request_assigned_trigger","copilot_swe_agent_pull_request_closed_trigger","copilot_swe_agent_pull_request_comment_trigger","copilot_swe_agent_pull_request_converted_to_draft_trigger","copilot_swe_agent_pull_request_labeled_trigger","copilot_swe_agent_pull_request_merged_trigger","copilot_swe_agent_pull_request_opened_trigger","copilot_swe_agent_pull_request_ready_for_review_trigger","copilot_swe_agent_pull_request_reopened_trigger","copilot_swe_agent_pull_request_review_dismissed_trigger","copilot_swe_agent_pull_request_review_requested_trigger","copilot_swe_agent_pull_request_review_submitted_trigger","copilot_swe_agent_pull_request_review_thread_resolved_trigger","copilot_swe_agent_pull_request_review_thread_unresolved_trigger","copilot_swe_agent_pull_request_synchronize_trigger","copilot_swe_agent_secret_scanning_alert_trigger","copilot_swe_agent_sub_issue_added_trigger","copilot_swe_agent_use_subagents","copilot_task_api_github_rest_style","copilot_task_scoped_alive_channel","copilot_token_based_billing","copilot_user_can_upgrade_plan_field","datadog_rum","datadog_rum_custom_metrics","fgpat_permissions_selector_redesign","glc_code_quality_repo_settings_workflow_config","glc_secret_scanning_alert_list","global_issues_filtered_list_layout","global_nav_context_refresh","global_nav_optimize_mobile_size","home_dashboard_ga","in_product_messaging_datadog_monitoring","ipm_ubb_individual_budget_banner","issue_create_status_header","issue_fields_add_picker","issue_fields_multi_select","issue_relative_time_micro","issue_via_app_avatar","issue_viewer_activity_tab_onboarding_notice","issues_board_card_drawer","issues_board_hidden_groups","issues_board_query_discovery","issues_board_refresh_polling","issues_bounded_conversation","issues_filter_selection_deltas","issues_index_query_persistence","issues_lazy_load_comment_box_suggestions","issues_react_chrome_container_query_fix","issues_react_include_bots_in_pickers","issues_react_ui_feedback","issues_sidebar_views_section","labels_archiving","labels_archiving_info","landing_pages_ninetailed","lifecycle_label_name_updates","marketing_cookie_consent_banner","memex_live_update_hovercard","memex_mwl_filter_field_delimiter","memex_remove_deprecated_type_issue","memex_roadmap_drag_style","merge_queue_restricted_pushers_warning","merge_status_header_feedback","new_batched_queries_hook","noodles_copilot_personal_billing","noodles_covers","noodles_decision_highlights","noodles_html_preview_prompt","noodles_html_preview_prompt_takeover","noodles_index_layout","noodles_pause_doc_updates_at_capacity","noodles_with_primer","noodles_xmas_easter_egg","octocaptcha_origin_optimization","one_copilot_chat","one_copilot_chat_disable_ahp_pings","one_copilot_chat_disable_eager_resume","one_copilot_chat_resume_on_intent","one_copilot_code_menu_session","one_copilot_environment_strip_tour","one_copilot_image_generation","one_copilot_relaunch_announcement","planning_board_agent_task_status","pr_unified_on_empty_side","primer_react_blankslate_compact_default","primer_react_css_anchor_positioning","prs_contextual_comment_controls","prs_copilot_app_open_action","prs_copilot_assignee_session_indicator","prs_css_anchor_positioning","prs_desktop_checkout","prs_files_changed_persist_diff_entries","prs_mergeability_live_updates_trailing","prs_stale_session_block","prx_files","pull_request_file_tree_prefetch_on_hover_50ms","pull_request_files_virtualization","pull_request_persister","pull_request_virtualization_image_estimate","pull_request_virtualization_loader_batching","pull_request_virtualization_scroll_compensation","pull_request_virtualization_scroll_intent","pull_requests_deferred_highlight_fallback","pull_requests_persistent_whitespace_preferences","react_blob_ssr_content_visibility","react_data_router_nonblocking_revalidation","react_data_router_request_protection","react_data_router_tanstack_allowed","react_query_props_with_key","react_sandbox_future_tanstack","repo_app_issues_dashboard","repo_app_pulls_dashboard","repo_app_turbo","repo_import_custom_properties","repo_issues_sidebar_layout","repo_pulls_dashboard_surface","repos_contributors_limited_default_range","repository_suggester_elastic_search","rule_groups_ux","rulesets_actor_list_editor","sample_network_conn_type","scribe_artifacts_api","scribe_artifacts_html","secret_scanning_public_monitoring_hide_preview_labels","secret_scanning_public_monitoring_hide_validity_coming_soon","see_who_reacted","session_logs_ungroup_reasoning_text","set_sha256_on_repo_creation_form","sha256_repo_creation","site_banner_desktop_copilot_app","site_download_options_pixel_mona","site_global_banner_copilot_day_2026","site_global_banner_copilot_fusion_usage_2026","site_homepage_refresh_2026","speculation_rules_ui_service","swp_forms_disable_octocaptcha","track_notifications_settings_usage","trusted_types_policies","trusted_types_worker","turbo_link_eligibility_optimization","ui_route_code_view","ui_route_repos","ui_service_blue_bar","ui_service_gate_aware_external_check","ui_service_pin_primer_portal_root","ui_service_plain_link_soft_nav","ui_service_soft_nav_scroll_focus","unified_batch_pr_comments","update_issue_suggestions","viewscreen_sandbox","warn_inaccessible_attachments","webp_support"],"login":"HAKUKINGDOM","uiComputeCohort":"control","githubDomain":"https://github.com","copilotApiOverrideUrl":"https://api.individual.githubcopilot.com","cmcApiUrl":"https://api.github.com/cmc_internal/api"}</script>
+<script type="application/json" id="datadog-rum-config">{"version":1,"applicationId":"851db457-c3a9-463b-b2e5-906d1ef37118","clientToken":"eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaEpJaEpoZFhSb1pXNTBhV05oZEdWa0Jqb0dSVlE9IiwiZXhwIjoiMjAyNi0xMi0xM1QwMDo0MzoyMS4xNjZaIiwicHVyIjoiYnJvd3Nlcl9zdGF0czpjbGllbnRfdG9rZW4ifX0--ce096f30577715e5d2a0eaa4bd6001ab6611abc9","site":"datadoghq.com","service":"github-ui","env":"production","proxyUrl":"https://api.github.com/_private/browser/rum","sessionSampleRate":25.0,"profilingSampleRate":0.0}</script>
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/wp-runtime-76a72e98cb1b82de.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/app-runtime-075da30281752902.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/react-core-ec75c4fc7e03fcb0.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/45026-9880800216639602.js" />
+<script crossorigin="anonymous" type="module" src="https://github.githubassets.com/assets/core-b58490d3f0853ab7.js" defer="defer"></script>
+<link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/app-runtime.5ef1bfe98c43860d.module.css" />
+<link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/primer-react-css.18f05ef2b3ee563a.module.css" />
+<link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/react-core.2b7df7e729d552dc.module.css" />
+<script crossorigin="anonymous" type="module" src="https://github.githubassets.com/assets/code-menu-904d3e236119f3da.js" defer="defer"></script>
+    <link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/primer-react-2331338fb038c4aa.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/28372-3cae11b574c65d75.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/66821-8c23a7be639ecb46.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/13856-ddbfeee69db10277.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/94510-b9a14d11ab28022d.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/74314-d5103ce256cd4774.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/11346-ad2e9d5574ed67d2.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/5149-178e05e703acb4c3.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/69654-ebfc40968b604fe7.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/88575-ccdb83c997cda511.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/75151-e5a8378c36b9e8ed.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/20135-e90a55831be56a7f.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/14594-f91622e493c5b934.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/74801-6788888b7f7c9be4.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/77693-de9745522126ae74.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/14965-ee0d703a751bc036.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/44572-367964cd43bdefee.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/80057-6d697ba62cfd4172.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/92506-d4733a12486f02ba.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/86234-f766829e447e6360.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/37623-6f35fcc245543621.js" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/82965-c9949c91da1cd5c3.js" />
+<script crossorigin="anonymous" type="module" src="https://github.githubassets.com/assets/code-view-b678e74c8daf40a7.js" defer="defer"></script>
+<link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/code-view.8637d0ef9d1a31bf.module.css" />
+
+
+  <title>haku-mumerology/index (4).html at main · HAKUKINGDOM/haku-mumerology</title>
+
+
+
+  <meta name="route-pattern" content="/:user_id/:repository/blob/*name(/*path)" data-turbo-transient>
+  <meta name="route-controller" content="blob" data-turbo-transient>
+  <meta name="route-action" content="show" data-turbo-transient>
+  <meta name="fetch-nonce" content="v2:f856eec0-eada-a82b-5a22-50d9e3ee07b6">
+
+    
+  <meta name="current-catalog-service-hash" content="f3abb0cc802f3d7b95fc8762b94bdcb13bf39634c40c357301c4aa1d67a256fb">
+
+
+  <meta name="request-id" content="F5E5:1B43C5:E7C33:1A922A:6B1C9899" data-turbo-transient="true" /><meta name="html-safe-nonce" content="af7b871edde4db9ff42add740ffde2d4c798f05966c2dafb609b62136ee2c386" data-turbo-transient="true" /><meta name="visitor-payload" content="eyJyZWZlcnJlciI6Imh0dHBzOi8vZ2l0aHViLmNvbS9IQUtVS0lOR0RPTS9oYWt1LW11bWVyb2xvZ3kiLCJyZXF1ZXN0X2lkIjoiRjVFNToxQjQzQzU6RTdDMzM6MUE5MjJBOjZCMUM5ODk5IiwidmlzaXRvcl9pZCI6IjQ2OTYwMzk5ODEwNzYzMjYxNDEiLCJyZWdpb25fZWRnZSI6ImphcGFuZWFzdCIsInJlZ2lvbl9yZW5kZXIiOiJjZW50cmFsdXMifQ==" data-turbo-transient="true" /><meta name="visitor-hmac" content="29bf566eaa9515ed44ba635feea3b922ee61a7c89a6a807aa80995018f6b5cb2" data-turbo-transient="true" />
+
+
+    <meta name="hovercard-subject-tag" content="repository:1486495829" data-turbo-transient>
+
+
+  <meta name="github-keyboard-shortcuts" content="repository,source-code,file-tree,copilot" data-turbo-transient="true" />
+  
+
+  <meta name="selected-link" value="repo_source" data-turbo-transient>
+  <link rel="assets" href="https://github.githubassets.com/">
+
+    <meta name="google-site-verification" content="Apib7-x98H0j5cPqHWwSMm6dNU4GmODRoqxLiDzdx9I">
+
+<meta name="octolytics-url" content="https://collector.github.com/github/collect" /><meta name="octolytics-actor-id" content="365835437" /><meta name="octolytics-actor-login" content="HAKUKINGDOM" /><meta name="octolytics-actor-hash" content="8df82b2385fb0aee027e2fd0385608b1d6cbc6584d8a9c5b43cecbe7a39d2e87" />
+
+
+
+
+
+  <meta name="analytics-location" content="/&lt;user-name&gt;/&lt;repo-name&gt;/blob/show" data-turbo-transient="true" />
+
+  
+
+
+
+
+    <meta name="user-login" content="HAKUKINGDOM">
+
+  <link rel="sudo-modal" href="/sessions/sudo_modal">
+
+    <meta name="viewport" content="width=device-width">
+
+    
+
+      <meta name="description" content="Contribute to HAKUKINGDOM/haku-mumerology development by creating an account on GitHub.">
+
+      <link rel="search" type="application/opensearchdescription+xml" href="/opensearch.xml" title="GitHub">
+
+    <link rel="fluid-icon" href="https://github.com/fluidicon.png" title="GitHub">
+    <meta property="fb:app_id" content="1401488693436528">
+    <meta name="apple-itunes-app" content="app-id=1477376905, app-argument=https://github.com/HAKUKINGDOM/haku-mumerology/blob/main/index%20(4).html" />
+
+      <meta name="twitter:image" content="https://opengraph.githubassets.com/21a363ef1a2faa72d760e72742b357270c08cb888d8c2d1d3b0be3b91958b569/HAKUKINGDOM/haku-mumerology" /><meta name="twitter:site" content="@github" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="haku-mumerology/index (4).html at main · HAKUKINGDOM/haku-mumerology" /><meta name="twitter:description" content="Contribute to HAKUKINGDOM/haku-mumerology development by creating an account on GitHub." />
+  <meta property="og:image" content="https://opengraph.githubassets.com/21a363ef1a2faa72d760e72742b357270c08cb888d8c2d1d3b0be3b91958b569/HAKUKINGDOM/haku-mumerology" /><meta property="og:image:alt" content="Contribute to HAKUKINGDOM/haku-mumerology development by creating an account on GitHub." /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="600" /><meta property="og:site_name" content="GitHub" /><meta property="og:type" content="object" /><meta property="og:title" content="haku-mumerology/index (4).html at main · HAKUKINGDOM/haku-mumerology" /><meta property="og:url" content="https://github.com/HAKUKINGDOM/haku-mumerology/blob/main/index%20(4).html" /><meta property="og:description" content="Contribute to HAKUKINGDOM/haku-mumerology development by creating an account on GitHub." />
+  
+
+
+      <link rel="shared-web-socket" href="wss://alive.github.com/_sockets/u/365835437/ws?session=eyJ2IjoiVjMiLCJ1IjozNjU4MzU0MzcsInMiOjI0NzE3Mjc5OTAsImMiOjI3NTk3MTM3MjksInQiOjE3OTcwMzYyMDEsImEiOiJ3ZWIifQ==--7790d092a8dd1c0d9b41b3da740fb372f738ca1e668e4f055479f51992dd8182" data-refresh-url="/_alive" data-session-id="d3064881bbc37b6207e39f70946dac1c17adeb3e7c282abdc69bc2d611cd8ea1">
+
+      <meta name="hostname" content="github.com">
+
+
+      <meta name="keyboard-shortcuts-preference" content="all">
+      <meta name="hovercards-preference" content="true">
+      <meta name="announcement-preference-hovercard" content="true">
+
+        <meta name="expected-hostname" content="github.com">
+
+
+  <meta http-equiv="x-pjax-version" content="d6dede6ecc36375bfaa43c4b1971a1839282e3285ba9c235206fd2966fe3fe3c" data-turbo-track="reload">
+  <meta http-equiv="x-pjax-csp-version" content="89ab7f1d90d8be7f7d2692b8dc3439cb276423a84ef21f53d6c21c2c1f944e53" data-turbo-track="reload">
+  <meta http-equiv="x-pjax-css-version" content="b60c5cef84ce8436d53ba962ac01b02b08f0fc9ef042ed16f93ade875494fae0" data-turbo-track="reload">
+  <meta http-equiv="x-pjax-js-version" content="309dada432c1053fe95a4e7d1c4fe6e1987eb40a89cfe204e44788b33bdc4b8a" data-turbo-track="reload">
+
+  <meta name="turbo-cache-control" content="no-preview" data-turbo-transient="">
+
+        <link rel="stylesheet" href="https://github.githubassets.com/assets/app-runtime.5ef1bfe98c43860d.module.css" media="all" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://github.githubassets.com/assets/9987.fe57a0989ab97035.module.css" media="all" crossorigin="anonymous" />
+<link rel="modulepreload" href="https://github.githubassets.com/assets/app-runtime-075da30281752902.js" crossorigin="anonymous" />
+<link rel="modulepreload" href="https://github.githubassets.com/assets/primer-react-2331338fb038c4aa.js" crossorigin="anonymous" />
+<link rel="modulepreload" href="https://github.githubassets.com/assets/chunk-60383-16b29542211bfa2d.js" crossorigin="anonymous" />
+<link rel="modulepreload" href="https://github.githubassets.com/assets/61867-32bc9faad8a41189.js" crossorigin="anonymous" />
+<link rel="modulepreload" href="https://github.githubassets.com/assets/95458-eeb30c0a27e2078b.js" crossorigin="anonymous" />
+<link rel="modulepreload" href="https://github.githubassets.com/assets/71182-cde89508d8bc3de8.js" crossorigin="anonymous" />
+<link rel="modulepreload" href="https://github.githubassets.com/assets/45832-bd177f6b98b93663.js" crossorigin="anonymous" />
+<link rel="modulepreload" href="https://github.githubassets.com/assets/82440-d0d7da0bda93b06c.js" crossorigin="anonymous" />
+<link rel="modulepreload" href="https://github.githubassets.com/assets/chunk-17583-df93862ae9bf772e.js" crossorigin="anonymous" />
+<link rel="modulepreload" href="https://github.githubassets.com/assets/chunk-97769-0420be21572165a6.js" crossorigin="anonymous" />
+<link rel="modulepreload" href="https://github.githubassets.com/assets/chunk-33631-d56f2450c6959e43.js" crossorigin="anonymous" />
+<link rel="modulepreload" href="https://github.githubassets.com/assets/chunk-5754-43f04505db9f973b.js" crossorigin="anonymous" />
+<link rel="modulepreload" href="https://github.githubassets.com/assets/chunk-9987-6b28aa84502a6ab7.js" crossorigin="anonymous" />
+<link rel="modulepreload" href="https://github.githubassets.com/assets/chunk-dynamic-github-ui--code-view--pages-CodeViewBlobEntrypoint-eeea0d4d4ef3f5d9.js" crossorigin="anonymous" />
+  <meta name="turbo-cache-control" content="no-cache" data-turbo-transient>
+
+    <meta data-hydrostats="publish">
+
+  <meta name="go-import" content="github.com/HAKUKINGDOM/haku-mumerology git https://github.com/HAKUKINGDOM/haku-mumerology.git">
+
+  <meta name="octolytics-dimension-user_id" content="365835437" /><meta name="octolytics-dimension-user_login" content="HAKUKINGDOM" /><meta name="octolytics-dimension-repository_id" content="1486495829" /><meta name="octolytics-dimension-repository_nwo" content="HAKUKINGDOM/haku-mumerology" /><meta name="octolytics-dimension-repository_public" content="true" /><meta name="octolytics-dimension-repository_is_fork" content="false" /><meta name="octolytics-dimension-repository_network_root_id" content="1486495829" /><meta name="octolytics-dimension-repository_network_root_nwo" content="HAKUKINGDOM/haku-mumerology" />
+  <meta name="current-repo-nwo" content="HAKUKINGDOM/haku-mumerology" />
+
+
+
+    
+
+    <meta name="turbo-body-classes" content="logged-in env-production page-responsive text-rendering-optimize-speed">
+  <meta name="disable-turbo" content="false">
+
+
+  <meta name="browser-stats-url" content="https://api.github.com/_private/browser/stats">
+
+
+  <meta name="browser-errors-url" content="https://api.github.com/_private/browser/errors">
+
+  <meta name="release" content="1025a9ef92ae0f5500de143f793bec50a7325dc5" data-turbo-track="reload">
+  <meta name="ui-target" content="full">
+
+  <link rel="mask-icon" href="https://github.githubassets.com/assets/pinned-octocat-093da3e6fa40.svg" color="#000000">
+  <link rel="alternate icon" class="js-site-favicon" type="image/png" href="https://github.githubassets.com/favicons/favicon.png">
+  <link rel="icon" class="js-site-favicon" type="image/svg+xml" href="https://github.githubassets.com/favicons/favicon.svg" data-base-href="https://github.githubassets.com/favicons/favicon">
+
+<meta name="theme-color" content="#1e2327">
+<meta name="color-scheme" content="light dark" />
+
+  <meta name="msapplication-TileImage" content="/windows-tile.png">
+  <meta name="msapplication-TileColor" content="#ffffff">
+
+  <link rel="manifest" href="/manifest.json" crossOrigin="use-credentials">
+
+  </head>
+
+  <body class="logged-in env-production page-responsive text-rendering-optimize-speed" style="word-wrap: break-word;" >
+    <div data-turbo-body class="logged-in env-production page-responsive text-rendering-optimize-speed" style="word-wrap: break-word;" >
+      <div id="__primerPortalRoot__" style="z-index: 1000; position: absolute; width: 100%;" data-turbo-permanent></div>
+      
+
+    <div class="position-relative header-wrapper js-header-wrapper ">
+      <a href="#start-of-content" data-skip-target-assigned="false" class="tmp-p-3 color-bg-accent-emphasis color-fg-on-emphasis show-on-focus js-skip-to-content">Skip to content</a>
+
+      <span data-view-component="true" class="progress-pjax-loader Progress position-fixed width-full">
+    <span style="width: 0%;" data-view-component="true" class="Progress-item progress-pjax-loader-bar left-0 top-0 color-bg-accent-emphasis"></span>
+</span>      
+      <link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/chunk-lazy-react-partial-keyboard-shortcuts-dialog-4276f19035889b11.js" fetchpriority="low" />
+<link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/38963.51c46783957df2c0.module.css" />
+
+<react-partial
+  partial-name="keyboard-shortcuts-dialog"
+  data-ssr="false"
+  data-attempted-ssr="false"
+  data-react-profiling="false"
+>
+  
+  <script type="application/json" data-target="react-partial.embeddedData">{"props":{"docsUrl":"https://docs.github.com/get-started/accessibility/keyboard-shortcuts"}}</script>
+  <div data-target="react-partial.reactRoot"></div>
+</react-partial>
+
+
+
+
+
+      
+
+        
+            <link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/chunk-lazy-react-partial-app-install-banner-partial-9d4dc54a082fd0cd.js" fetchpriority="low" />
+<link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/34019.04ea694c3d6ff0e8.module.css" />
+
+<react-partial
+  partial-name="app-install-banner-partial"
+  data-ssr="false"
+  data-attempted-ssr="false"
+  data-react-profiling="false"
+>
+  
+  <script type="application/json" data-target="react-partial.embeddedData">{"props":{}}</script>
+  <div data-target="react-partial.reactRoot"></div>
+</react-partial>
+
+
+                    <link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/95223-ceb213fa2f0a0c97.js" fetchpriority="low" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/chunk-19431-160b2efded65a36b.js" fetchpriority="low" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/chunk-94592-83e61f034757ffd4.js" fetchpriority="low" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/66634-d5da8d2dba1a1627.js" fetchpriority="low" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/61867-32bc9faad8a41189.js" fetchpriority="low" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/13800-a9d09236b13a0c8d.js" fetchpriority="low" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/99576-81a44d150fe4602c.js" fetchpriority="low" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/4151-dd32f031bc47d909.js" fetchpriority="low" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/chunk-14681-d42dc1f0211359c9.js" fetchpriority="low" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/chunk-63163-a08832acd6d147d6.js" fetchpriority="low" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/chunk-63082-84a9ca3fe4db8bc6.js" fetchpriority="low" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/chunk-35217-0794cd3af89d7541.js" fetchpriority="low" />
+<link crossorigin="anonymous" rel="modulepreload" href="https://github.githubassets.com/assets/chunk-lazy-react-partial-global-nav-bar-006571a357fdbc7f.js" fetchpriority="low" />
+<link crossorigin="anonymous" media="all" rel="stylesheet" href="https://github.githubassets.com/assets/81758.a26fc1cad6a0a1a4.module.css" />
+
+<react-partial
+  partial-name="global-nav-bar"
+  data-ssr="true"
+  data-attempted-ssr="true"
+  data-react-profiling="false"
+>
+  
+  <script type="application/json" data-target="react-partial.embeddedData">{"props":{"contextRegion":{"crumbs":[{"crumb_type":"user","label":"HAKUKINGDOM","is_root":false,"href":"/HAKUKINGDOM"},{"crumb_type":"repository","label":"haku-mumerology","is_root":false,"href":"/HAKUKINGDOM/haku-mumerology"}],"localNavigation":[{"id":"code","icon":"code","label":"Code","href":"/HAKUKINGDOM/haku-mumerology","selectedLinks":["repo_source","repo_downloads","repo_commits","repo_releases","repo_tags","repo_branches","repo_packages","repo_deployments","repo_attestations"],"popoverTarget":false,"commandId":"repositories:go-to-code","reactNav":{"appTarget":"code-view","anchor":"code-view-repo-link"},"turboNav":{"frame":"repo-content-turbo-frame"}},{"id":"issues","icon":"issue-opened","label":"Issues","href":"/HAKUKINGDOM/haku-mumerology/issues","selectedLinks":["repo_issues","repo_labels","repo_milestones"],"count":0,"popoverTarget":false,"commandId":"repositories:go-to-issues","reactNav":{"appTarget":"repo","anchor":null},"turboNav":{"frame":"repo-content-turbo-frame"}},{"id":"pull-requests","icon":"git-pull-request","label":"Pull requests","href":"/HAKUKINGDOM/haku-mumerology/pulls","selectedLinks":["repo_pulls","checks"],"count":0,"popoverTarget":false,"commandId":"repositories:go-to-pull-requests","reactNav":{"appTarget":"repo","anchor":null},"turboNav":{"frame":"repo-content-turbo-frame"}},{"id":"agents","icon":"agent","label":"Agents","href":"/HAKUKINGDOM/haku-mumerology/agents?author=HAKUKINGDOM","selectedLinks":["repo_agents","repo_agents_task"],"popoverTarget":false,"commandId":"repositories:go-to-agents","reactNav":{"appTarget":"repo","anchor":null},"turboNav":{"frame":"repo-content-turbo-frame"}},{"id":"actions","icon":"play","label":"Actions","href":"/HAKUKINGDOM/haku-mumerology/actions","selectedLinks":["repo_actions"],"popoverTarget":false,"commandId":"repositories:go-to-actions","reactNav":{"appTarget":"repo","anchor":null},"turboNav":{"frame":"repo-content-turbo-frame"}},{"id":"projects","icon":"table","label":"Projects","href":"/HAKUKINGDOM/haku-mumerology/projects","selectedLinks":["repo_projects","new_repo_project","repo_project"],"popoverTarget":false,"commandId":"repositories:go-to-projects","reactNav":{"appTarget":"repo","anchor":null},"turboNav":{"frame":"repo-content-turbo-frame"}},{"id":"wiki","icon":"book","label":"Wiki","href":"/HAKUKINGDOM/haku-mumerology/wiki","selectedLinks":["repo_wiki"],"popoverTarget":false,"commandId":"repositories:go-to-wiki","reactNav":{"appTarget":null,"anchor":null},"turboNav":{"frame":"repo-content-turbo-frame"}},{"id":"security-and-quality","icon":"shield","label":"Security and quality","href":"/HAKUKINGDOM/haku-mumerology/security","selectedLinks":["security","overview","alerts","policy","token_scanning","code_scanning"],"count":0,"popoverTarget":false,"commandId":"repositories:go-to-security","reactNav":{"appTarget":null,"anchor":null},"turboNav":{"frame":"repo-content-turbo-frame"}},{"id":"insights","icon":"graph","label":"Insights","href":"/HAKUKINGDOM/haku-mumerology/pulse","selectedLinks":["repo_graphs","repo_contributors","dependency_graph","dependabot_updates","pulse","people","community"],"popoverTarget":false,"commandId":"repositories:go-to-insights","reactNav":{"appTarget":null,"anchor":null},"turboNav":{"frame":"repo-content-turbo-frame"}},{"id":"settings","icon":"gear","label":"Settings","href":"/HAKUKINGDOM/haku-mumerology/settings","selectedLinks":["code_review_limits","code_quality","codespaces_repository_settings","collaborators","custom_tabs","hooks","integration_installations","interaction_limits","issue_template_editor","key_links_settings","license_policy","notifications","repo_announcements","repo_branch_settings","repo_custom_properties","repo_keys_settings","repo_pages_settings","repo_protected_tags_settings","repo_rule_insights","repo_rule_insights_dashboard","repo_rules_bypass_requests","repo_rulesets","repo_settings_copilot_coding_guidelines","repo_settings_copilot_content_exclusion","repo_settings_copilot_dreams","repo_settings_copilot_internet_access","repo_settings_copilot_mcp","repo_settings_copilot_swe_agent","repo_settings_pull_request_policies","repo_settings","repo_suggestions_settings","reported_content","repository_actions_settings_add_new_runner","repository_actions_settings_general","repository_actions_settings_runner_details","repository_actions_settings_runners","repository_actions_settings","repository_actions_settings_policies","repository_actions_settings_policies_insights","repository_actions_settings_oidc_configuration","repository_drives_settings","repository_environments","role_details","secrets_settings_actions","secrets_settings_agents","secrets_settings_codespaces","secrets_settings_dependabot","secrets","security_analysis","security_products"],"popoverTarget":false,"commandId":"repositories:go-to-settings","reactNav":{"appTarget":null,"anchor":null},"turboNav":{"frame":"repo-content-turbo-frame"}}],"localNavigationUpdateChannel":"eyJjIjoicmVwbzoxNDg2NDk1ODI5OnVzZXI6MzY1ODM1NDM3OnNldHRpbmdzIiwidCI6MTc5NzAzNjIwMH0=--cb97832af0e90135bae6dc1b40b6cb96b8615fc08db623989243426aebe29592","selectedLink":null,"currentPath":"/HAKUKINGDOM/haku-mumerology/blob/main/index%20(4).html"},"owner":{"login":"HAKUKINGDOM","name":null,"avatarUrl":"https://avatars.githubusercontent.com/u/365835437?v=4"},"headerLogo":{"href":"/","aria-label":"Homepage "},"notifications":{"indicatorMode":"none","websocketChannel":"eyJjIjoibm90aWZpY2F0aW9uLWNoYW5nZWQ6MzY1ODM1NDM3IiwidCI6MTc5NzAzNjIwMH0=--6f04bc5e490d9f76bd114724645b5e6b354208d427e8cc596b986bf0c26089d2","fetchIndicatorSrc":"/notifications/indicator","fetchIndicatorEnabled":true},"issues":{"href":"/issues"},"pulls":{"href":"/pulls"},"contributedRepos":{"href":"/repos"},"copilot":{"show":true,"showAgentsButton":false,"showRelaunchAnnouncement":false,"licenseGrantNudge":null,"copilotChatUrl":"/github-copilot/chat","copilotApiUrl":"https://api.individual.githubcopilot.com"},"search":{"show":true,"showCommandPalette":true,"isSearchPage":false,"isJumpToSearch":false,"searchContext":{"scope":"repo:HAKUKINGDOM/haku-mumerology","current_repo_name":"haku-mumerology","current_repo_nwo":"HAKUKINGDOM/haku-mumerology","user_id":"HAKUKINGDOM"}},"commandPalette":{"version":1,"initialPath":"/HAKUKINGDOM/haku-mumerology/blob/main/index%20(4).html","config":{"version":1,"dialog":{"title":"Command palette","inputLabel":"Search pages","inputPlaceholder":"Search pages..."},"modes":[{"character":"*","placeholder":"Search pages..."}]},"host":{"activationHotkey":"Mod+k,Mod+Alt+k","commandModeHotkey":"Mod+Shift+K","defaultOpen":false,"defaultQuery":""},"routeContext":{"version":1,"routeKey":"a530165758a36beb693d90268188a735a54b633f68ccde0a8a6d60e4efdc2c71","rootPage":{"kind":"root","pageKey":"root","title":"GitHub"},"subject":{"id":"R_kgDOWJogVQ","type":"Repository"},"pages":[{"kind":"nested","pageKey":"owner:U_kgDOFc40rQ","title":"HAKUKINGDOM","label":"HAKUKINGDOM","scope":{"id":"U_kgDOFc40rQ","type":"User"}},{"kind":"nested","pageKey":"repository:R_kgDOWJogVQ","title":"HAKUKINGDOM/haku-mumerology","label":"haku-mumerology","scope":{"id":"R_kgDOWJogVQ","type":"Repository"}}]},"contextualPages":{"endpoint":"/command_palette/jump_to_page_navigation","cachePartition":"b83e10def873f4ed797513e69e87d4f7baf807b2974a2e7470042cd63a03e526"},"searchSettings":{"version":1,"cachePartition":"b83e10def873f4ed797513e69e87d4f7baf807b2974a2e7470042cd63a03e526","providers":[{"id":"commands","endpoint":"/command_palette/commands","type":"commands","debounce":0,"supportedModes":["\u003e"]},{"id":"jump_to_page_navigation","endpoint":"/command_palette/jump_to_page_navigation","type":"prefetched","debounce":0,"supportedModes":[""],"supportedScopeTypes":["","owner","repository"]},{"id":"issues","endpoint":"/command_palette/issues","type":"remote","debounce":200,"supportedModes":["#","#"],"supportedScopeTypes":["owner","repository",""]},{"id":"jump_to","endpoint":"/command_palette/jump_to","type":"remote","debounce":200,"supportedModes":["@","@"],"supportedScopeTypes":["","owner"]},{"id":"jump_to_members_only","endpoint":"/command_palette/jump_to_members_only","type":"remote","debounce":200,"supportedModes":["@","@","",""],"supportedScopeTypes":["","owner"]},{"id":"jump_to_members_only_prefetched","endpoint":"/command_palette/jump_to_members_only_prefetched","type":"prefetched","debounce":0,"supportedModes":["@","@","",""],"supportedScopeTypes":["","owner"]},{"id":"files","endpoint":"/command_palette/files","type":"files","debounce":0,"supportedModes":["/"],"supportedScopeTypes":["repository"]},{"id":"discussions","endpoint":"/command_palette/discussions","type":"remote","debounce":200,"supportedModes":["#"],"supportedScopeTypes":["owner","repository"]},{"id":"projects","endpoint":"/command_palette/projects","type":"remote","debounce":200,"supportedModes":["#","!"],"supportedScopeTypes":["owner","repository"]},{"id":"recent_issues","endpoint":"/command_palette/recent_issues","type":"prefetched","debounce":0,"supportedModes":["#","#"],"supportedScopeTypes":["owner","repository",""]},{"id":"teams","endpoint":"/command_palette/teams","type":"remote","debounce":200,"supportedModes":["@",""],"supportedScopeTypes":["owner"]},{"id":"name_with_owner_repository","endpoint":"/command_palette/name_with_owner_repository","type":"remote","debounce":200,"supportedModes":["@","@","",""],"supportedScopeTypes":["","owner"]}],"modes":[{"character":"#","placeholder":"Search issues and pull requests","scopeTypes":[""]},{"character":"#","placeholder":"Search issues, pull requests, discussions, and projects","scopeTypes":["owner","repository"]},{"character":"!","placeholder":"Search projects","scopeTypes":["owner","repository"]},{"character":"@","placeholder":"Search or jump to a user, organization, or repository","scopeTypes":[""]},{"character":"@","placeholder":"Search or jump to a repository","scopeTypes":["owner"]},{"character":"/","placeholder":"Search files","scopeTypes":["repository"]},{"character":"?","placeholder":""},{"character":"\u003e","placeholder":"Run a command"},{"character":"","placeholder":"Search or jump to...","scopeTypes":[""]},{"character":"","placeholder":"Search or jump to...","scopeTypes":["owner"]},{"character":"*","placeholder":"Search or jump to...","scopeTypes":["","owner","repository"]}],"resultGroups":[{"id":"top","title":"Top result","hint":"","limits":{},"defaultPriority":0},{"id":"commands","title":"Commands","hint":"Type \u003e to filter","limits":{"static_items_page":50,"issue":50,"pull_request":50,"discussion":50},"defaultPriority":1},{"id":"global_commands","title":"Global Commands","hint":"Type \u003e to filter","limits":{"issue":0,"pull_request":0,"discussion":0},"defaultPriority":2},{"id":"this_page","title":"This Page","hint":"","limits":{},"defaultPriority":3},{"id":"files","title":"Files","hint":"","limits":{},"defaultPriority":4},{"id":"default","title":"Default","hint":"","limits":{"static_items_page":50},"defaultPriority":5},{"id":"pages","title":"Pages","hint":"","limits":{"repository":10},"defaultPriority":6},{"id":"access_policies","title":"Access Policies","hint":"","limits":{},"defaultPriority":7},{"id":"organizations","title":"Organizations","hint":"","limits":{},"defaultPriority":8},{"id":"repositories","title":"Repositories","hint":"","limits":{},"defaultPriority":9},{"id":"references","title":"Issues, pull requests, and discussions","hint":"Type # to filter","limits":{},"defaultPriority":10},{"id":"teams","title":"Teams","hint":"","limits":{},"defaultPriority":11},{"id":"users","title":"Users","hint":"","limits":{},"defaultPriority":12},{"id":"memex_projects","title":"Projects","hint":"","limits":{},"defaultPriority":13},{"id":"footer","title":"Footer","hint":"","limits":{},"defaultPriority":15},{"id":"modes_help","title":"Modes","hint":"","limits":{},"defaultPriority":16},{"id":"filters_help","title":"Use filters in issues, pull requests, discussions, and projects","hint":"","limits":{},"defaultPriority":17}],"helpItems":[{"title":"Search for issues and pull requests","group":"modes_help","prefix":"#","hint":"#","scopeTypes":[""]},{"title":"Search for issues, pull requests, discussions, and projects","group":"modes_help","prefix":"#","hint":"#","scopeTypes":["owner","repository"]},{"title":"Search for organizations, repositories, and users","group":"modes_help","prefix":"@","hint":"@","scopeTypes":[""]},{"title":"Search for projects","group":"modes_help","prefix":"!","hint":"!","scopeTypes":["owner","repository"]},{"title":"Search for files","group":"modes_help","prefix":"/","hint":"/","scopeTypes":["repository"]},{"title":"Search your issues, pull requests, and discussions","group":"filters_help","prefix":"# author:@me","hint":"# author:@me"},{"title":"Filter to pull requests","group":"filters_help","prefix":"# is:pr","hint":"# is:pr"},{"title":"Filter to issues","group":"filters_help","prefix":"# is:issue","hint":"# is:issue"},{"title":"Filter to discussions","group":"filters_help","prefix":"# is:discussion","hint":"# is:discussion","scopeTypes":["owner","repository"]},{"title":"Filter to projects","group":"filters_help","prefix":"# is:project","hint":"# is:project","scopeTypes":["owner","repository"]},{"title":"Filter to open issues, pull requests, and discussions","group":"filters_help","prefix":"# is:open","hint":"# is:open"}],"tips":[{"title":"to search pull requests","prefix":"#","scopeTypes":["","owner","repository"]},{"title":"to search issues","prefix":"#","scopeTypes":["","owner","repository"]},{"title":"to search discussions","prefix":"#","scopeTypes":["owner","repository"]},{"title":"to search projects","prefix":"!","scopeTypes":["owner","repository"]},{"title":"to search teams","prefix":"@","scopeTypes":["owner"]},{"title":"to search people and organizations","prefix":"@","scopeTypes":[""]},{"title":"Go to your accessibility settings to change your keyboard shortcuts","scopeTypes":["","owner","repository"]},{"title":"Type author:@me to search your content","mode":"#","scopeTypes":["","owner","repository"]},{"title":"Type is:pr to filter to pull requests","mode":"#","scopeTypes":["","owner","repository"]},{"title":"Type is:issue to filter to issues","mode":"#","scopeTypes":["","owner","repository"]},{"title":"Type is:project to filter to projects","mode":"#","scopeTypes":["owner","repository"]},{"title":"Type is:open to filter to open content","mode":"#","scopeTypes":["","owner","repository"]}]},"rootCatalog":{"copilot":true,"explore":true},"scopePath":"/HAKUKINGDOM/haku-mumerology"},"enterpriseBar":{"show":false},"globalTransactionalMessage":[],"ipmNudgeDelivery":{"mode":"legacy"},"payloadsUrl":"/_global-navigation/payloads.json?can_toggle_site_admin_and_employee_status=0\u0026is_admin_mode_on=0\u0026is_ui_opted_out=0\u0026show_ui_opt_out=0\u0026v=9","contextRegionUrl":"/_global-navigation/context-region.json"}}</script>
+  <div data-target="react-partial.reactRoot"><link rel="preload" as="image" href="https://avatars.githubusercontent.com/u/365835437?v=4&amp;size=64"/><header aria-label="Global navigation menu" data-telemetry-action="global.header.region" data-component="Stack" class="GlobalNav appHeader__6OmbvL prc-Stack-Stack-UQ9k6" data-gap="none" data-direction="vertical" data-align="stretch" data-wrap="nowrap" data-justify="start" data-padding="none"><div data-component="Stack" class="prc-Stack-Stack-UQ9k6" data-direction="horizontal" data-align="center" data-wrap="nowrap" data-justify="center" data-padding="none"><div data-testid="top-nav-left" data-component="Stack" class="left__VBt0gv withLocalNavigation__FzpnU6 prc-Stack-Stack-UQ9k6" data-gap="condensed" data-direction="horizontal" data-align="stretch" data-wrap="nowrap" data-justify="start" data-padding="normal"><div data-loading-wrapper="true"><button data-component="IconButton" type="button" aria-haspopup="dialog" data-telemetry-action="global.nav.open_menu" class="prc-Button-ButtonBase-9n-Xk appHeaderButton__sQ5HIU prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="medium" data-variant="invisible" aria-labelledby="_R_1b9_"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-three-bars" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75ZM1.75 12h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Z"></path></svg></button></div><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="s" data-component="Tooltip" aria-hidden="true" id="_R_1b9_">Open menu</span><!--$!--><template data-dgst=""></template><!--/$--><a data-component="IconButton" type="button" class="prc-Button-ButtonBase-9n-Xk appHeaderHome__5NxwyK prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="medium" data-variant="invisible" aria-labelledby="_R_1j9_" href="/" data-discover="true"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-mark-github" viewBox="0 0 24 24" width="32" height="32" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"></path></svg></a><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="s" data-component="Tooltip" aria-hidden="true"><span id="_R_1j9_">Homepage <span class="prc-src-InternalVisuallyHidden-2YaI6">(<!-- -->g then d<!-- -->)</span></span><span class="prc-TooltipV2-KeybindingHintContainer-Ymj-3 prc-TooltipV2-HasTextBefore-fdOXj" aria-hidden="true" data-component="Tooltip.KeybindingHintContainer"><kbd class="prc-KeybindingHint-KeybindingHint-qpYIs prc-Text-Text-9mHv3" data-component="KeybindingHint" data-testid="keybinding-hint"><span class="prc-components-Chord-DdhWN prc-components-ChordOnEmphasis-O-4BS prc-components-ChordSmall-c-P-x prc-Text-Text-9mHv3" data-component="Text" data-kbd-chord="true"> <span class="prc-src-InternalVisuallyHidden-2YaI6">g</span><span aria-hidden="true">G</span></span><span class="prc-src-InternalVisuallyHidden-2YaI6">then</span> <span class="prc-components-Chord-DdhWN prc-components-ChordOnEmphasis-O-4BS prc-components-ChordSmall-c-P-x prc-Text-Text-9mHv3" data-component="Text" data-kbd-chord="true"> <span class="prc-src-InternalVisuallyHidden-2YaI6">d</span><span aria-hidden="true">D</span></span></kbd></span></span><div class="d-none"></div></div><div data-testid="top-nav-center" data-component="Stack" class="center__f1ujjY withLocalNavigation__FzpnU6 prc-Stack-Stack-UQ9k6" data-gap="condensed" data-direction="horizontal" data-align="stretch" data-wrap="nowrap" data-justify="start" data-padding="normal"><span hidden="" data-crumbs-take-phone-room=""></span><nav class="contextRegion__Wb1-GR contextRegionStackable__7G_WTv prc-Breadcrumbs-BreadcrumbsBase-3Gb-B" aria-label="Breadcrumbs" data-overflow="wrap" data-variant="normal" data-component="Breadcrumbs"><ol class="prc-Breadcrumbs-BreadcrumbsList-BKjpe"><li class="prc-Breadcrumbs-ItemWrapper-k0NLn"><a class="contextCrumb__Q8nET8 prc-Breadcrumbs-Item-jcraJ" data-component="Breadcrumbs.Item" href="/HAKUKINGDOM" data-discover="true"><span class="">HAKUKINGDOM</span></a></li><li class="prc-Breadcrumbs-ItemWrapper-k0NLn"><a class="contextCrumb__Q8nET8 repoPickerCrumb__56N_WW prc-Breadcrumbs-Item-jcraJ" data-component="Breadcrumbs.Item" href="/HAKUKINGDOM/haku-mumerology" data-discover="true"><span class="contextCrumbLast__l2P28s">haku-mumerology</span></a><div class="d-none"></div><button data-component="IconButton" type="button" aria-haspopup="true" aria-expanded="false" tabindex="0" class="prc-Button-ButtonBase-9n-Xk contextCrumb__Q8nET8 repoPickerDropdownButton__o-JgKh prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="small" data-variant="invisible" aria-labelledby="_R_drad9_" id="_R_1rad9_"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z"></path></svg></button><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="s" data-component="Tooltip" aria-hidden="true"><span id="_R_drad9_">Switch repository<span class="prc-src-InternalVisuallyHidden-2YaI6">(<!-- -->alt shift r<!-- -->)</span></span><span class="prc-TooltipV2-KeybindingHintContainer-Ymj-3 prc-TooltipV2-HasTextBefore-fdOXj" aria-hidden="true" data-component="Tooltip.KeybindingHintContainer"><kbd class="prc-KeybindingHint-KeybindingHint-qpYIs prc-Text-Text-9mHv3" data-component="KeybindingHint" data-testid="keybinding-hint"><span class="prc-components-Chord-DdhWN prc-components-ChordOnEmphasis-O-4BS prc-components-ChordSmall-c-P-x prc-Text-Text-9mHv3" data-component="Text" data-kbd-chord="true"> <span class="prc-src-InternalVisuallyHidden-2YaI6">alt</span><span aria-hidden="true">Alt</span> <span class="prc-src-InternalVisuallyHidden-2YaI6">shift</span><span aria-hidden="true">⇧</span> <span class="prc-src-InternalVisuallyHidden-2YaI6">r</span><span aria-hidden="true">R</span></span></kbd></span></span></li></ol></nav><div class="searchButtonGroup__lia0l0 foldsCommandPalette__islrnv prc-ButtonGroup-ButtonGroup-vFUrY" data-component="ButtonGroup"><div class="prc-ButtonGroup-Item-PqvDl"><button data-component="Button" type="button" aria-label="Open quick search dialog, type / to search" data-telemetry-action="global.header.open_search" class="prc-Button-ButtonBase-9n-Xk appHeaderButton__sQ5HIU searchButton__6Ru-S-" data-loading="false" data-size="medium" data-variant="invisible"><span data-component="buttonContent" data-align="center" class="prc-Button-ButtonContent-Iohp5"><span data-component="leadingVisual" class="prc-Button-Visual-YNt2F prc-Button-LeadingVisual-UySKu prc-Button-VisualWrap-E4cnq"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-search" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"></path></svg></span><span data-component="text" class="prc-Button-Label-FWkx3"><span class="placeholder__MIdoN6 text__t7BSCl value__JUFO_5">Type <kbd class="kbd__Qnh9QU">/</kbd> to search</span></span></span></button></div><div class="prc-ButtonGroup-Item-PqvDl"><button data-component="IconButton" type="button" aria-label="Command palette" disabled="" data-telemetry-action="global.header.open_command_palette" class="prc-Button-ButtonBase-9n-Xk appHeaderButton__sQ5HIU js-activate-command-palette compactAction__Bxg7ql prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="medium" data-variant="invisible" id="global-nav-command-palette-button"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-command-palette" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="m6.354 8.04-4.773 4.773a.75.75 0 1 0 1.061 1.06L7.945 8.57a.75.75 0 0 0 0-1.06L2.642 2.206a.75.75 0 0 0-1.06 1.061L6.353 8.04ZM8.75 11.5a.75.75 0 0 0 0 1.5h5.5a.75.75 0 0 0 0-1.5h-5.5Z"></path></svg></button></div></div><div class="d-none"></div></div><div data-testid="top-nav-right" data-component="Stack" class="right__5m36ST withLocalNavigation__FzpnU6 rightWithResponsiveCreateButton__JePGAt prc-Stack-Stack-UQ9k6" data-gap="condensed" data-direction="horizontal" data-align="center" data-wrap="nowrap" data-justify="start" data-padding="normal"><div data-testid="top-bar-actions" data-component="Stack" class="prc-Stack-Stack-UQ9k6" data-gap="condensed" data-direction="horizontal" data-align="center" data-wrap="nowrap" data-justify="start" data-padding="none"><div class="NarrowLeadingSpace__EuAHbg FoldsIntoMoreMenu__qUg6u4"><div class="Wrapper__gliA6s"><div class="prc-ButtonGroup-ButtonGroup-vFUrY" data-component="ButtonGroup"><div class="prc-ButtonGroup-Item-PqvDl"><div style="display:contents"><button data-component="IconButton" type="button" data-telemetry-action="global.header.open_copilot_chat" class="prc-Button-ButtonBase-9n-Xk appHeaderButton__sQ5HIU compactAction__Bxg7ql prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="medium" data-variant="invisible" aria-labelledby="_R_aiif9_" id="copilot-chat-header-button"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-copilot" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M7.998 15.035c-4.562 0-7.873-2.914-7.998-3.749V9.338c.085-.628.677-1.686 1.588-2.065.013-.07.024-.143.036-.218.029-.183.06-.384.126-.612-.201-.508-.254-1.084-.254-1.656 0-.87.128-1.769.693-2.484.579-.733 1.494-1.124 2.724-1.261 1.206-.134 2.262.034 2.944.765.05.053.096.108.139.165.044-.057.094-.112.143-.165.682-.731 1.738-.899 2.944-.765 1.23.137 2.145.528 2.724 1.261.566.715.693 1.614.693 2.484 0 .572-.053 1.148-.254 1.656.066.228.098.429.126.612.012.076.024.148.037.218.924.385 1.522 1.471 1.591 2.095v1.872c0 .766-3.351 3.795-8.002 3.795Zm0-1.485c2.28 0 4.584-1.11 5.002-1.433V7.862l-.023-.116c-.49.21-1.075.291-1.727.291-1.146 0-2.059-.327-2.71-.991A3.222 3.222 0 0 1 8 6.303a3.24 3.24 0 0 1-.544.743c-.65.664-1.563.991-2.71.991-.652 0-1.236-.081-1.727-.291l-.023.116v4.255c.419.323 2.722 1.433 5.002 1.433ZM6.762 2.83c-.193-.206-.637-.413-1.682-.297-1.019.113-1.479.404-1.713.7-.247.312-.369.789-.369 1.554 0 .793.129 1.171.308 1.371.162.181.519.379 1.442.379.853 0 1.339-.235 1.638-.54.315-.322.527-.827.617-1.553.117-.935-.037-1.395-.241-1.614Zm4.155-.297c-1.044-.116-1.488.091-1.681.297-.204.219-.359.679-.242 1.614.091.726.303 1.231.618 1.553.299.305.784.54 1.638.54.922 0 1.28-.198 1.442-.379.179-.2.308-.578.308-1.371 0-.765-.123-1.242-.37-1.554-.233-.296-.693-.587-1.713-.7Z"></path><path d="M6.25 9.037a.75.75 0 0 1 .75.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 .75-.75Zm4.25.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 1.5 0Z"></path></svg></button><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="s" data-component="Tooltip" aria-hidden="true" id="_R_aiif9_">Chat with Copilot</span></div></div><div class="prc-ButtonGroup-Item-PqvDl"><div class="d-none"></div><button data-component="ActionMenu.Button" type="button" aria-label="Open Copilot…" data-telemetry-action="global.copilot_menu.open_menu" aria-haspopup="true" aria-expanded="false" tabindex="0" class="prc-Button-ButtonBase-9n-Xk appHeaderButton__sQ5HIU CopilotMenu__oPrKz5 hide-sm hide-md" data-loading="false" data-size="medium" data-variant="invisible" id="_R_52if9_"><span data-component="buttonContent" data-align="center" class="prc-Button-ButtonContent-Iohp5"><span data-component="leadingVisual" class="prc-Button-Visual-YNt2F prc-Button-LeadingVisual-UySKu prc-Button-VisualWrap-E4cnq"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-copilot" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M7.998 15.035c-4.562 0-7.873-2.914-7.998-3.749V9.338c.085-.628.677-1.686 1.588-2.065.013-.07.024-.143.036-.218.029-.183.06-.384.126-.612-.201-.508-.254-1.084-.254-1.656 0-.87.128-1.769.693-2.484.579-.733 1.494-1.124 2.724-1.261 1.206-.134 2.262.034 2.944.765.05.053.096.108.139.165.044-.057.094-.112.143-.165.682-.731 1.738-.899 2.944-.765 1.23.137 2.145.528 2.724 1.261.566.715.693 1.614.693 2.484 0 .572-.053 1.148-.254 1.656.066.228.098.429.126.612.012.076.024.148.037.218.924.385 1.522 1.471 1.591 2.095v1.872c0 .766-3.351 3.795-8.002 3.795Zm0-1.485c2.28 0 4.584-1.11 5.002-1.433V7.862l-.023-.116c-.49.21-1.075.291-1.727.291-1.146 0-2.059-.327-2.71-.991A3.222 3.222 0 0 1 8 6.303a3.24 3.24 0 0 1-.544.743c-.65.664-1.563.991-2.71.991-.652 0-1.236-.081-1.727-.291l-.023.116v4.255c.419.323 2.722 1.433 5.002 1.433ZM6.762 2.83c-.193-.206-.637-.413-1.682-.297-1.019.113-1.479.404-1.713.7-.247.312-.369.789-.369 1.554 0 .793.129 1.171.308 1.371.162.181.519.379 1.442.379.853 0 1.339-.235 1.638-.54.315-.322.527-.827.617-1.553.117-.935-.037-1.395-.241-1.614Zm4.155-.297c-1.044-.116-1.488.091-1.681.297-.204.219-.359.679-.242 1.614.091.726.303 1.231.618 1.553.299.305.784.54 1.638.54.922 0 1.28-.198 1.442-.379.179-.2.308-.578.308-1.371 0-.765-.123-1.242-.37-1.554-.233-.296-.693-.587-1.713-.7Z"></path><path d="M6.25 9.037a.75.75 0 0 1 .75.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 .75-.75Zm4.25.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 1.5 0Z"></path></svg></span></span><span data-component="trailingAction" class="prc-Button-Visual-YNt2F prc-Button-VisualWrap-E4cnq"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z"></path></svg></span></button></div></div></div></div><div class="itemDivider__evIUv4 hide-sm hide-md"></div><button data-component="ActionMenu.Button" type="button" data-telemetry-action="global.create_menu.open_menu" aria-haspopup="true" aria-expanded="false" tabindex="0" class="prc-Button-ButtonBase-9n-Xk actionMenuButton__N7yYcY responsiveCreateMenu__PjQjPd hide-sm" data-loading="false" data-size="medium" data-variant="invisible" aria-labelledby="global-create-menu-tooltip-_R_6f9_" id="_R_mf9_"><span data-component="buttonContent" data-align="center" class="prc-Button-ButtonContent-Iohp5"><span data-component="leadingVisual" class="prc-Button-Visual-YNt2F prc-Button-LeadingVisual-UySKu prc-Button-VisualWrap-E4cnq"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-plus" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"></path></svg></span></span><span data-component="trailingAction" class="prc-Button-Visual-YNt2F prc-Button-VisualWrap-E4cnq"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z"></path></svg></span></button><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="s" data-component="Tooltip" aria-hidden="true" id="global-create-menu-tooltip-_R_6f9_">Create new...</span><div data-component="Stack" class="hide-sm hide-md prc-Stack-Stack-UQ9k6" data-gap="condensed" data-direction="horizontal" data-align="center" data-wrap="nowrap" data-justify="start" data-padding="none"><a data-component="IconButton" type="button" class="prc-Button-ButtonBase-9n-Xk appHeaderButton__sQ5HIU prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="medium" data-variant="invisible" aria-labelledby="_R_2of9_" href="/issues" data-discover="true"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-issue-opened" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"></path><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"></path></svg></a><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="s" data-component="Tooltip" aria-hidden="true" id="_R_2of9_">All issues</span><a data-component="IconButton" type="button" class="prc-Button-ButtonBase-9n-Xk appHeaderButton__sQ5HIU prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="medium" data-variant="invisible" aria-labelledby="_R_38f9_" href="/pulls" data-discover="true"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-git-pull-request" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"></path></svg></a><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="s" data-component="Tooltip" aria-hidden="true" id="_R_38f9_">All pull requests</span><a data-component="IconButton" type="button" class="prc-Button-ButtonBase-9n-Xk appHeaderButton__sQ5HIU prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="medium" data-variant="invisible" aria-labelledby="_R_3of9_" href="/repos" data-discover="true"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-repo" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg></a><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="s" data-component="Tooltip" aria-hidden="true" id="_R_3of9_">All repositories</span><div class="d-none"></div></div></div><a data-component="IconButton" type="button" class="prc-Button-ButtonBase-9n-Xk appHeaderButton__sQ5HIU compactAction__Bxg7ql prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="medium" data-variant="invisible" aria-labelledby="_R_an9_" id="global-nav-notifications-button" href="/notifications" data-discover="true"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-inbox" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M2.8 2.06A1.75 1.75 0 0 1 4.41 1h7.18c.7 0 1.333.417 1.61 1.06l2.74 6.395c.04.093.06.194.06.295v4.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25v-4.5c0-.101.02-.202.06-.295Zm1.61.44a.25.25 0 0 0-.23.152L1.887 8H4.75a.75.75 0 0 1 .6.3L6.625 10h2.75l1.275-1.7a.75.75 0 0 1 .6-.3h2.863L11.82 2.652a.25.25 0 0 0-.23-.152Zm10.09 7h-2.875l-1.275 1.7a.75.75 0 0 1-.6.3h-3.5a.75.75 0 0 1-.6-.3L4.375 9.5H1.5v3.75c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25Z"></path></svg></a><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="s" data-component="Tooltip" aria-hidden="true"><span id="_R_an9_">You have no unread notifications<span class="prc-src-InternalVisuallyHidden-2YaI6">(<!-- -->g then n<!-- -->)</span></span><span class="prc-TooltipV2-KeybindingHintContainer-Ymj-3 prc-TooltipV2-HasTextBefore-fdOXj" aria-hidden="true" data-component="Tooltip.KeybindingHintContainer"><kbd class="prc-KeybindingHint-KeybindingHint-qpYIs prc-Text-Text-9mHv3" data-component="KeybindingHint" data-testid="keybinding-hint"><span class="prc-components-Chord-DdhWN prc-components-ChordOnEmphasis-O-4BS prc-components-ChordSmall-c-P-x prc-Text-Text-9mHv3" data-component="Text" data-kbd-chord="true"> <span class="prc-src-InternalVisuallyHidden-2YaI6">g</span><span aria-hidden="true">G</span></span><span class="prc-src-InternalVisuallyHidden-2YaI6">then</span> <span class="prc-components-Chord-DdhWN prc-components-ChordOnEmphasis-O-4BS prc-components-ChordSmall-c-P-x prc-Text-Text-9mHv3" data-component="Text" data-kbd-chord="true"> <span class="prc-src-InternalVisuallyHidden-2YaI6">n</span><span aria-hidden="true">N</span></span></kbd></span></span><div class="d-none"></div><button data-component="IconButton" type="button" data-telemetry-action="global.header.open_more_actions" aria-haspopup="true" aria-expanded="false" tabindex="0" class="prc-Button-ButtonBase-9n-Xk appHeaderButton__sQ5HIU moreActionsButton__khfrA5 prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="medium" data-variant="invisible" aria-labelledby="_R_3sn9_" id="global-nav-more-actions-button"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-chevron-down" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M12.78 5.22a.749.749 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.06 0L3.22 6.28a.749.749 0 1 1 1.06-1.06L8 8.939l3.72-3.719a.749.749 0 0 1 1.06 0Z"></path></svg></button><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="s" data-component="Tooltip" aria-hidden="true" id="_R_3sn9_">More actions</span><div class="container__hAdIgW"><button data-component="IconButton" type="button" aria-haspopup="menu" data-login="HAKUKINGDOM" class="prc-Button-ButtonBase-9n-Xk anchor__zXCwGI prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="medium" data-variant="invisible" aria-labelledby="_R_av9_"><img data-component="Avatar" class="prc-Avatar-Avatar-0xaUi" alt="User avatar" width="32" height="32" style="--avatarSize-regular:32px" src="https://avatars.githubusercontent.com/u/365835437?v=4&amp;size=64" data-testid="github-avatar"/></button><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="s" data-component="Tooltip" aria-hidden="true" id="_R_av9_">Open user navigation menu</span></div></div></div><h2 class="prc-src-InternalVisuallyHidden-2YaI6">Repository navigation</h2><nav class="prc-components-UnderlineWrapper-eT-Yj prc-UnderlineNav-UnderlineWrapper-GWONT LocalNavigation__QHRW7C" aria-label="Repository" data-variant="inset" data-overflow-mode="wrap" data-hide-icons-breakpoint="medium"><ul class="prc-UnderlineNav-ItemsList-oj8gN prc-components-UnderlineItemList-xKlKC" role="list"><li role="presentation" aria-hidden="true" class="prc-UnderlineNav-WrapSpacer--aLgz"></li><li class="prc-UnderlineNav-UnderlineNavItem-syRjR"><a aria-current="page" data-tab-item="code" data-react-nav="code-view" data-react-nav-anchor="code-view-repo-link" data-turbo-frame="repo-content-turbo-frame" class="prc-components-UnderlineItem-7fP-n" href="/HAKUKINGDOM/haku-mumerology" data-discover="true"><span data-component="icon"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-code" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span data-component="text" data-content="Code">Code</span></a></li><li class="prc-UnderlineNav-UnderlineNavItem-syRjR"><a data-tab-item="issues" data-react-nav="repo" data-turbo-frame="repo-content-turbo-frame" class="prc-components-UnderlineItem-7fP-n" href="/HAKUKINGDOM/haku-mumerology/issues" data-discover="true"><span data-component="icon"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-issue-opened" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"></path><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"></path></svg></span><span data-component="text" data-content="Issues">Issues</span></a></li><li class="prc-UnderlineNav-UnderlineNavItem-syRjR"><a data-tab-item="pull-requests" data-react-nav="repo" data-turbo-frame="repo-content-turbo-frame" class="prc-components-UnderlineItem-7fP-n" href="/HAKUKINGDOM/haku-mumerology/pulls" data-discover="true"><span data-component="icon"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-git-pull-request" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"></path></svg></span><span data-component="text" data-content="Pull requests">Pull requests</span></a></li><li class="prc-UnderlineNav-UnderlineNavItem-syRjR"><a data-tab-item="agents" data-react-nav="repo" data-turbo-frame="repo-content-turbo-frame" class="prc-components-UnderlineItem-7fP-n" href="/HAKUKINGDOM/haku-mumerology/agents?author=HAKUKINGDOM" data-discover="true"><span data-component="icon"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-agent" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M14.5 8.9v-.052A2.956 2.956 0 0 0 11.542 5.9a.815.815 0 0 1-.751-.501l-.145-.348A3.496 3.496 0 0 0 7.421 2.9h-.206a3.754 3.754 0 0 0-3.736 4.118l.011.121a.822.822 0 0 1-.619.879A1.81 1.81 0 0 0 1.5 9.773v.14c0 1.097.89 1.987 1.987 1.987H4.5a.75.75 0 0 1 0 1.5H3.487A3.487 3.487 0 0 1 0 9.913v-.14C0 8.449.785 7.274 1.963 6.75A5.253 5.253 0 0 1 7.215 1.4h.206a4.992 4.992 0 0 1 4.586 3.024A4.455 4.455 0 0 1 16 8.848V8.9a.75.75 0 0 1-1.5 0Z"></path><path d="m8.38 7.67 2.25 2.25a.749.749 0 0 1 0 1.061L8.38 13.23a.749.749 0 1 1-1.06-1.06l1.719-1.72L7.32 8.731A.75.75 0 0 1 8.38 7.67ZM15 13.45h-3a.75.75 0 0 1 0-1.5h3a.75.75 0 0 1 0 1.5Z"></path></svg></span><span data-component="text" data-content="Agents">Agents</span></a></li><li class="prc-UnderlineNav-UnderlineNavItem-syRjR"><a data-tab-item="actions" data-react-nav="repo" data-turbo-frame="repo-content-turbo-frame" class="prc-components-UnderlineItem-7fP-n" href="/HAKUKINGDOM/haku-mumerology/actions" data-discover="true"><span data-component="icon"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-play" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"></path></svg></span><span data-component="text" data-content="Actions">Actions</span></a></li><li class="prc-UnderlineNav-UnderlineNavItem-syRjR"><a data-tab-item="projects" data-react-nav="repo" data-turbo-frame="repo-content-turbo-frame" class="prc-components-UnderlineItem-7fP-n" href="/HAKUKINGDOM/haku-mumerology/projects" data-discover="true"><span data-component="icon"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-table" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25ZM6.5 6.5v8h7.75a.25.25 0 0 0 .25-.25V6.5Zm8-1.5V1.75a.25.25 0 0 0-.25-.25H6.5V5Zm-13 1.5v7.75c0 .138.112.25.25.25H5v-8ZM5 5V1.5H1.75a.25.25 0 0 0-.25.25V5Z"></path></svg></span><span data-component="text" data-content="Projects">Projects</span></a></li><li class="prc-UnderlineNav-UnderlineNavItem-syRjR"><a data-tab-item="wiki" data-turbo-frame="repo-content-turbo-frame" class="prc-components-UnderlineItem-7fP-n" href="/HAKUKINGDOM/haku-mumerology/wiki" data-discover="true"><span data-component="icon"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-book" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"></path></svg></span><span data-component="text" data-content="Wiki">Wiki</span></a></li><li class="prc-UnderlineNav-UnderlineNavItem-syRjR"><a data-tab-item="security-and-quality" data-turbo-frame="repo-content-turbo-frame" class="prc-components-UnderlineItem-7fP-n" href="/HAKUKINGDOM/haku-mumerology/security" data-discover="true"><span data-component="icon"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-shield" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M7.467.133a1.748 1.748 0 0 1 1.066 0l5.25 1.68A1.75 1.75 0 0 1 15 3.48V7c0 1.566-.32 3.182-1.303 4.682-.983 1.498-2.585 2.813-5.032 3.855a1.697 1.697 0 0 1-1.33 0c-2.447-1.042-4.049-2.357-5.032-3.855C1.32 10.182 1 8.566 1 7V3.48a1.75 1.75 0 0 1 1.217-1.667Zm.61 1.429a.25.25 0 0 0-.153 0l-5.25 1.68a.25.25 0 0 0-.174.238V7c0 1.358.275 2.666 1.057 3.86.784 1.194 2.121 2.34 4.366 3.297a.196.196 0 0 0 .154 0c2.245-.956 3.582-2.104 4.366-3.298C13.225 9.666 13.5 8.36 13.5 7V3.48a.251.251 0 0 0-.174-.237l-5.25-1.68ZM8.75 4.75v3a.75.75 0 0 1-1.5 0v-3a.75.75 0 0 1 1.5 0ZM9 10.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg></span><span data-component="text" data-content="Security and quality">Security and quality</span></a></li><li class="prc-UnderlineNav-UnderlineNavItem-syRjR"><a data-tab-item="insights" data-turbo-frame="repo-content-turbo-frame" class="prc-components-UnderlineItem-7fP-n" href="/HAKUKINGDOM/haku-mumerology/pulse" data-discover="true"><span data-component="icon"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-graph" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M1.5 1.75V13.5h13.75a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1-.75-.75V1.75a.75.75 0 0 1 1.5 0Zm14.28 2.53-5.25 5.25a.75.75 0 0 1-1.06 0L7 7.06 4.28 9.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.25-3.25a.75.75 0 0 1 1.06 0L10 7.94l4.72-4.72a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042Z"></path></svg></span><span data-component="text" data-content="Insights">Insights</span></a></li><li class="prc-UnderlineNav-UnderlineNavItem-syRjR"><a data-tab-item="settings" data-turbo-frame="repo-content-turbo-frame" class="prc-components-UnderlineItem-7fP-n" href="/HAKUKINGDOM/haku-mumerology/settings" data-discover="true"><span data-component="icon"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-gear" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M8 0a8.2 8.2 0 0 1 .701.031C9.444.095 9.99.645 10.16 1.29l.288 1.107c.018.066.079.158.212.224.231.114.454.243.668.386.123.082.233.09.299.071l1.103-.303c.644-.176 1.392.021 1.82.63.27.385.506.792.704 1.218.315.675.111 1.422-.364 1.891l-.814.806c-.049.048-.098.147-.088.294.016.257.016.515 0 .772-.01.147.038.246.088.294l.814.806c.475.469.679 1.216.364 1.891a7.977 7.977 0 0 1-.704 1.217c-.428.61-1.176.807-1.82.63l-1.102-.302c-.067-.019-.177-.011-.3.071a5.909 5.909 0 0 1-.668.386c-.133.066-.194.158-.211.224l-.29 1.106c-.168.646-.715 1.196-1.458 1.26a8.006 8.006 0 0 1-1.402 0c-.743-.064-1.289-.614-1.458-1.26l-.289-1.106c-.018-.066-.079-.158-.212-.224a5.738 5.738 0 0 1-.668-.386c-.123-.082-.233-.09-.299-.071l-1.103.303c-.644.176-1.392-.021-1.82-.63a8.12 8.12 0 0 1-.704-1.218c-.315-.675-.111-1.422.363-1.891l.815-.806c.05-.048.098-.147.088-.294a6.214 6.214 0 0 1 0-.772c.01-.147-.038-.246-.088-.294l-.815-.806C.635 6.045.431 5.298.746 4.623a7.92 7.92 0 0 1 .704-1.217c.428-.61 1.176-.807 1.82-.63l1.102.302c.067.019.177.011.3-.071.214-.143.437-.272.668-.386.133-.066.194-.158.211-.224l.29-1.106C6.009.645 6.556.095 7.299.03 7.53.01 7.764 0 8 0Zm-.571 1.525c-.036.003-.108.036-.137.146l-.289 1.105c-.147.561-.549.967-.998 1.189-.173.086-.34.183-.5.29-.417.278-.97.423-1.529.27l-1.103-.303c-.109-.03-.175.016-.195.045-.22.312-.412.644-.573.99-.014.031-.021.11.059.19l.815.806c.411.406.562.957.53 1.456a4.709 4.709 0 0 0 0 .582c.032.499-.119 1.05-.53 1.456l-.815.806c-.081.08-.073.159-.059.19.162.346.353.677.573.989.02.03.085.076.195.046l1.102-.303c.56-.153 1.113-.008 1.53.27.161.107.328.204.501.29.447.222.85.629.997 1.189l.289 1.105c.029.109.101.143.137.146a6.6 6.6 0 0 0 1.142 0c.036-.003.108-.036.137-.146l.289-1.105c.147-.561.549-.967.998-1.189.173-.086.34-.183.5-.29.417-.278.97-.423 1.529-.27l1.103.303c.109.029.175-.016.195-.045.22-.313.411-.644.573-.99.014-.031.021-.11-.059-.19l-.815-.806c-.411-.406-.562-.957-.53-1.456a4.709 4.709 0 0 0 0-.582c-.032-.499.119-1.05.53-1.456l.815-.806c.081-.08.073-.159.059-.19a6.464 6.464 0 0 0-.573-.989c-.02-.03-.085-.076-.195-.046l-1.102.303c-.56.153-1.113.008-1.53-.27a4.44 4.44 0 0 0-.501-.29c-.447-.222-.85-.629-.997-1.189l-.289-1.105c-.029-.11-.101-.143-.137-.146a6.6 6.6 0 0 0-1.142 0ZM11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9.5 8a1.5 1.5 0 1 0-3.001.001A1.5 1.5 0 0 0 9.5 8Z"></path></svg></span><span data-component="text" data-content="Settings">Settings</span></a></li></ul><div class="prc-UnderlineNav-MoreButtonContainer-Dnrq6"><div class="prc-UnderlineNav-MoreButtonDivider-dN0a-"></div><button data-component="overflow-menu-button" type="button" aria-haspopup="true" aria-expanded="false" tabindex="0" class="prc-Button-ButtonBase-9n-Xk prc-UnderlineNav-MoreButton-Y8soj" data-loading="false" data-size="medium" data-variant="invisible" id="_R_1afp_"><span data-component="buttonContent" data-align="center" class="prc-Button-ButtonContent-Iohp5"><span data-component="text" class="prc-Button-Label-FWkx3"><span>More<span class="prc-src-InternalVisuallyHidden-2YaI6"> items</span></span></span></span><span data-component="trailingAction" class="prc-Button-Visual-YNt2F prc-Button-VisualWrap-E4cnq"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z"></path></svg></span></button></div></nav><div class="d-none"></div></header></div>
+</react-partial>
+
+
+
+
+      
+        <div hidden="hidden" data-view-component="true" class="js-stale-session-flash stale-session-flash flash flash-warn flash-full">
+  
+          <svg aria-hidden="true" data-component="Octicon" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-alert">
+    <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path>
+</svg>
+          <span class="js-stale-session-flash-signed-in" hidden>You signed in with another tab or window. <a class="Link--inTextBlock" href="">Reload</a> to refresh your session.</span>
+          <span class="js-stale-session-flash-signed-out" hidden>You signed out in another tab or window. <a class="Link--inTextBlock" href="">Reload</a> to refresh your session.</span>
+          <span class="js-stale-session-flash-switched" hidden>You switched accounts on another tab or window. <a class="Link--inTextBlock" href="">Reload</a> to refresh your session.</span>
+
+    <button id="icon-button-d6e831d2-6b50-4bb6-8f6d-51f87b3ee525" aria-labelledby="tooltip-aa56a23c-621c-478e-b34e-b1311424a93e" type="button" data-view-component="true" class="Button Button--iconOnly Button--invisible Button--medium flash-close js-flash-close">  <svg aria-hidden="true" data-component="Octicon" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-x Button-visual">
+    <path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8 9.06l-3.22 3.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"></path>
+</svg>
+</button><tool-tip id="tooltip-aa56a23c-621c-478e-b34e-b1311424a93e" for="icon-button-d6e831d2-6b50-4bb6-8f6d-51f87b3ee525" popover="manual" data-direction="s" data-type="label" data-view-component="true" class="sr-only position-absolute">Dismiss alert</tool-tip>
+
+
+  
+</div>
+          
+
+          
+            <include-fragment src="/in-product-messaging/copilot-budget-request-banner?page_path=%2FHAKUKINGDOM%2Fhaku-mumerology%2Fblob%2Fmain%2Findex%2520%284%29.html" data-nonce="v2:f856eec0-eada-a82b-5a22-50d9e3ee07b6" data-view-component="true">
+  
+  <div data-show-on-forbidden-error hidden>
+    <div class="Box">
+  <div class="blankslate-container">
+    <div data-view-component="true" class="blankslate blankslate-spacious color-bg-default rounded-2">
+      
+
+      <h3 data-view-component="true" class="blankslate-heading">        Uh oh!
+</h3>
+      <p data-view-component="true" class="blankslate-description">        <p class="color-fg-muted my-2 mb-2 ws-normal">There was an error while loading. <a class="Link--inTextBlock" data-turbo="false" href="" aria-label="Please reload this page">Please reload this page</a>.</p>
+</p>
+
+</div>  </div>
+</div>  </div>
+</include-fragment>
+
+            
+    </div>
+
+  <div id="start-of-content" class="show-on-focus"></div>
+
+
+
+
+
+
+
+
+    <div id="js-flash-container" class="flash-container" data-turbo-replace>
+
+
+
+
+
+  <template class="js-flash-template">
+    
+<div class="flash flash-full {{ className }}">
+  <div >
+    <button autofocus class="flash-close js-flash-close" type="button" aria-label="Dismiss this message">
+      <svg aria-hidden="true" data-component="Octicon" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-x">
+    <path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8 9.06l-3.22 3.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"></path>
+</svg>
+    </button>
+    <div aria-atomic="true" role="alert" class="js-flash-alert">
+      
+      <div>{{ message }}</div>
+
+    </div>
   </div>
-  <div class="row" style="margin-top:10px">
-    <label>運勢を見る年（初期値は今年）<input id="py" class="y" type="number" inputmode="numeric"></label>
-    <button id="go">計算する</button>
-  </div>
-  <p id="msg" class="err"></p>
+</div>
+  </template>
 </div>
 
-<div id="result"></div>
-<button id="printbtn" class="noprint">年間運勢と12か月をPDFで保存</button>
-<p id="pdfhint" class="mute noprint"></p>
-<details id="pdfhelp" class="mute noprint" style="display:none;margin:6px 0">
-  <summary>PDFの保存方法（スマホ・パソコン）</summary>
-  <p><b>パソコン（Chrome・Edge）</b>：印刷画面の「送信先」を「PDFに保存」にし、用紙「A4」、余白「なし」、「背景のグラフィック」をオンにして保存します。</p>
-  <p><b>iPhone（Safari）</b>：印刷画面で、プレビューを2本指で広げて拡大 → 左下または右上の共有ボタン →「ファイルに保存」。</p>
-  <p><b>Android（Chrome）</b>：印刷画面の「プリンタ」を「PDFに保存」にして、下の保存ボタンを押します。</p>
-  <p>LINE・Instagramなどアプリ内の画面では保存できないことがあります。SafariやChromeで開き直してください。</p>
-</details>
 
-<details class="card noprint"><summary>開発用：計算テスト</summary>
-  <p class="mute">手計算で出した「正解」と、プログラムの答えを自動で見比べます。✕ が出たら計算にミスがあります。</p>
-  <button id="runTests">全テストを実行</button>
-  <p id="summary" style="font-weight:700"></p>
-  <div class="scroll"><table>
-    <thead><tr><th>メモ</th><th>生年月日 / 対象年</th><th>正解 運/誕/年</th><th>結果 運/誕/年</th><th>判定</th><th></th></tr></thead>
-    <tbody id="tbody"></tbody>
-  </table></div>
-</details>
-</main>
+    
+  <notification-shelf-watcher data-base-url="https://github.com/notifications/beta/shelf" data-channel="eyJjIjoibm90aWZpY2F0aW9uLWNoYW5nZWQ6MzY1ODM1NDM3IiwidCI6MTc5NzAzNjIwMX0=--4e4b6461d2b8a6d0472cedd39c7fa3b386872769fc97c6a70d20a8b0b0ec00a3" data-view-component="true" class="js-socket-channel"></notification-shelf-watcher>
+  <div hidden data-initial data-target="notification-shelf-watcher.placeholder"></div>
 
-<script>
-const MASTER = [11, 22, 33];
 
-/* ===== 解説データ（ここだけ直せば文章が変わります） =====
-   運命数（12種）・誕生日数（11種）：n=題名 k=キーワード p=基本的な性格 t=才能 s=得意なこと w=注意点 a=テーマとアドバイス
-   形：LIFE[数字] = {n:"題名", p:"基本的な性格", t:"才能", s:"得意なこと", w:"注意点", a:"テーマとアドバイス"} */
-const LIFE = {
-1:{n:"先頭を歩く孤高の王",k:"始動・独立",p:"「自分の道は自分で決める」。それが運命数1の流儀じゃ。誰かの足跡をなぞるより、まだ誰も踏んでおらぬ新雪に、最初の一歩をつけたい。負けず嫌いで、決めたら動きが早い。堂々とした態度の奥には「ちゃんとやれておるかのう」という繊細さも潜んでおるが、俺様にはお見通しじゃ。",t:"ゼロから物事を始める力じゃ。みなが立ち止まる場面で「こっちじゃ」と言える決断力は、王の素質そのものじゃぞ。",s:"新しい企画の立ち上げ、方針を決めること、前例のない場所での一番乗り。独自のやり方を貫くことも得意じゃ。",w:"「俺様がやったほうが早い」は便利な言葉じゃが、使いすぎると、気づけば周りに誰もおらぬ、ということになりかねん。頼ることは弱さではなく、王の大事な仕事じゃ。",a:"先頭に立つだけでなく、「ついていきたい」と思われる王になることが課題じゃ。強さを見せる日と、肉球の力を抜く日の両方を持つがよい。"},
-2:{n:"そっと寄り添う名参謀",k:"調和・共感",p:"場の空気や相手の気持ちを感じ取る感度の高さが、運命数2の持ち味じゃ。争うより、みなが心地よくいられる形を探したがる。ひなたで喉を鳴らすような穏やかさがある一方、ひげ（アンテナ）が繊細な分、傷つきやすい面もあるのう。",t:"人と人のあいだに入り、ほどよくつなぎ、場をやわらげる力じゃ。目立たぬが、国になくてはならぬ才能じゃぞ。",s:"聞き役、サポート役、橋渡し。誰かの「言葉にならぬ気持ち」をくみ取ること。二人三脚で進める仕事も向いておる。",w:"相手に合わせすぎて、自分の本音を後回しにしがちじゃ。「どちらでもいいよ」が口ぐせになっておらぬか？ 飲み込んだ言葉が重なると、ある日ふいに爪が出るぞ。",a:"自分の気持ちも、れっきとした「意見」じゃ。そっと出して構わぬ。寄り添う優しさは、自分自身にも向けてやるがよい。"},
-3:{n:"陽だまりをつくる表現者",k:"表現・楽しさ",p:"運命数3がそこにいるだけで、場がぱっと明るくなる。好奇心いっぱいで遊び心があり、おしゃべりも楽しい。猫じゃらしを見つけた子猫のように、面白いものには全力で飛びつくのじゃ。その明るさの裏で、気分の波に振り回される日もあるがのう。",t:"思ったことを、言葉や形にして届ける力じゃ。その一言で、人は笑い、肩の力が抜ける。これは立派な魔法じゃぞ。",s:"話す、書く、描く、盛り上げる。アイデアを出すことや、人を楽しませること。ひらめきを形にする場面で輝くのじゃ。",w:"あれもこれも気になって、仕上げる前に次へ飛びつきがちじゃ。それと、本当に大事な気持ちを冗談でごまかすクセはないか？ 笑いの陰に本音をしまいこむでないぞ。",a:"楽しむことを、真剣にやるのじゃ。そなたが楽しそうにしておること自体が、周りへの贈り物になる。堂々と陽だまりの真ん中に座るがよい。"},
-4:{n:"コツコツ積み上げる城の石工",k:"土台・継続",p:"運命数4は、安心を生む人じゃ。約束を守り、段取りを整え、一歩ずつ確かめて進む。派手さはなくとも、いるだけで「ここは大丈夫じゃ」と思わせる。猫でいえば、日当たりも風通しも知り尽くした、特等席の主じゃな。",t:"物事を形にし、積み上げて続ける力じゃ。才能とは、ひらめきだけではない。続けられることも、れっきとした才能じゃぞ。",s:"計画を立てること、仕組みを整えること、細かい確認、責任をもって最後までやり抜くこと。信頼を少しずつ積むのも得意じゃ。",w:"きちんとしすぎるあまり、予定外のことに固まりやすい。「こうあるべき」が強くなると、自分にも人にも厳しくなるぞ。休むのも仕事のうちじゃ。",a:"しっかりした土台の上で、少し遊んでみることじゃ。完璧でなくとも、城は立つ。たまには屋根の上で昼寝をしてみるがよい。"},
-5:{n:"どこへでも跳ぶ自由な冒険猫",k:"自由・変化",p:"同じ場所に長くいると、しっぽがそわそわしてくる。それが運命数5じゃ。新しい風が好きで、順応も早く、どこへ行っても馴染める。塀から塀へひらりと渡るような身軽さで、退屈な日常を面白い日常に変えてしまうのう。",t:"変化を恐れず、むしろ楽しめる力じゃ。状況が変わっても軽やかに着地できるのは、猫に負けぬ身のこなしじゃぞ。",s:"新しい環境になじむこと、人と出会うこと、情報を集めて発信すること。臨機応変な対応や、いろいろな経験を結びつけること。",w:"自由を求めるあまり、飽きっぽくなったり、約束が軽くなったりしがちじゃ。あちこち跳ぶうちに、足元に何も残らぬと寂しいぞ。",a:"自由とは、好き放題のことではない。「自分で選んだ」と胸を張れることじゃ。冒険の途中で、ひとつだけ大事な拠点を持つと、いっそう軽やかに跳べるぞ。"},
-6:{n:"みんなを包むあたたかな守り手",k:"愛情・責任",p:"困っておる者を見ると放っておけない。それが運命数6の情の厚さじゃ。家族や仲間のために動くのが自然で、居場所を心地よく整えるのも上手い。子猫の毛づくろいをする母猫のごとく、世話を焼いてこそ落ち着くのじゃな。",t:"人を思いやり、支える力じゃ。美しいものや心地よいものを見分けるセンスも、あわせて持っておる。",s:"世話をすること、相談に乗ること、場を整えること。責任ある立場で人をまとめることや、バランスよく調整することも向いておる。",w:"頼られると断れぬうえ、「こんなにしてあげたのに」と思い始めたら、それは疲れておる合図じゃぞ。世話の焼きすぎで、相手が自分で育つ機会を奪うこともある。",a:"自分も、世話される側になってよいのじゃ。愛を配る者は、まず自分の器を満たすがよい。たまには俺様のように、ただ撫でられておれ。"},
-7:{n:"静かに真理を探る塔の賢者",k:"探究・内省",p:"物事の奥にある「なぜ」を知りたがる探求者、それが運命数7じゃ。ひとりの時間が好きで、考えごとをしておるときがいちばん落ち着く。窓辺からじっと外を眺める猫のように、一見ぼんやりして見えて、頭の中ではいろいろ回っておる。その観察眼は鋭いぞ。",t:"深く考え、本質を見抜く力じゃ。表面の情報に流されず、自分なりの答えにたどり着く。この分析力と直感は、立派な宝じゃぞ。",s:"調べること、分析、専門性を深めること。ひとつのことを突き詰める集中力も、静かに考えて答えを出すことも得意じゃ。",w:"考えすぎて動けなくなったり、「どうせ分かってもらえぬ」と心を閉ざしたりしがちじゃ。決めつける前に、少しだけ言葉にしてみよ。",a:"知ったことは、分かち合ってこそ光る。塔にこもるだけでなく、ときどき窓を開けて、考えを聞かせてやるのじゃ。聞きたい者は、案外おるぞ。"},
-8:{n:"力と責任を背負う玉座の実務家",k:"実現・成果",p:"目標を決めたらやり遂げる。現実を動かす実力者の数字が、運命数8じゃ。意志が強く、責任ある立場を任されることも多い。縄張りを見回る王のようにどっしり構えておるが、内心では「期待に応えねば」と思っておるのじゃろう。",t:"物事を形にして、成果へ導く力じゃ。人や資源をまとめ、大きな流れをつくる。いわば国をまとめる才覚じゃな。",s:"目標設定、マネジメント、交渉、計画を現実にすること。大きな仕事や責任を任されたときに、力を発揮するのじゃ。",w:"成果に全力で突っ込み、休むことを忘れがちじゃ。「結果が出なければ価値がない」と自分を測りだしたら要注意じゃぞ。力の使い方次第で、強引に見えることもある。",a:"力は、守りたいもののためにあるのじゃ。豊かさとは、手に入れた量だけでなく、分かち合える温かさでもある。玉座の背もたれに、たまにはもたれるがよい。"},
-9:{n:"広い心で見守る夕暮れの賢王",k:"共感・完結",p:"人の痛みがよく分かり、誰かのために何かしたいという気持ちが自然と湧いてくる。それが運命数9じゃ。理想が高く、視野も広い。夕暮れの窓辺から街じゅうを静かに見守る猫のような、大きな包容力があるのう。",t:"共感する力と、広い視野じゃ。立場の違う人々の気持ちを理解し、大きな視点で物事を見渡せる。人の心をほぐす力は、俺様も一目置いておるぞ。",s:"人の話を受け止めること、誰かを支える活動、ものごとを大きな視点でとらえること。芸術的な感性を活かすことにも向いておる。",w:"与えるばかりで、報われぬと感じて疲れてしまうことがある。それと、終わったことを手放すのが少し苦手じゃ。抱えた荷物は、時には下ろしてよいのじゃぞ。",a:"手放すことは、失うことではない。新しいものが入る場所をつくることじゃ。その優しさを、まず自分にも向けてやれ。すると、見える景色がもっとやわらかくなるぞ。"},
-11:{n:"夜の屋根で月を読む直感の預言者",k:"直感・ひらめき・感受性",p:"理屈より先に「分かってしまう」。それが運命数11じゃ。人の気持ちや場の空気を、ひげどころか全身で受け取ってしまう。夜の屋根の上で、月の満ち欠けにそっと耳を澄ます猫のような人じゃのう。理想が高く、ひらめきの強さは群を抜いておるが、そのぶん心も揺れやすい。",t:"目に見えぬものを感じ取る力と、それを人に伝えて灯りにする力じゃ。その一言で、迷っていた者が「それじゃ」と顔を上げる。これは、数ある数字の中でもなかなか稀な才能じゃぞ。",s:"直感を頼りにしたひらめきの発想、人の心に届く言葉や表現、悩んでいる人の背中をそっと押すこと。芸術、創作、カウンセリングのような分野とも相性がよい。",w:"受け取る力が強いぶん、人混みや人の感情に疲れやすいぞ。感じすぎて眠れぬ夜もあろう。理想と現実の差に落ち込み、「どうせ自分は」と殻にこもるのも、この数字の悪いクセじゃ。",a:"直感は、使い方次第で大きな灯りになる。ただし灯りも、油が切れれば消えてしまう。ひとりで静かに休む時間を、予定にきちんと入れておくがよい。迷ったら「2」の優しさに戻って、身近な人にそっと寄り添うところから始めるのじゃ。"},
-22:{n:"王国の設計図を引く大建築家",k:"構想の実現・現実化・スケール",p:"頭の中に、でっかい城が建っておる。それが運命数22じゃ。夢を語るだけで終わらず、「どうすれば実現できるか」まで考えられる、数字の中でも珍しい現実派の大物じゃのう。気づけば、周りの者が「この人についていけば何かできそうじゃ」と集まってくる。そんな不思議な求心力も持っておる。",t:"大きな理想を、計画と手順に落とし込んで形にする力じゃ。多くの人を巻き込み、長い時間をかけて、ひとつの大きなものを築き上げる。運命数4の堅実さを、王国の規模にまで広げたような才覚じゃぞ。",s:"大きなプロジェクトの設計、組織や仕組みづくり、人を束ねて目標へ導くこと。長期戦で粘り強く進めることも得意じゃ。",w:"スケールが大きいぶん、プレッシャーも大きい。「やるべきことが多すぎる」と固まってしまったり、完璧を求めて自分を追い込んだりしがちじゃ。ときには、構想が大きすぎて手がつけられず、何も動かぬまま終わることもあるぞ。",a:"どんな大きな城も、最初の一個の石からじゃ。まずは今日置ける石をひとつ置くがよい。できぬ日は、石を数えず、屋根の上で昼寝をするのじゃ。王が倒れては、城は建たぬぞ。"},
-33:{n:"縁側にみんなが集まる慈愛の守護者",k:"無条件の愛・癒し・奉仕",p:"気づけば、みなが寄ってくる。それが運命数33じゃ。縁側で丸くなっていると、町じゅうの猫が集まってくる、あの場所のような人じゃのう。見返りを求めずに与える優しさがあり、誰かの役に立てることが、そのまま喜びになる。数字の中でも、とりわけ愛の深い数じゃ。",t:"人を癒し、育て、励ます力じゃ。理屈でなく、ただそばにいるだけで、安心させてしまう。運命数6の面倒見のよさを、さらに広い範囲に届けるような愛情の持ち主じゃぞ。",s:"人を育てること、癒しや支えの仕事、困っている人のための活動。みなが安心して集まれる「場」をつくることも得意じゃ。",w:"優しさが大きいぶん、全員を救おうとして自分がくたくたになりがちじゃ。「自分が頑張れば」と抱え込み、気づけば自分の気持ちが置き去りになる。そして、他人の問題まで背負いこむクセにも気をつけるのじゃ。",a:"まず、自分に注ぐのじゃ。自分の器が満ちておれば、周りへの優しさも自然にあふれる。全員を救えずとも、そなたがそこにおることが、すでに誰かの救いになっておる。たまには、撫でられる側にも回るがよい。"}
-};
-const BIRTH = {
-1:{n:"一番乗りが日常の流儀",k:"先手・率直・自立",p:"会議でも飲み会でも、最初に口を開くのは誕生日数1の人じゃ。迷っておる時間がもったいなくて、思い立ったらもう動いておる。新しい箱を見つけたら、誰より先に入ってみる猫のようなものじゃな。さっぱりした物言いで、裏表がない。",t:"空気を読むより先に、まず行動する才能じゃ。誰かが動くのを待っておる場面で、ぽんと口火を切れる。この「最初の一声」は、周りにとって何よりの助けになるぞ。",s:"その場の判断、段取りの切り出し、自分で選んで進めること。ひとりで任された仕事を、さくさく片づけることも得意じゃ。",w:"率直さが、ときに「きつい」と受け取られることがある。悪気がなくとも、相手が心の準備をしておらぬこともあるぞ。結論を言う前に、ひと呼吸おくだけで印象はぐんと変わるのじゃ。",a:"先に動けるのは、もう立派な武器じゃ。あとは「ついてきておるか？」と、ときどき振り返ってやるだけでよい。待ってくれる王は、頼もしいものじゃぞ。"},
-2:{n:"気配りがにじむ膝のうえの名手",k:"気配り・協調・聞き上手",p:"誰かの声のトーンが少し変わっただけで、「何かあったかのう」と気づいてしまう。それが誕生日数2の日常じゃ。疲れた人の膝に、そっと乗ってくる猫のような存在で、特別なことをせずとも、そばにおると空気がやわらぐ。",t:"相手の気持ちに合わせて、ちょうどよい距離感をつくる才能じゃ。話の聞き方、うなずきのタイミング、言葉の選び方が、自然に身についておる。",s:"相談を受けること、場の雰囲気を整えること、二人以上のあいだの調整。誰かの陰でそっと支える仕事も得意じゃ。",w:"人の顔色を見すぎて、自分の「やりたい」が見えなくなることがあるぞ。頼まれごとも、つい引き受けてしまうじゃろう。断るのは冷たいことではない。長く優しくおるための工夫じゃ。",a:"気配りは、使うほど減る力でもある。ひとりでぼーっとする時間で、きちんと充電するのじゃ。その気遣いは、そなたが思うより、ずっと周りに届いておるぞ。"},
-3:{n:"口を開けば場が華やぐ陽気な語り部",k:"愛嬌・ユーモア・発信力",p:"何気ない雑談が、やけに楽しい。それが誕生日数3の持ち味じゃ。話しかけられると思わず返事をしてしまう猫のように、会話のテンポがよく、愛嬌がある。喜怒哀楽が顔に出やすく、そこがまた憎めぬのじゃのう。",t:"ありふれた出来事を、面白い話に変える才能じゃ。電車で見かけた小さな出来事でも、そなたが話せば笑い話になる。これは練習で身につくものではないぞ。",s:"雑談、盛り上げ役、文章や絵などでの表現。人前で話すことや、SNSで発信することも向いておる。",w:"思ったことをすぐ口に出して、「しまった」と思う場面があるかもしれぬ。また、機嫌が表情や態度に出やすいので、疲れておる日は周りに気づかれやすいぞ。",a:"そなたの「楽しい」は、人に伝染する力を持っておる。ただ、自分の中にしまっておきたい気持ちも、大事にしてやるがよい。話す日と、黙ってしっぽを揺らす日があってよいのじゃ。"},
-4:{n:"毎日の定位置を守る安定の番人",k:"きちんと・誠実・手堅さ",p:"決まった時間に起き、決まった場所に座り、決まったごはんを待つ。そういう「毎日の型」を大切にするのが誕生日数4じゃ。約束の時間には必ず来るし、言ったことは必ずやる。「あの人に頼めば間違いない」と言われるのは、まさにこの数字じゃのう。",t:"地道な作業を、ていねいに続ける才能じゃ。派手ではないが、周りが気づかぬ細かいところを、そっと整えておる。縁の下の力持ちとは、そなたのことじゃぞ。",s:"スケジュール管理、書類や持ち物の整理、手順を守った作業。同じことを正確にくり返すことも得意じゃ。",w:"急な予定変更や「ノリで決めよう」が少し苦手じゃ。融通がきかぬと言われると、ちょっとしょんぼりするじゃろう。それと、自分のやり方を人にも求めすぎぬよう、気をつけるのじゃ。",a:"きちんと続けられること自体が、すでに才能じゃ。ただ、たまには型を外して、気まぐれな寄り道を楽しんでみるがよい。意外な発見が、そなたの毎日を豊かにしてくれるぞ。"},
-5:{n:"気づけば別の部屋にいる好奇心の旅人",k:"好奇心・機転・身軽さ",p:"さっきまでここにいたはずが、気づけば別の部屋におる。誕生日数5は、そんな身軽さじゃ。興味のアンテナが広く、新しい話題や場所にすぐ飛びつく。人との距離の取り方も軽やかで、初対面でもすっと打ち解けるのう。",t:"急な変化にも「どれ、やってみるか」と対応できる機転じゃ。予定が崩れても、むしろ楽しんでしまう。この柔軟さは、周りの者にとって頼もしいぞ。",s:"臨機応変な対応、情報収集、人との出会い、ちょっとした冒険や旅。いくつかのことを同時に進めることも得意じゃ。",w:"同じことの繰り返しは、あくびが出てしまうじゃろう。気分が乗らぬと、約束や締め切りを後回しにしがちじゃ。また、あれこれ手を出して、持ち物が増えすぎることもあるぞ。",a:"好奇心は、そなたの大切な燃料じゃ。ただ、ときどき「これだけは続ける」と決めたものを、ひとつ持っておくがよい。身軽さに、少しの重みが加わると、旅はもっと味わい深くなるぞ。"},
-6:{n:"ぬくもりを分けてくれる湯たんぽ",k:"思いやり・世話好き・美意識",p:"差し入れ、気づかいの一言、さりげなく整えた部屋。誕生日数6は、そういう小さな優しさが自然に出る人じゃ。寒い日にふと寄ってくる、あったかい湯たんぽのような猫じゃのう。身近な人の様子が気になって仕方なく、つい世話を焼いてしまう。",t:"相手が「ほしい」と思う前に、必要なものに気づく才能じゃ。居心地のよい空間や、美しいものを見分ける目も、そなたの得意とするところじゃぞ。",s:"おもてなし、場を整えること、身近な人のサポート。料理や部屋づくり、色合わせなど、暮らしを心地よくする工夫も得意じゃ。",w:"人の頼みを断れず、自分の時間が減ってしまうことがあるぞ。また、よかれと思ってしたことが、相手には少し重いこともある。「気づいても、あえて待つ」という優しさも覚えておくのじゃ。",a:"そなたのぬくもりは、すでに周りに届いておる。次は、そのぬくもりで自分自身も温めてやるがよい。自分のための小さなごほうびを、ひとつ用意しておくのじゃ。"},
-7:{n:"暗がりからじっと見ている観察の名人",k:"観察・集中・独自の視点",p:"にぎやかな場でも、ふと気づくと少し離れたところから全体を眺めておる。それが誕生日数7じゃ。棚の上から部屋じゅうを見下ろす猫のように、人の言葉の裏や、細かな違和感をすっと拾う。口数は多くなくとも、言うときは的を射ておるのう。",t:"一人で深く集中する力と、独自の視点じゃ。みなが流してしまうことに「それは違うのでは」と気づく。この目は、そなたの大きな武器じゃぞ。",s:"調べもの、細かな分析、ひとり作業への没頭。ものごとの仕組みを理解することや、専門的な知識を身につけることも得意じゃ。",w:"人付き合いに、エネルギーを使いやすいぞ。誘いを断りたくなる日があっても、悪いことではない。ただ、何も言わぬままだと「何を考えておるか分からぬ」と思われがちじゃ。",a:"ひとりの時間は、そなたの大切な充電器じゃ。堂々と確保してよい。そのうえで、気づいたことを短くでも口にすれば、みなはそなたの視点を、きっと喜ぶぞ。"},
-8:{n:"いつの間にか仕切り役になる一番いい座布団の主",k:"段取り・統率・現実感覚",p:"グループでの食事会でも、気づけば「どこにする？」と決める役になっておる。それが誕生日数8じゃ。家のなかで一番いい座布団を、さらりと確保しておる猫のごとく、自然と中心的な立場に収まるのう。現実的で、損得やお金の感覚も確かじゃ。",t:"状況を見て、人や物事を動かす才能じゃ。誰が何をすれば全体がうまく回るか、直感で分かっておる。責任を引き受ける力も、人並み以上じゃぞ。",s:"段取りと配分、人への指示出し、数字やお金の管理。目標に向けて、必要なことを逆算して動くことも得意じゃ。",w:"「任せる」より「自分がやる」方が早く感じて、抱え込みがちじゃ。言い方がきつくなり、周りに圧を与えてしまう日もあるぞ。そなたの当たり前は、他の者にとって当たり前ではないのじゃ。",a:"仕切る力は、人を動かす力であり、人を守る力でもある。ときには、決める役を誰かに譲ってみよ。座布団の端に座るのも、悪くないものじゃぞ。"},
-9:{n:"そっと隣に座ってくれる心やさしい聞き役",k:"思いやり・包容力・感性",p:"誰かが落ち込んでいると、何も言わずに隣に来て、ただ一緒におる。それが誕生日数9の自然な振る舞いじゃ。弱っている人のそばに黙って寄り添う、猫のような存在じゃのう。心が広く、人の違いを受け止める度量がある。",t:"相手を責めずに受け止める才能と、豊かな感性じゃ。音楽、映画、風景など、美しいものに心が動く。そしてその心の動きを、誰かと分け合える人でもあるぞ。",s:"人の話をじっくり聞くこと、いろいろな立場の人と付き合うこと、芸術的な表現。誰かの気持ちを理解しようとする姿勢も、得意じゃ。",w:"人の悩みを自分のことのように抱え込み、疲れてしまうことがあるぞ。また、人を信じすぎて、少しがっかりする場面もあるじゃろう。線引きは、冷たさではなく、自分を守る知恵じゃ。",a:"そなたの共感力は、誰かの救いになっておる。ただし、聞き役を引き受けたら、自分の話を聞いてもらう日も作るのじゃ。受け止めてもらうことも、心の栄養じゃぞ。"},
-11:{n:"何もない空間をじっと見つめる直感の人",k:"鋭い勘・繊細さ・ひらめき",p:"理由は説明できぬのに、「あの人、何か隠しておるな」「今日は何かある気がする」と感じることがある。それが誕生日数11の日常じゃ。何もない壁の先を、ふとじっと見つめる猫のように、そなたには見えぬものが見えておるのかもしれぬのう。感受性が豊かで、ささいなことにも心が動く。",t:"ふとした瞬間に降ってくるひらめきと、人の本音を察する力じゃ。説明のつかぬ勘が、後になって「当たっておった」と気づくこともあるじゃろう。",s:"人の気持ちの察知、発想の飛躍が求められる場面、言葉にならぬ思いを形にすること。創作や、人を励ます場面で力を発揮するのじゃ。",w:"人の感情や場の空気を受け取りすぎて、気づかぬうちにぐったりすることがあるぞ。気持ちの波も大きく、元気な日と沈む日の差に、自分でも戸惑うじゃろう。",a:"勘は、使い方次第で頼もしい味方になる。ただし、当たりはずれは気にしすぎぬことじゃ。静かな場所で休む時間を、自分のためにちゃんと用意してやるがよい。"},
-22:{n:"高い棚から全体を見渡す段取りの王",k:"全体設計・実行力・頼られ力",p:"部屋の一番高い棚に登って、全体を見渡しておる。それが誕生日数22じゃ。細かな作業をしておっても、頭の隅には「全体の流れ」がある。周りから「どうしたらいいと思う？」と相談されることが多く、気づけばみなの司令塔になっておるのう。",t:"ばらばらのものを、ひとつの形にまとめ上げる才能じゃ。人、時間、お金、手順を、頭の中でさっと組み立ててしまう。この全体設計の力は、日常のあらゆる場面で光るぞ。",s:"イベントやプロジェクトの段取り、チームの調整、長い目での計画づくり。複雑な状況を、すっきり整理することも得意じゃ。",w:"頼られすぎて、役割が増える一方になりがちじゃ。「ちゃんとやらねば」が強く、肩に力が入りやすいぞ。また、完璧にできぬと、必要以上に落ち込んでしまうこともあるじゃろう。",a:"全体が見えるぶん、自分の疲れも見えにくい。今日の石をひとつだけ置いたら、休んでよいのじゃ。棚の上でも、ちゃんと丸くなって眠るのじゃぞ。"}
-};
 
-// パーソナルイヤー：t=今年のテーマ c=チャンスや追い風 w=気をつけたいこと a=おすすめの過ごし方 m=ハク様の一言
-const PY_TEXT = {
-1:{k:"始まり",t:"新しい9年の幕開け。自分で決めて動き出す年じゃ。",c:"新しい仕事・学び・出会いなど、ゼロから始める場面で追い風が吹きやすい。",w:"準備を待ちすぎぬこと。ただし一人で突っ走らず、協力も取り入れるのじゃ。",a:"やりたいことを3つ書き、1つを今月中に動かす。",m:"新しい箱が置かれたぞ。堂々と飛び込め。着地に失敗しても、俺様は笑わぬ。たぶんな。"},
-2:{k:"協力・待つ",t:"種を育てる年じゃ。協力することと、待つことが力になる。",c:"誰かと組む、相談する場面から、一人では気づけぬヒントが見つかりやすい。",w:"結果を急がぬこと。人に合わせすぎず、本音も伝えるのじゃ。",a:"大切な人とゆっくり話し、返事は一晩寝かせてみる。",m:"ひなたで待つのも立派な作戦じゃ。獲物は、追うより近づいてくることもあるぞ。"},
-3:{k:"表現・交流",t:"心の中のものを、言葉や形にして外へ出す年じゃ。",c:"交流や発信、創作の機会に恵まれやすい。雑談から面白い縁が生まれるかもしれぬ。",w:"予定の詰めすぎと、言葉の軽さに気をつけるのじゃ。",a:"日記・SNS・絵などで気持ちを出す。予定の間に空白の日を1日入れる。",m:"そなたの笑顔は小さな灯りじゃ。堂々と灯せ。ただし遊び疲れての寝落ちは、程々にのう。"},
-4:{k:"土台づくり",t:"足元を固め、暮らしと仕事の土台を整える年じゃ。",c:"地道な努力が形になりやすい。勉強、仕組みづくり、片づけがはかどりやすい。",w:"真面目に頑張りすぎて息が詰まりやすい。休む日を先に予定へ入れるのじゃ。",a:"持ち物・お金・予定を見直す。毎日10分、続けたいことを決める。",m:"城は一日では建たぬ。今日置いた石は、明日の足場になる。玉座から見ておるぞ。"},
-5:{k:"変化・挑戦",t:"風向きが変わり、動いて試して広げる年じゃ。",c:"環境の変化や新しい出会い、予定外の誘いが増えやすい。「ちょっと行ってみる」が転機になる。",w:"勢いで決めて後から困らぬよう、大きな決断は一晩置くのじゃ。",a:"行ったことのない場所や人に触れてみる。大きな約束の前に本心を確かめる。",m:"塀の向こうが気になるなら、ひらりと跳べ。着地だけは足元を見るのじゃぞ。"},
-6:{k:"家庭・愛情",t:"身近な人とのつながりと、暮らしを温める年じゃ。",c:"頼られる場面が増え、思いやりが巡って返ってきやすい。住まいや暮らしの見直しにも向く。",w:"全部を引き受けずともよい。自分の疲れにも気づいてやるのじゃ。",a:"大切な人と食事やお茶の時間を持つ。部屋に自分の落ち着く一角をつくる。",m:"そなたの優しさで周りがぽかぽかじゃ。そなたも毛布にくるまってよいのじゃぞ。"},
-7:{k:"内省・学び",t:"立ち止まって内側を見つめる、充電の年じゃ。",c:"ひとりの時間や学びが充実しやすい。これからの方向を見直すきっかけも訪れやすい。",w:"焦りや孤独を感じる日もあろう。悩みは一人で抱えず、ひとことだけ人に話すのじゃ。",a:"読書や勉強の時間を確保する。散歩し、気づきをノートに書く。",m:"窓辺でぼんやりする日があってよい。それは次の跳躍の準備じゃ。急がず探すがよい。"},
-8:{k:"成果・現実化",t:"積み重ねが形になり、現実が動きやすい年じゃ。",c:"責任ある役割や評価の機会が訪れやすい。仕事やお金の考え方を見直すのにもよい。",w:"無理と強引さに注意じゃ。収支や契約は冷静に確認するのじゃぞ。",a:"目標を数字と期限で書く。睡眠と休日を先に予定へ入れる。",m:"力を見せるときじゃ。ただし王の仕事は命令ではなく、みなが動きやすい道を開くことじゃぞ。"},
-9:{k:"区切り・手放し",t:"9年の流れの締めくくり。整えて、次へ進む準備の年じゃ。",c:"終わらせてよいものに気づきやすく、整理することで新しい余白が生まれやすい。",w:"寂しさは自然なものじゃ。勢いで大きな決断をせず、手放すものはゆっくり選ぶのじゃ。",a:"持ち物やデータを整理する。感謝を伝えたい人にひとこと連絡する。",m:"空にした箱には、新しいものがちゃんと入る。身軽になったそなたは、来年さらに跳べるぞ。"}
-};
 
-// パーソナルマンス：t=その月のテーマ f=起こりやすい流れ w=気をつけたいこと a=おすすめの行動 m=ハク様の一言
-const PM_TEXT = {
-1:{t:"始動の月。小さく始めるのに向く。",f:"思い立ったことを動かしやすく、決断が早まりやすい。",w:"勢い任せで、周りを置き去りにせぬようにな。",a:"やりたいことを1つ選び、今日のうちに着手する。",m:"最初の一歩は小さくてよい。肉球ひとつ分でも、前は前じゃ。"},
-2:{t:"調整の月。ペースを落として整える。",f:"話し合いや連携が進みやすく、待つことで動く物事もある。",w:"相手に合わせすぎて、本音を飲み込まぬようにな。",a:"相談や連絡を丁寧に。返事は急がず一晩置く。",m:"ひなたで待つのも作戦じゃ。焦らず、ひげを澄ませておれ。"},
-3:{t:"表現と交流の月。",f:"人と会う、発信するなど、外へ向かう動きが楽しくなりやすい。",w:"予定の詰めすぎと、言葉の軽さに注意じゃ。",a:"気持ちを書く・話す機会をつくる。空白の日を1日残す。",m:"楽しむのも仕事のうちじゃ。ただし遊び疲れての寝落ちは程々にな。"},
-4:{t:"土台を整える月。",f:"片づけ、手続き、基礎固めなどの地味な作業がはかどりやすい。",w:"頑張りすぎて息が詰まらぬように。完璧は目指さずともよい。",a:"お金・持ち物・予定のうち、1つを見直す。",m:"城は石を積んで建つのじゃ。今日の1個で十分じゃぞ。"},
-5:{t:"動いて広げる月。",f:"誘いや予定外の出来事、新しい出会いが増えやすい。",w:"勢いで決めて後悔せぬよう。休息も忘れずにな。",a:"行ったことのない場所や人に触れる。大きな決断は一晩置く。",m:"塀の向こうが気になるなら、ひらりと跳べ。着地は足元を見るのじゃ。"},
-6:{t:"身近な人を温める月。",f:"家族・友人・職場など近い関係に光が当たり、頼られる場面が増えやすい。",w:"引き受けすぎて、自分が後回しにならぬようにな。",a:"身近な人と食事やお茶の時間を。自分へのごほうびも1つ。",m:"そなたも毛布にくるまってよい。与える日と、もらう日をつくるのじゃ。"},
-7:{t:"立ち止まって考える月。",f:"ひとりの時間や学びに向き、考えが整理されやすい。",w:"考えこんで孤立せぬよう。信頼できる人にひとこと話すのじゃ。",a:"静かな時間を確保し、気づきをノートに書く。",m:"窓辺でぼんやりも立派な仕事じゃ。次の跳躍の準備をしておるのじゃぞ。"},
-8:{t:"形にして動かす月。",f:"仕事やお金など現実面に動きが出やすく、評価される場面もある。",w:"無理と強引さに注意。収支や契約は冷静に確認するのじゃ。",a:"目標を数字と期限で書く。睡眠と休日を先に予定へ入れる。",m:"王の仕事は命令ではない。みなが動きやすい道を開くことじゃぞ。"},
-9:{t:"手放して整える月。",f:"終わらせてよいものや、感謝を伝えたい相手に気づきやすい。",w:"勢いで大きな決断をせぬように。寂しさは自然なものじゃ。",a:"持ち物やデータを1か所整理し、感謝をひとこと伝える。",m:"空にした箱には新しいものが入る。しっぽで掃き清めてやろう。"}
-};
 
-/* ===== 計算（運命数・誕生日数は従来どおり） ===== */
-function digitsOf(n){ return String(n).split('').map(Number); }
+  <div
+    class="application-main "
+    
+    data-commit-hovercards-enabled
+    data-discussion-hovercards-enabled
+    data-issue-and-pr-hovercards-enabled
+    data-project-hovercards-enabled
+  >
+        <div itemscope itemtype="http://schema.org/SoftwareSourceCode" class="">
+    <main id="js-repo-pjax-container">
+      
+      
 
-// 11・22・33が出たら止める還元（運命数・誕生日数用）
-function reduceNumber(n){
-  const lines = []; let cur = n;
-  while (cur > 9 && !MASTER.includes(cur)){
-    const ds = digitsOf(cur), s = ds.reduce((a,b)=>a+b,0);
-    lines.push(ds.join('+') + ' = ' + s); cur = s;
-  }
-  return { start: n, lines, result: cur, master: MASTER.includes(cur) };
-}
+  
 
-// 必ず1桁まで還元（パーソナルイヤー・パーソナルマンス用。11・22・33も残さない）
-function reduceFull(n){
-  const lines = []; let cur = n, viaMaster = MASTER.includes(n);
-  while (cur > 9){
-    const ds = digitsOf(cur), s = ds.reduce((a,b)=>a+b,0);
-    lines.push(ds.join('+') + ' = ' + s); cur = s;
-    if (MASTER.includes(cur)) viaMaster = true;
-  }
-  return { start: n, lines, result: cur, master: false, viaMaster };
-}
 
-function validate(y, m, d){
-  if (![y,m,d].every(Number.isInteger)) return '年・月・日をすべて整数で入力してください。';
-  if (y < 1900 || y > 2100) return '年は 1900〜2100 の範囲で入力してください。';
-  if (m < 1 || m > 12) return '月は 1〜12 で入力してください。';
-  const dt = new Date(y, m-1, d); dt.setFullYear(y);
-  if (dt.getFullYear() !== y || dt.getMonth() !== m-1 || dt.getDate() !== d){
-    const last = new Date(y, m, 0).getDate();
-    if (m === 2 && d === 29) return y + '年はうるう年ではないので、2月29日は存在しません。（2月は' + last + '日まで）';
-    return y + '年' + m + '月は ' + last + '日までです。';
-  }
-  return null;
-}
 
-function joinDigits(parts){ return parts.map(p => digitsOf(p).join('+')).join(' + '); }
 
-function calcAll(y, m, d, target){
-  const lpSum = [...digitsOf(y), ...digitsOf(m), ...digitsOf(d)].reduce((a,b)=>a+b,0);
-  const life = { expr: joinDigits([y,m,d]) + ' = ' + lpSum, ...reduceNumber(lpSum) };
 
-  const bdSum = digitsOf(d).reduce((a,b)=>a+b,0);
-  const bd = (d <= 9 || MASTER.includes(d))
-    ? { expr: String(d), start: d, lines: [], result: d, master: MASTER.includes(d) }
-    : { expr: digitsOf(d).join('+') + ' = ' + bdSum, ...reduceNumber(bdSum) };
 
-  const pySum = [...digitsOf(m), ...digitsOf(d), ...digitsOf(target)].reduce((a,b)=>a+b,0);
-  const py = { expr: joinDigits([m,d,target]) + ' = ' + pySum, ...reduceFull(pySum) };
 
-  const months = [];
-  for (let mo = 1; mo <= 12; mo++){
-    const sum = py.result + mo;
-    months.push({ mo, expr: py.result + ' + ' + mo + ' = ' + sum, ...reduceFull(sum) });
-  }
-  return { life, bd, py, months };
-}
+    
+  <div id="repository-container-header" data-turbo-replace hidden ></div>
 
-/* ===== 表示 ===== */
-function sec(label, text){ return '<div class="sec"><b>' + label + '</b>' + text + '</div>'; }
 
-function box(num, title, sub, explain, r, howto, bodyHtml){
-  const lines = [r.expr, ...r.lines].map(t => '<div class="step">' + t + '</div>').join('');
-  let note = '';
-  if (r.master) note = '<div class="mnote">' + r.result + ' は「マスターナンバー」という特別な数字です。1桁にまとめず、そのまま使います。</div>';
-  else if (r.viaMaster) note = '<div class="mnote">途中で 11・22・33 が出ても、この数字では残さず、1桁になるまで足します。</div>';
-  return '<div class="rc"><div class="top"><div class="circle">' + r.result + '</div>' +
-    '<div><div class="sub">' + num + '</div><div class="ttl">' + title +
-    (r.master ? '<span class="master">マスターナンバー</span>' : '') + '</div><div class="sub">' + sub + '</div></div></div>' +
-    '<div class="exp">' + explain + '</div>' + (bodyHtml || '') +
-    '<details><summary>計算の過程を見る</summary><div class="mute" style="margin:6px 0">' + howto + '</div>' + lines + note + '</details></div>';
-}
 
-function lifeBody(data, n){
-  const t = data[n];
-  return '<div class="sec"><b>「' + t.n + '」</b><span class="mute">キーワード：' + t.k + '</span></div>' +
-    sec('基本的な性格', t.p) + sec('生まれ持った才能', t.t) + sec('得意なこと', t.s) +
-    sec('苦手なこと・注意点', t.w) + sec('人生のテーマとアドバイス', t.a);
-}
+<turbo-frame id="repo-content-turbo-frame" target="_top" data-turbo-action="advance" class="">
+    <div id="repo-content-pjax-container" class="repository-content " >
+      <a href="https://github.dev/" class="d-none js-github-dev-shortcut" data-hotkey=".,Mod+Alt+.">Open in github.dev</a>
+  <a href="https://github.dev/" class="d-none js-github-dev-new-tab-shortcut" data-hotkey="Shift+&gt;" target="_blank" rel="noopener noreferrer">Open in a new github.dev tab</a>
+    <a class="d-none" data-hotkey=",,Mod+Alt+," target="_blank" href="/codespaces/new/HAKUKINGDOM/haku-mumerology/tree/main?resume=1">Open in codespace</a>
 
-function pyBody(n){
-  const t = PY_TEXT[n];
-  return sec('今年のテーマ', t.t) + sec('チャンスや追い風', t.c) + sec('気をつけたいこと', t.w) +
-         sec('おすすめの過ごし方', t.a) + '<div class="msg">🐱 ' + t.m + '</div>';
-}
 
-function monthBlock(r){
-  const t = PM_TEXT[r.result];
-  return '<details class="mon"><summary>' + r.mo + '月<span class="n">' + r.result + '</span>' + t.t + '</summary>' +
-    sec('起こりやすい流れ', t.f) + sec('気をつけたいこと', t.w) + sec('おすすめの行動', t.a) +
-    '<div class="msg">🐱 ' + t.m + '</div>' +
-    '<div class="mute" style="margin-top:6px">計算：' + r.expr + (r.lines.length ? ' → ' + r.lines.join(' → ') : '') + '</div></details>';
-}
 
-/* ===== 印刷（PDF）用の紙面：A4縦3ページ。画面の表示とは別に作ります ===== */
-function ppP(l, t){ return '<p><b>' + l + '</b>' + t + '</p>'; }
-function ppCard(label, r, t){
-  return '<div class="cd"><div class="ct"><div class="cb">' + r.result + '</div><div><div class="cs">' + label + '　' + r.expr + (r.lines.length ? ' → ' + r.lines.join(' → ') : '') + '</div>' +
-    '<div class="ctt">「' + t.n + '」</div><div class="cs">キーワード：' + t.k + '</div></div></div>' +
-    ppP('基本的な性格', t.p) + ppP('生まれ持った才能', t.t) + ppP('得意なこと', t.s) + ppP('苦手なこと・注意点', t.w) + ppP('人生のテーマとアドバイス', t.a) + '</div>';
-}
-function ppMonth(r){
-  const t = PM_TEXT[r.result];
-  return '<div class="mc"><div class="mt"><span class="mn">' + r.mo + '月</span><span class="mb">' + r.result + '</span><span class="mk">' + r.expr + (r.lines.length ? ' → ' + r.result : '') + '</span></div>' +
-    '<div class="mth">' + t.t + '</div>' + ppP('起こりやすい流れ', t.f) + ppP('気をつけたいこと', t.w) + ppP('おすすめの行動', t.a) +
-    '<div class="msg2">🐱 ' + t.m + '</div></div>';
-}
-function buildPrint(r, y, m, d, py, imgSrc){
-  const Y = PY_TEXT[r.py.result];
-  const who = y + '年' + m + '月' + d + '日生まれ';
-  const page1 = '<section class="pp"><div class="ph"><img src="' + imgSrc + '" alt="ハク様"><div class="pt">' +
-    '<div class="pk">俺様ハクの数秘術</div><div class="pn">' + py + '年の鑑定書</div><div class="pd">' + who + '</div>' +
-    '<div class="chips"><span>運命数<b>' + r.life.result + '</b></span><span>誕生日数<b>' + r.bd.result + '</b></span><span>' + py + '年の運勢数<b>' + r.py.result + '</b></span></div></div></div>' +
-    '<h3 class="bar">基本性格</h3><div class="two">' + ppCard('運命数', r.life, LIFE[r.life.result]) + ppCard('誕生日数', r.bd, BIRTH[r.bd.result]) + '</div>' +
-    '<h3 class="bar">' + py + '年 年間総合運（パーソナルイヤー ' + r.py.result + '）</h3><div class="yr">' +
-    '<div class="yh"><div class="cs">' + r.py.expr + (r.py.lines.length ? ' → ' + r.py.lines.join(' → ') : '') + '　キーワード：' + Y.k + '</div></div>' +
-    '<div>' + ppP('今年のテーマ', Y.t) + ppP('チャンスや追い風', Y.c) + '</div><div>' + ppP('気をつけたいこと', Y.w) + ppP('おすすめの過ごし方', Y.a) + '</div>' +
-    '<div class="msg2">🐱 ' + Y.m + '</div></div><div class="ft">1 / 3</div></section>';
-  const half = (a, b, n) => '<section class="pp"><div class="mh">' + who + '　' + py + '年 月別鑑定（' + a + '〜' + b + '月）</div><div class="mg">' +
-    r.months.slice(a - 1, b).map(ppMonth).join('') + '</div><div class="ft">' + n + ' / 3</div></section>';
-  return page1 + half(1, 6, 2) + half(7, 12, 3);
-}
 
-function show(){
-  const y = parseInt(document.getElementById('y').value, 10);
-  const m = parseInt(document.getElementById('m').value, 10);
-  const d = parseInt(document.getElementById('d').value, 10);
-  const py = parseInt(document.getElementById('py').value, 10);
-  const msg = document.getElementById('msg'), out = document.getElementById('result');
-  const e = validate(y, m, d);
-  if (e){ msg.textContent = e; out.innerHTML = ''; return; }
-  if (!Number.isInteger(py) || py < 1900 || py > 2100){
-    msg.textContent = '運勢を見る年は 1900〜2100 で入力してください。'; out.innerHTML = ''; return;
-  }
-  msg.textContent = '';
-  const r = calcAll(y, m, d, py);
-  const trio = '<div class="trio">' + [['運命数', r.life.result], ['誕生日数', r.bd.result], [py + '年の運勢数', r.py.result]]
-    .map(x => '<div class="t"><div class="tn">' + x[1] + '</div><div class="tl">' + x[0] + '</div></div>').join('') + '</div>';
-  document.getElementById('printdoc').innerHTML = buildPrint(r, y, m, d, py, document.querySelector('.hero img').getAttribute('src'));
-  out.innerHTML =
-    '<div class="head">' + y + '年' + m + '月' + d + '日生まれのあなたの数字</div>' + trio +
-    box('① 運命数', 'ライフパスナンバー', '生まれ持った人生の土台', '生年月日すべてから出る、いちばん基本になる数字です。', r.life, '生年月日の数字を全部足します。', lifeBody(LIFE, r.life.result)) +
-    box('② 誕生日数', 'バースデーナンバー', '持ち前の個性', '生まれた「日」だけから出る、あなたらしさを表す数字です。', r.bd, '生まれた日の数字だけを使います。', lifeBody(BIRTH, r.bd.result)) +
-    box('③ ' + py + '年の運勢', 'パーソナルイヤー', '今年1年のテーマ（' + py + '年1月1日〜12月31日）', 'キーワード：' + PY_TEXT[r.py.result].k, r.py, '生まれた月 + 日 + ' + py + '年 を全部足し、1桁になるまで足します。', pyBody(r.py.result)) +
-    '<div class="head">' + py + '年 1月〜12月の流れ（パーソナルマンス）</div>' +
-    '<p class="mute">パーソナルイヤー（' + r.py.result + '）+ 月の数字 を足して、1桁にしています。月をタップすると開きます。</p>' +
-    r.months.map(monthBlock).join('');
-}
+    
+      
+    
 
-/* ===== PDF（印刷用レイアウト） =====
-   公開ページ内では印刷ボタンが動かないため、自分のパソコン（ファイルを開く）やGitHub Pagesでだけボタンを出します */
-const canPrint = location.protocol === 'file:' || /github\.io$/.test(location.hostname) || /[?&]pdf=1/.test(location.search);
-const pb = document.getElementById('printbtn');
-const hint = document.getElementById('pdfhint');
-const help = document.getElementById('pdfhelp');
-// LINE・Instagram などのアプリ内ブラウザは、印刷（PDF保存）が使えないことが多い
-const inApp = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|TikTok|Twitter/i.test(navigator.userAgent);
-function savePdf(){
-  hint.className = 'mute noprint';
-  // まだ計算していないときは、白紙のPDFにならないよう案内だけ出す
-  if (!document.getElementById('printdoc').innerHTML.trim()){
-    hint.className = 'err noprint';
-    hint.textContent = '先に生年月日を入れて「計算する」を押してください。結果が出てから、PDFで保存できます。';
-    return;
-  }
-  if (inApp){
-    hint.className = 'err noprint';
-    hint.textContent = 'このアプリ内の画面ではPDF保存ができないことがあります。右上のメニューから「Safariで開く」「ブラウザで開く」を選び、通常のブラウザで開き直してください。';
-  } else {
-    hint.textContent = '印刷の画面が出たら、用紙「A4」で「PDFに保存」を選んでください。画面が出ないときは、下の「PDFの保存方法」を見てください。';
-  }
-  try { window.print(); } catch (e) {
-    hint.className = 'err noprint';
-    hint.textContent = 'このブラウザでは印刷画面を開けませんでした。Safari・Chrome・Edge など、通常のブラウザで開き直してください。';
-  }
-}
-if (canPrint){
-  pb.style.display = 'inline-block';
-  help.style.display = 'block';
-  pb.addEventListener('click', savePdf);
-} else hint.textContent = 'PDFにするときは、このページの［書き出し → PDF］を使ってください。';
 
-/* ===== テスト（運勢の年は各行で指定） =====
-   [メモ, 年, 月, 日, 対象年, 運命数, 誕生日数, 年の運勢数, 12か月の正解(なければnull)] */
-const TESTS = [
-  ['基本の例',            1990,5,20,2026, 8,2,8,  [9,1,2,3,4,5,6,7,8,9,1,2]],
-  ['運命数11（29→11）',   1976,12,30,2026, 11,3,7, null],
-  ['うるう日 2/29',       2000,2,29,2026, 6,11,5,  null],
-  ['うるう日 2/29 その2', 1996,2,29,2026, 11,11,5, null],
-  ['誕生日22',            1988,11,22,2026, 5,22,7, null],
-  ['誕生日11・年の運勢1', 2005,7,11,2026, 7,11,1,  [2,3,4,5,6,7,8,9,1,2,3,4]],
-  ['月末31日',            1991,3,31,2026, 9,4,8,   null],
-  ['10日（0が入る）',     1984,10,10,2026, 6,1,3,  null],
-  ['運命数22（和が22）',  1980,1,3,2026,  22,3,5,  null],
-  ['運命数33（和が33）',  1999,1,4,2026,  33,4,6,  null],
-  ['運命数11（38→11）',   1999,2,8,2026,  11,8,2,  null],
-  ['最古の日付',          1900,1,1,2026,  3,1,3,   null],
-  ['年の運勢：和が11→2',  1990,1,2,2024,  22,2,2,  null],
-  ['年の運勢：和が22→4',  1990,3,9,2026,  4,9,4,   null],
-  ['年の運勢：和が33→6',  1990,1,4,1999,  6,4,6,   [7,8,9,1,2,3,4,5,6,7,8,9]],
-  ['年の運勢9・12か月',   1990,1,7,2026,  9,7,9,   [1,2,3,4,5,6,7,8,9,1,2,3]],
-  ['存在しない：平年の2/29', 2023,2,29,2026, null],
-  ['存在しない：4/31',       2024,4,31,2026, null],
-];
 
-function runTests(){
-  const tb = document.getElementById('tbody'); tb.innerHTML = '';
-  let pass = 0;
-  TESTS.forEach((t, i) => {
-    const [name,y,m,d,ty,eL,eB,eP,eM] = t;
-    const err = validate(y, m, d);
-    let expected, actual, ok;
-    if (eL === null){
-      expected = '日付エラー'; actual = err ? '日付エラー' : '通ってしまった'; ok = !!err;
-    } else {
-      expected = eL + ' / ' + eB + ' / ' + eP;
-      if (err){ actual = err; ok = false; }
-      else {
-        const r = calcAll(y, m, d, ty);
-        actual = r.life.result + ' / ' + r.bd.result + ' / ' + r.py.result;
-        ok = actual === expected;
-        // 年の運勢は1〜9のみ（11・22・33を残さない）
-        if (MASTER.includes(r.py.result)) ok = false;
-        // 12か月：1〜9のみ・12個・別の式でも一致
-        const pm = r.months.map(x => x.result);
-        if (pm.length !== 12 || pm.some((v, k) => v < 1 || v > 9 || v !== 1 + ((r.py.result + k + 1 - 1) % 9))) ok = false;
-        if (eM && pm.join() !== eM.join()) ok = false;
-        if (eM) actual += ' ／ 月:' + pm.join(',');
+
+
+
+
+
+<react-app
+  app-name="code-view"
+  initial-path="/HAKUKINGDOM/haku-mumerology/blob/main/index%20(4).html"
+  style="display: block; min-height: calc(100vh - 64px);"
+  data-attempted-ssr="true"
+  data-ssr="true"
+  data-lazy="false"
+  data-alternate="false"
+  data-data-router-enabled="true"
+  data-allow-turbo-assignment="true"
+  data-react-profiling="false"
+>
+  
+  <script type="application/json" data-target="react-app.embeddedData">{"payload":{"codeViewBlobRoute":{"csv":null,"csvError":null,"headerInfo":{"toc":null},"issueTemplate":null,"discussionTemplate":null,"richText":null,"richTextTruncated":false,"renderedFileInfo":null,"symbols":null},"codeViewLayoutRoute":{"repo":{"id":1486495829,"defaultBranch":"main","name":"haku-mumerology","ownerLogin":"HAKUKINGDOM","currentUserCanPush":true,"isFork":false,"isEmpty":false,"createdAt":"2026-12-07T12:33:41.000+09:00","ownerAvatar":"https://avatars.githubusercontent.com/u/365835437?v=4","public":true,"private":false,"isOrgOwned":false,"isArchived":false},"currentUser":{"id":365835437,"login":"HAKUKINGDOM","userEmail":"kokomomo5817@gmail.com"},"uploadToken":"SEOryREkWmUJjydejyg_ykiNoCGfXJIDefNs9_W9PQWszfj694R0rLI4hf-0evG4Z4VaY0bFGHI2tJuJHMBQmw","allShortcutsEnabled":true,"treeExpanded":true,"path":"index (4).html","symbolsExpanded":false,"refInfo":{"name":"main","listCacheKey":"v0:1796626682.0","canEdit":false,"currentOid":"c9937743bb8bb9aefa94e05b479223857cd33a78"},"helpUrl":"https://docs.github.com","githubDevUrl":"https://github.dev/"},"codeViewFileTreeLayoutRoute":{"fileTree":{"":{"items":[{"name":"files.zip","path":"files.zip","contentType":"file"},{"name":"hakusama-main.png","path":"hakusama-main.png","contentType":"file"},{"name":"index (1).html","path":"index (1).html","contentType":"file"},{"name":"index (2).html","path":"index (2).html","contentType":"file"},{"name":"index (3).html","path":"index (3).html","contentType":"file"},{"name":"index (4).html","path":"index (4).html","contentType":"file"},{"name":"index .html","path":"index .html","contentType":"file"},{"name":"index.html","path":"index.html","contentType":"file"},{"name":"俺様ハクの数秘術 - Claude.html","path":"俺様ハクの数秘術 - Claude.html","contentType":"file"}],"totalCount":9}},"fileTreeProcessingTime":31.810844,"foldersToFetch":[],"refName":"main"},"codeViewBlobLayoutRoute":{"codeLineWrapEnabled":false,"refInfo":{"name":"main","listCacheKey":"v0:1796626682.0","canEdit":true,"refType":"branch","currentOid":"c9937743bb8bb9aefa94e05b479223857cd33a78","canEditOnDefaultBranch":true,"fileExistsOnDefault":true},"path":"index (4).html","blob":{"copilotSWEAgentEnabled":false,"dependabotInfo":{"showConfigurationBanner":false,"configFilePath":null,"networkDependabotPath":"/HAKUKINGDOM/haku-mumerology/network/updates","dismissConfigurationNoticePath":"/settings/dismiss-notice/dependabot_configuration_notice","configurationNoticeDismissed":false},"displayName":"index (4).html","displayUrl":"https://github.com/HAKUKINGDOM/haku-mumerology/blob/main/index%20(4).html?raw=true","headerInfo":{"blobSize":"4.1 MB","deleteTooltip":"Delete this file","editTooltip":"Edit this file","ghDesktopPath":"https://desktop.github.com","isGitLfs":false,"onBranch":true,"shortPath":"493e093","siteNavLoginPath":"/login?return_to=https%3A%2F%2Fgithub.com%2FHAKUKINGDOM%2Fhaku-mumerology%2Fblob%2Fmain%2Findex%2520%284%29.html","isCSV":false,"isRichtext":false,"lineInfo":{"truncatedLoc":null,"truncatedSloc":null},"mode":"file"},"image":false,"isCodeownersFile":null,"isPlain":false,"isValidLegacyIssueTemplate":false,"isIssueTemplate":false,"isDiscussionTemplate":false,"language":null,"languageID":null,"large":true,"planSupportInfo":{"repoIsFork":null,"repoOwnedByCurrentUser":null,"requestFullPath":"/HAKUKINGDOM/haku-mumerology/blob/main/index%20(4).html","showFreeOrgGatedFeatureMessage":null,"showPlanSupportBanner":null,"upgradeDataAttributes":null,"upgradePath":null},"publishBannersInfo":{"dismissActionNoticePath":"/settings/dismiss-notice/publish_action_from_dockerfile","releasePath":"/HAKUKINGDOM/haku-mumerology/releases/new?marketplace=true","showPublishActionBanner":false},"rawBlobUrl":"https://github.com/HAKUKINGDOM/haku-mumerology/raw/refs/heads/main/index%20(4).html","renderImageOrRaw":true,"shortPath":null,"symbolsEnabled":true,"tabSize":4,"topBannersInfo":{"overridingGlobalFundingFile":false,"globalPreferredFundingPath":null,"showInvalidCitationWarning":false,"citationHelpUrl":"https://docs.github.com/github/creating-cloning-and-archiving-repositories/creating-a-repository-on-github/about-citation-files","actionsOnboardingTip":null},"truncated":true,"viewable":false,"workflowRedirectUrl":null},"copilotInfo":null,"copilotAccessAllowed":true,"copilotSpacesEnabled":true,"modelsAccessAllowed":false,"modelsRepoIntegrationEnabled":false,"isMarketplaceEnabled":true},"codeViewBlobLayoutRoute.StyledBlob":{"rawLines":null,"stylingDirectives":null,"colorizedLines":[]}},"title":"haku-mumerology/index (4).html at main · HAKUKINGDOM/haku-mumerology","appPayload":{},"meta":{"title":"haku-mumerology/index (4).html at main · HAKUKINGDOM/haku-mumerology"}}</script>
+  <div data-target="react-app.reactRoot"><meta name="github-code-view-meta-stats" id="github-code-view-meta-stats" data-hydrostats="publish"/> <!-- --> <a hidden="" id="code-view-repo-link" href="/HAKUKINGDOM/haku-mumerology" data-discover="true"></a> <div class="d-none"></div><div><div style="--spacing:var(--spacing-none)" class="prc-PageLayout-PageLayoutRoot--KH-d" data-component="SplitPageLayout" data-has-sidebar="true"><div class="prc-PageLayout-SidebarWrapper-kLG4B SidePanel__RGvnRQ HiddenSidePanel__B93C-7" style="--spacing-column:var(--spacing-none)" data-is-hidden="false" data-position="end" data-sticky="true" data-responsive-variant="fullscreen"><div class="prc-PageLayout-VerticalDivider-9QRmK prc-PageLayout-SidebarVerticalDivider-0Rl0V" data-component="PageLayout.VerticalDivider" data-variant="line" data-position="end" style="--spacing:var(--spacing-none)"><div class="prc-PageLayout-DraggableHandle-9s6B4" data-component="PageLayout.DragHandle" role="slider" aria-label="Draggable pane splitter" aria-valuemin="450" aria-valuemax="768" aria-valuenow="544" aria-valuetext="Pane width 544 pixels" tabindex="0"></div></div><div class="prc-PageLayout-Sidebar-iciWg" data-component="SplitPageLayout.Sidebar" data-resizable="true" style="--spacing:var(--spacing-none);--pane-min-width:450px;--pane-max-width:768px;--pane-width-custom:544px;--pane-width-size:var(--pane-width-custom);--pane-width:544px"><div class="height-full" data-testid="copilot-code-view-side-panel"><div id="copilot-side-panel-content" class="height-full"></div></div></div></div><div class="prc-PageLayout-PageLayoutWrapper-2BhU2" data-width="full"><div class="prc-PageLayout-PageLayoutContent-BneH9"><div id="repos-file-tree-sidebar" class="sidebar__UTbGEu" tabindex="0" data-telemetry-action="code_view.file_tree.region"><div class="prc-PageLayout-PaneWrapper-pHPop Pane__nWEixw HidePane__uwpyMP" style="--offset-header:0px;--spacing-row:var(--spacing-none);--spacing-column:var(--spacing-none)" data-is-hidden="false" data-position="start" data-sticky="true"><div class="prc-PageLayout-HorizontalDivider-JLVqp prc-PageLayout-PaneHorizontalDivider-9tbnE" data-component="PageLayout.HorizontalDivider" data-variant-regular="none" data-variant-narrow="none" data-position="start" style="--spacing-divider:var(--spacing-none);--spacing:var(--spacing-none)"></div><div class="prc-PageLayout-Pane-AyzHK" data-component="SplitPageLayout.Pane" data-resizable="true" style="--spacing:var(--spacing-none);--pane-min-width:256px;--pane-max-width:calc(100vw - var(--pane-max-width-diff));--pane-width-size:var(--pane-width-large);--pane-width:320px"><div class="react-tree-pane-contents"><div id="repos-file-tree" class="PaneContents__e_OmfA PaneContentsHiddenOnNarrow__l-ArFW"><div class="Box_1__STfAGr"><div class="d-flex width-full tmp-mb-3 flex-items-center"><h2 class="Heading__GnjjJL prc-Heading-Heading-MtWFE" data-component="Heading"><button data-component="Button" type="button" aria-label="Expand file tree" data-testid="expand-file-tree-button-mobile" data-telemetry-action="code_view.file_tree.expand" class="prc-Button-ButtonBase-9n-Xk Button_1__F8O5Sv" data-loading="false" data-size="medium" data-variant="invisible"><span data-component="buttonContent" data-align="center" class="prc-Button-ButtonContent-Iohp5"><span data-component="leadingVisual" class="prc-Button-Visual-YNt2F prc-Button-LeadingVisual-UySKu prc-Button-VisualWrap-E4cnq"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-arrow-left" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06Z"></path></svg></span><span data-component="text" class="prc-Button-Label-FWkx3">Files</span></span></button><button data-component="IconButton" type="button" data-telemetry-action="shared.expand_button.collapse" data-testid="collapse-file-tree-button" aria-expanded="true" aria-controls="repos-file-tree" class="prc-Button-ButtonBase-9n-Xk position-relative expandButton__x9VQso filesButtonBreakpoint__9AmeQg fgColor-muted prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="medium" data-variant="invisible" aria-labelledby="_R_156mq9lik5_"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-sidebar-expand" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="m4.177 7.823 2.396-2.396A.25.25 0 0 1 7 5.604v4.792a.25.25 0 0 1-.427.177L4.177 8.177a.25.25 0 0 1 0-.354Z"></path><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25H9.5v-13Zm12.5 13a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25H11v13Z"></path></svg></button><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="se" data-component="Tooltip" aria-hidden="true" id="_R_156mq9lik5_">Collapse file tree</span><div class="d-none"></div></h2><h2 class="heading__HIQ3k9">Files</h2></div><div class="Box_2__DYmuUS"><div class="Box_3__EY9wMZ"><button data-component="Button" type="button" aria-haspopup="true" aria-expanded="false" tabindex="0" style="min-width:0" aria-label="main branch" data-testid="anchor-button" data-telemetry-action="code_view.ref_selector.open" class="prc-Button-ButtonBase-9n-Xk react-repos-tree-pane-ref-selector width-full ref-selector-class RefSelectorOverlayBtn__KrS-QJ" data-loading="false" data-size="medium" data-variant="default" id="ref-picker-repos-header-ref-selector"><span data-component="buttonContent" data-align="center" class="prc-Button-ButtonContent-Iohp5"><span data-component="leadingVisual" class="prc-Button-Visual-YNt2F prc-Button-LeadingVisual-UySKu prc-Button-VisualWrap-E4cnq"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-git-branch" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M9.5 3.25a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.493 2.493 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25Zm-6 0a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Zm8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"></path></svg></span><span data-component="text" class="prc-Button-Label-FWkx3"><div class="RefSelectorOverlayContainer__do_QsK"><div class="ref-selector-button-text-container RefSelectorBtnTextContainer__U9K7hH"><span class="RefSelectorText__DKi677">main</span></div></div></span><span data-component="trailingVisual" class="prc-Button-Visual-YNt2F prc-Button-VisualWrap-E4cnq"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z"></path></svg></span></span></button><div class="d-none"></div></div><div class="Box_4__muqCFK"><button data-component="IconButton" type="button" class="prc-Button-ButtonBase-9n-Xk IconButton__zX3ebA prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="medium" data-variant="default" aria-labelledby="_R_1a6mq9lik5_"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-search" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"></path></svg></button><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="nw" data-component="Tooltip" aria-hidden="true"><span id="_R_1a6mq9lik5_">Search this repository<span class="prc-src-InternalVisuallyHidden-2YaI6">(<!-- -->forward slash<!-- -->)</span></span><span class="prc-TooltipV2-KeybindingHintContainer-Ymj-3 prc-TooltipV2-HasTextBefore-fdOXj" aria-hidden="true" data-component="Tooltip.KeybindingHintContainer"><kbd class="prc-KeybindingHint-KeybindingHint-qpYIs prc-Text-Text-9mHv3" data-component="KeybindingHint" data-testid="keybinding-hint"><span class="prc-components-Chord-DdhWN prc-components-ChordOnEmphasis-O-4BS prc-components-ChordSmall-c-P-x prc-Text-Text-9mHv3" data-component="Text" data-kbd-chord="true"> <span class="prc-src-InternalVisuallyHidden-2YaI6">forward slash</span><span aria-hidden="true">/</span></span></kbd></span></span></div></div></div><div class="FileResultsList__j2Nuvj PaneContentsHiddenOnNarrow__l-ArFW"><span class="d-flex FilesSearchBox__bU3lGO TextInput-wrapper prc-components-TextInputWrapper-Hpdqi prc-components-TextInputBaseWrapper-wY-n0" data-no-trailing-action="true" data-component="TextInput" data-leading-visual="true" data-trailing-visual="true" aria-busy="false"><span class="TextInput-icon" id="_R_5amq9lik5_" aria-hidden="true" data-component="TextInput.LeadingVisual"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-search" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"></path></svg></span><input type="text" aria-label="Go to file" role="combobox" aria-controls="file-results-list" aria-expanded="false" aria-haspopup="dialog" autoCorrect="off" spellCheck="false" placeholder="Go to file" aria-describedby="_R_5amq9lik5_ _R_5amq9lik5H1_" data-component="input" class="prc-components-Input-IwWrt" value=""/><span class="TextInput-icon" id="_R_5amq9lik5H1_" aria-hidden="true" data-component="TextInput.TrailingVisual"><kbd class="prc-KeybindingHint-KeybindingHint-qpYIs prc-Text-Text-9mHv3" data-component="KeybindingHint" data-testid="keybinding-hint"><span class="prc-components-Chord-DdhWN prc-components-ChordNormal-Ov9XG prc-Text-Text-9mHv3" data-component="Text" data-kbd-chord="true"> <span class="prc-src-InternalVisuallyHidden-2YaI6">t</span><span aria-hidden="true">T</span></span></kbd></span></span></div><div class="d-none"></div><div class="Box_5__vKX-GS PaneContentsHiddenOnNarrow__l-ArFW"><div style="height:1px;margin-top:-1px;width:100%;flex-shrink:0"></div><div class="react-tree-show-tree-items"><div class="Box__tS5GAz" data-testid="repos-file-tree-container"><!--&--><nav aria-label="File Tree Navigation"><span class="prc-src-InternalVisuallyHidden-2YaI6"><div></div></span><ul role="tree" aria-label="Files" data-truncate-text="true" class="prc-TreeView-TreeViewRootUlStyles-Mzrmj"><li class="PRIVATE_TreeView-item prc-TreeView-TreeViewItem-Ter5f" tabindex="-1" id="files.zip-item" role="treeitem" aria-labelledby="_R_3qimq9lik5_" aria-describedby="_R_3qimq9lik5H1_" aria-level="1" aria-selected="false"><div class="PRIVATE_TreeView-item-container prc-TreeView-TreeViewItemContainer-z6qqQ" style="--level:1;content-visibility:auto;contain-intrinsic-size:auto 2rem"><div style="grid-area:spacer;display:flex"><div style="width:100%;display:flex"></div></div><div id="_R_3qimq9lik5_" class="PRIVATE_TreeView-item-content prc-TreeView-TreeViewItemContent-RKsCI"><div class="PRIVATE_VisuallyHidden prc-TreeView-TreeViewVisuallyHidden-1N8xK" aria-hidden="true" id="_R_3qimq9lik5H1_"></div><div class="PRIVATE_TreeView-item-visual prc-TreeView-TreeViewItemVisual-naWzj" aria-hidden="true"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-file" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg></div><span class="PRIVATE_TreeView-item-content-text prc-TreeView-TreeViewItemContentText-FFaKp"><span>files.zip</span></span></div></div></li><li class="PRIVATE_TreeView-item prc-TreeView-TreeViewItem-Ter5f" tabindex="-1" id="hakusama-main.png-item" role="treeitem" aria-labelledby="_R_5qimq9lik5_" aria-describedby="_R_5qimq9lik5H1_" aria-level="1" aria-selected="false"><div class="PRIVATE_TreeView-item-container prc-TreeView-TreeViewItemContainer-z6qqQ" style="--level:1;content-visibility:auto;contain-intrinsic-size:auto 2rem"><div style="grid-area:spacer;display:flex"><div style="width:100%;display:flex"></div></div><div id="_R_5qimq9lik5_" class="PRIVATE_TreeView-item-content prc-TreeView-TreeViewItemContent-RKsCI"><div class="PRIVATE_VisuallyHidden prc-TreeView-TreeViewVisuallyHidden-1N8xK" aria-hidden="true" id="_R_5qimq9lik5H1_"></div><div class="PRIVATE_TreeView-item-visual prc-TreeView-TreeViewItemVisual-naWzj" aria-hidden="true"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-file" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg></div><span class="PRIVATE_TreeView-item-content-text prc-TreeView-TreeViewItemContentText-FFaKp"><span>hakusama-main.png</span></span></div></div></li><li class="PRIVATE_TreeView-item prc-TreeView-TreeViewItem-Ter5f" tabindex="-1" id="index (1).html-item" role="treeitem" aria-labelledby="_R_7qimq9lik5_" aria-describedby="_R_7qimq9lik5H1_" aria-level="1" aria-selected="false"><div class="PRIVATE_TreeView-item-container prc-TreeView-TreeViewItemContainer-z6qqQ" style="--level:1;content-visibility:auto;contain-intrinsic-size:auto 2rem"><div style="grid-area:spacer;display:flex"><div style="width:100%;display:flex"></div></div><div id="_R_7qimq9lik5_" class="PRIVATE_TreeView-item-content prc-TreeView-TreeViewItemContent-RKsCI"><div class="PRIVATE_VisuallyHidden prc-TreeView-TreeViewVisuallyHidden-1N8xK" aria-hidden="true" id="_R_7qimq9lik5H1_"></div><div class="PRIVATE_TreeView-item-visual prc-TreeView-TreeViewItemVisual-naWzj" aria-hidden="true"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-file" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg></div><span class="PRIVATE_TreeView-item-content-text prc-TreeView-TreeViewItemContentText-FFaKp"><span>index (1).html</span></span></div></div></li><li class="PRIVATE_TreeView-item prc-TreeView-TreeViewItem-Ter5f" tabindex="-1" id="index (2).html-item" role="treeitem" aria-labelledby="_R_9qimq9lik5_" aria-describedby="_R_9qimq9lik5H1_" aria-level="1" aria-selected="false"><div class="PRIVATE_TreeView-item-container prc-TreeView-TreeViewItemContainer-z6qqQ" style="--level:1;content-visibility:auto;contain-intrinsic-size:auto 2rem"><div style="grid-area:spacer;display:flex"><div style="width:100%;display:flex"></div></div><div id="_R_9qimq9lik5_" class="PRIVATE_TreeView-item-content prc-TreeView-TreeViewItemContent-RKsCI"><div class="PRIVATE_VisuallyHidden prc-TreeView-TreeViewVisuallyHidden-1N8xK" aria-hidden="true" id="_R_9qimq9lik5H1_"></div><div class="PRIVATE_TreeView-item-visual prc-TreeView-TreeViewItemVisual-naWzj" aria-hidden="true"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-file" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg></div><span class="PRIVATE_TreeView-item-content-text prc-TreeView-TreeViewItemContentText-FFaKp"><span>index (2).html</span></span></div></div></li><li class="PRIVATE_TreeView-item prc-TreeView-TreeViewItem-Ter5f" tabindex="-1" id="index (3).html-item" role="treeitem" aria-labelledby="_R_bqimq9lik5_" aria-describedby="_R_bqimq9lik5H1_" aria-level="1" aria-selected="false"><div class="PRIVATE_TreeView-item-container prc-TreeView-TreeViewItemContainer-z6qqQ" style="--level:1;content-visibility:auto;contain-intrinsic-size:auto 2rem"><div style="grid-area:spacer;display:flex"><div style="width:100%;display:flex"></div></div><div id="_R_bqimq9lik5_" class="PRIVATE_TreeView-item-content prc-TreeView-TreeViewItemContent-RKsCI"><div class="PRIVATE_VisuallyHidden prc-TreeView-TreeViewVisuallyHidden-1N8xK" aria-hidden="true" id="_R_bqimq9lik5H1_"></div><div class="PRIVATE_TreeView-item-visual prc-TreeView-TreeViewItemVisual-naWzj" aria-hidden="true"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-file" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg></div><span class="PRIVATE_TreeView-item-content-text prc-TreeView-TreeViewItemContentText-FFaKp"><span>index (3).html</span></span></div></div></li><li class="PRIVATE_TreeView-item prc-TreeView-TreeViewItem-Ter5f" tabindex="0" id="index (4).html-item" role="treeitem" aria-labelledby="_R_dqimq9lik5_" aria-describedby="_R_dqimq9lik5H1_" aria-level="1" aria-current="true" aria-selected="false"><div class="PRIVATE_TreeView-item-container prc-TreeView-TreeViewItemContainer-z6qqQ" style="--level:1"><div style="grid-area:spacer;display:flex"><div style="width:100%;display:flex"></div></div><div id="_R_dqimq9lik5_" class="PRIVATE_TreeView-item-content prc-TreeView-TreeViewItemContent-RKsCI"><div class="PRIVATE_VisuallyHidden prc-TreeView-TreeViewVisuallyHidden-1N8xK" aria-hidden="true" id="_R_dqimq9lik5H1_"></div><div class="PRIVATE_TreeView-item-visual prc-TreeView-TreeViewItemVisual-naWzj" aria-hidden="true"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-file" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg></div><span class="PRIVATE_TreeView-item-content-text prc-TreeView-TreeViewItemContentText-FFaKp"><span>index (4).html</span></span></div></div></li><li class="PRIVATE_TreeView-item prc-TreeView-TreeViewItem-Ter5f" tabindex="-1" id="index .html-item" role="treeitem" aria-labelledby="_R_fqimq9lik5_" aria-describedby="_R_fqimq9lik5H1_" aria-level="1" aria-selected="false"><div class="PRIVATE_TreeView-item-container prc-TreeView-TreeViewItemContainer-z6qqQ" style="--level:1;content-visibility:auto;contain-intrinsic-size:auto 2rem"><div style="grid-area:spacer;display:flex"><div style="width:100%;display:flex"></div></div><div id="_R_fqimq9lik5_" class="PRIVATE_TreeView-item-content prc-TreeView-TreeViewItemContent-RKsCI"><div class="PRIVATE_VisuallyHidden prc-TreeView-TreeViewVisuallyHidden-1N8xK" aria-hidden="true" id="_R_fqimq9lik5H1_"></div><div class="PRIVATE_TreeView-item-visual prc-TreeView-TreeViewItemVisual-naWzj" aria-hidden="true"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-file" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg></div><span class="PRIVATE_TreeView-item-content-text prc-TreeView-TreeViewItemContentText-FFaKp"><span>index .html</span></span></div></div></li><li class="PRIVATE_TreeView-item prc-TreeView-TreeViewItem-Ter5f" tabindex="-1" id="index.html-item" role="treeitem" aria-labelledby="_R_hqimq9lik5_" aria-describedby="_R_hqimq9lik5H1_" aria-level="1" aria-selected="false"><div class="PRIVATE_TreeView-item-container prc-TreeView-TreeViewItemContainer-z6qqQ" style="--level:1;content-visibility:auto;contain-intrinsic-size:auto 2rem"><div style="grid-area:spacer;display:flex"><div style="width:100%;display:flex"></div></div><div id="_R_hqimq9lik5_" class="PRIVATE_TreeView-item-content prc-TreeView-TreeViewItemContent-RKsCI"><div class="PRIVATE_VisuallyHidden prc-TreeView-TreeViewVisuallyHidden-1N8xK" aria-hidden="true" id="_R_hqimq9lik5H1_"></div><div class="PRIVATE_TreeView-item-visual prc-TreeView-TreeViewItemVisual-naWzj" aria-hidden="true"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-file" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg></div><span class="PRIVATE_TreeView-item-content-text prc-TreeView-TreeViewItemContentText-FFaKp"><span>index.html</span></span></div></div></li><li class="PRIVATE_TreeView-item prc-TreeView-TreeViewItem-Ter5f" tabindex="-1" id="俺様ハクの数秘術 - Claude.html-item" role="treeitem" aria-labelledby="_R_jqimq9lik5_" aria-describedby="_R_jqimq9lik5H1_" aria-level="1" aria-selected="false"><div class="PRIVATE_TreeView-item-container prc-TreeView-TreeViewItemContainer-z6qqQ" style="--level:1;content-visibility:auto;contain-intrinsic-size:auto 2rem"><div style="grid-area:spacer;display:flex"><div style="width:100%;display:flex"></div></div><div id="_R_jqimq9lik5_" class="PRIVATE_TreeView-item-content prc-TreeView-TreeViewItemContent-RKsCI"><div class="PRIVATE_VisuallyHidden prc-TreeView-TreeViewVisuallyHidden-1N8xK" aria-hidden="true" id="_R_jqimq9lik5H1_"></div><div class="PRIVATE_TreeView-item-visual prc-TreeView-TreeViewItemVisual-naWzj" aria-hidden="true"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-file" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg></div><span class="PRIVATE_TreeView-item-content-text prc-TreeView-TreeViewItemContentText-FFaKp"><span>俺様ハクの数秘術 - Claude.html</span></span></div></div></li></ul></nav><!--/&--></div></div></div></div></div></div><div class="prc-PageLayout-VerticalDivider-9QRmK prc-PageLayout-PaneVerticalDivider-le57g" data-component="PageLayout.VerticalDivider" data-variant-narrow="none" data-variant-regular="line" data-variant-wide="line" data-position="start" style="--spacing:var(--spacing-none)"><div class="prc-PageLayout-DraggableHandle-9s6B4" data-component="PageLayout.DragHandle" role="slider" aria-label="Draggable pane splitter" aria-valuemin="256" aria-valuemax="600" aria-valuenow="320" aria-valuetext="Pane width 320 pixels" tabindex="0"></div></div></div></div><div data-component="SplitPageLayout.Content" class="prc-PageLayout-ContentWrapper-gR9eG" data-is-hidden-narrow="true"><div class="prc-PageLayout-Content-xWL-A" data-width="full" style="--spacing:var(--spacing-none)"><div class="content__cw9d2I" data-selector="repos-split-pane-content" id="repos-split-pane-content" tabindex="0"> <!-- --> <div class="container Box__Mgy-fH"><div class="StickyHeader__WXzXSk" id="StickyHeader"><div class="Box_1__lNQXUt"><div class="Box_2__2Iyod3"><div class="Box_6__5n3MQ1"><div class="container__3CaSnu lg__W8GBuN"><nav data-testid="breadcrumbs" aria-labelledby="repos-header-breadcrumb--wide-heading" id="repos-header-breadcrumb--wide" class="nav__om3y2l"><h2 class="sr-only userSelectNone__I6NSfK prc-Heading-Heading-MtWFE" data-component="Heading" data-testid="screen-reader-heading" id="repos-header-breadcrumb--wide-heading">Breadcrumbs</h2><ol class="list__l5DBAB"><li class="listItem__z6CNRy"><a class="repoLink__Uax2bT prc-Link-Link-9ZwDx" data-component="Link" data-testid="breadcrumbs-repo-link" href="/HAKUKINGDOM/haku-mumerology/tree/main" data-discover="true">haku-mumerology</a></li></ol></nav><div data-testid="breadcrumbs-filename" class="filename__e-5cWV"><span class="separator__FWRrWr lg__W8GBuN" aria-hidden="true">/</span><h1 class="filenameHeading__MTKryR lg__W8GBuN prc-Heading-Heading-MtWFE" data-component="Heading" tabindex="-1" id="file-name-id-wide" data-react-autofocus="true">index (4).html</h1></div><button data-component="IconButton" type="button" class="prc-Button-ButtonBase-9n-Xk ml-2 prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="small" data-variant="invisible" aria-labelledby="_R_1lla9lik5_"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-copy" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg></button><span class="tooltip__XwO6MO prc-TooltipV2-Tooltip-tLeuB" data-direction="nw" data-component="Tooltip" aria-label="Copy path" aria-hidden="true" id="_R_1lla9lik5_">Copy path</span></div></div><div class="react-code-view-header-element--wide"><div class="Box_7__UInhGV"><div class="d-flex gap-2"><button data-component="IconButton" type="button" data-telemetry-action="code_view.header.open_file_actions_menu" data-testid="more-file-actions-button-nav-menu-wide" aria-haspopup="true" aria-expanded="false" tabindex="0" class="prc-Button-ButtonBase-9n-Xk js-blob-dropdown-click IconButton__TllxCn prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="medium" data-variant="default" aria-labelledby="_R_7p9la9lik5_" id="_R_99la9lik5_"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-kebab-horizontal" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M8 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM1.5 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm13 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"></path></svg></button><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="nw" data-component="Tooltip" aria-hidden="true" id="_R_7p9la9lik5_">More file actions</span></div></div></div><div class="react-code-view-header-element--narrow"><div class="Box_7__UInhGV"><div class="d-flex gap-2"><button data-component="IconButton" type="button" data-telemetry-action="code_view.header.open_file_actions_menu" data-testid="more-file-actions-button-nav-menu-narrow" aria-haspopup="true" aria-expanded="false" tabindex="0" class="prc-Button-ButtonBase-9n-Xk js-blob-dropdown-click IconButton__TllxCn prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="medium" data-variant="default" aria-labelledby="_R_7pdla9lik5_" id="_R_9dla9lik5_"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-kebab-horizontal" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M8 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM1.5 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm13 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"></path></svg></button><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="nw" data-component="Tooltip" aria-hidden="true" id="_R_7pdla9lik5_">More file actions</span></div></div></div></div></div></div></div><!--$--><div class="contentWrapper__h3vMmh"><div class="react-code-view-bottom-padding"><div class="Box__nP_d2G"></div></div> <div class="d-flex flex-column border rounded-2 tmp-mb-3"><div class="Box__B2eZet"><h2 class="sr-only userSelectNone__I6NSfK prc-Heading-Heading-MtWFE" data-component="Heading" data-testid="screen-reader-heading">Latest commit</h2><div style="width:120px" class="Skeleton Skeleton--text" data-testid="loading"> </div><div class="d-flex flex-shrink-0 gap-2"><div data-testid="latest-commit-details" class="d-none d-sm-flex flex-items-center"></div><div class="d-flex gap-2"><h2 class="sr-only userSelectNone__I6NSfK prc-Heading-Heading-MtWFE" data-component="Heading" data-testid="screen-reader-heading">History</h2><a data-component="LinkButton" href="/HAKUKINGDOM/haku-mumerology/commits/main/index%20(4).html" class="prc-Button-ButtonBase-9n-Xk d-none d-lg-flex linkButton__rBg5F1 flex-items-center fgColor-default" data-loading="false" data-size="small" data-variant="invisible"><span data-component="buttonContent" data-align="center" class="prc-Button-ButtonContent-Iohp5"><span data-component="leadingVisual" class="prc-Button-Visual-YNt2F prc-Button-LeadingVisual-UySKu prc-Button-VisualWrap-E4cnq"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-history" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="m.427 1.927 1.215 1.215a8.002 8.002 0 1 1-1.6 5.685.75.75 0 1 1 1.493-.154 6.5 6.5 0 1 0 1.18-4.458l1.358 1.358A.25.25 0 0 1 3.896 6H.25A.25.25 0 0 1 0 5.75V2.104a.25.25 0 0 1 .427-.177ZM7.75 4a.75.75 0 0 1 .75.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5A.75.75 0 0 1 7.75 4Z"></path></svg></span><span data-component="text" class="prc-Button-Label-FWkx3"><span class="fgColor-default">History</span></span></span></a><div class="d-sm-none"></div><div class="d-flex d-lg-none"><a data-component="LinkButton" aria-label="View commit history for this file." href="/HAKUKINGDOM/haku-mumerology/commits/main/index%20(4).html" class="prc-Button-ButtonBase-9n-Xk linkButton__rBg5F1 flex-items-center fgColor-default" data-loading="false" data-size="small" data-variant="invisible" aria-describedby="_R_4mlala9lik5_"><span data-component="buttonContent" data-align="center" class="prc-Button-ButtonContent-Iohp5"><span data-component="leadingVisual" class="prc-Button-Visual-YNt2F prc-Button-LeadingVisual-UySKu prc-Button-VisualWrap-E4cnq"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-history" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="m.427 1.927 1.215 1.215a8.002 8.002 0 1 1-1.6 5.685.75.75 0 1 1 1.493-.154 6.5 6.5 0 1 0 1.18-4.458l1.358 1.358A.25.25 0 0 1 3.896 6H.25A.25.25 0 0 1 0 5.75V2.104a.25.25 0 0 1 .427-.177ZM7.75 4a.75.75 0 0 1 .75.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5A.75.75 0 0 1 7.75 4Z"></path></svg></span></span></a><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="s" data-component="Tooltip" role="tooltip" aria-hidden="true" id="_R_4mlala9lik5_">History</span></div></div></div></div></div><div class="d-flex flex-row"><div class="container blobContainer__ds2DJS"><div class="react-code-size-details-banner codeSizeDetails__TwyI5R"><div class="react-code-size-details-banner Box__wO1jqt"><div class="text-mono Box_1__NgV1zw"><span>4.1 MB</span></div></div></div><div class="react-blob-view-header-sticky stickyHeader__iOrrW6" id="repos-sticky-header" data-telemetry-action="code_view.blob_header.region"><div class="Box__pIkMkv"><div class="react-blob-sticky-header"><div class="outerWrapper__jQuXcV outerWrapperHidden__yN223M"><div class="Box_5__VQrVo6"><div class="container__3CaSnu md__EChwKv"><nav data-testid="breadcrumbs" aria-labelledby="sticky-breadcrumb-heading" id="sticky-breadcrumb" class="nav__om3y2l"><h2 class="sr-only userSelectNone__I6NSfK prc-Heading-Heading-MtWFE" data-component="Heading" data-testid="screen-reader-heading" id="sticky-breadcrumb-heading">Breadcrumbs</h2><ol class="list__l5DBAB"><li class="listItem__z6CNRy"><a class="repoLink__Uax2bT prc-Link-Link-9ZwDx" data-component="Link" data-testid="breadcrumbs-repo-link" href="/HAKUKINGDOM/haku-mumerology/tree/main" data-discover="true">haku-mumerology</a></li></ol></nav><div data-testid="breadcrumbs-filename" class="filename__e-5cWV"><span class="separator__FWRrWr md__EChwKv" aria-hidden="true">/</span><h1 class="filenameHeading__MTKryR md__EChwKv prc-Heading-Heading-MtWFE" data-component="Heading" tabindex="-1" id="sticky-file-name-id">index (4).html</h1></div><button data-component="IconButton" type="button" class="prc-Button-ButtonBase-9n-Xk ml-2 prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="small" data-variant="invisible" aria-labelledby="_R_1lcpala9lik5_"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-copy" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg></button><span class="tooltip__XwO6MO prc-TooltipV2-Tooltip-tLeuB" data-direction="s" data-component="Tooltip" aria-label="Copy path" aria-hidden="true" id="_R_1lcpala9lik5_">Copy path</span></div><button data-component="Button" type="button" data-telemetry-action="code_view.blob.scroll_to_top" class="prc-Button-ButtonBase-9n-Xk Button__x4ALLb GoToTopButton__NTXwOZ" data-loading="false" data-size="small" data-variant="invisible"><span data-component="buttonContent" data-align="center" class="prc-Button-ButtonContent-Iohp5"><span data-component="leadingVisual" class="prc-Button-Visual-YNt2F prc-Button-LeadingVisual-UySKu prc-Button-VisualWrap-E4cnq"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-arrow-up" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M3.47 7.78a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0l4.25 4.25a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018L9 4.81v7.44a.75.75 0 0 1-1.5 0V4.81L4.53 7.78a.75.75 0 0 1-1.06 0Z"></path></svg></span><span data-component="text" class="prc-Button-Label-FWkx3">Top</span></span></button></div></div></div><div class="Box_1__1bJV7g"><h2 class="sr-only userSelectNone__I6NSfK prc-Heading-Heading-MtWFE" data-component="Heading" data-testid="screen-reader-heading">File metadata and controls</h2><div class="Box_2__Is-e-Y"><ul aria-label="File view" class="prc-SegmentedControl-SegmentedControl-lqIXp SegmentedControl__GioqBZ" data-variant="default" data-size="small" data-component="SegmentedControl"><li class="prc-SegmentedControl-Item-tSCQh" data-selected="" data-component="SegmentedControl.Button"><button aria-pressed="true" class="prc-SegmentedControl-Button-E48xz" type="button" data-telemetry-action="code_view.blob.select_code" style="--separator-color:transparent"><span class="prc-SegmentedControl-Content-1COlk segmentedControl-content"><div class="prc-SegmentedControl-Text-7S2y2 segmentedControl-text" data-text="Code">Code</div></span></button></li><li class="prc-SegmentedControl-Item-tSCQh" data-component="SegmentedControl.Button"><button aria-pressed="false" class="prc-SegmentedControl-Button-E48xz" type="button" data-telemetry-action="code_view.blob.select_blame" style="--separator-color:var(--borderColor-default)"><span class="prc-SegmentedControl-Content-1COlk segmentedControl-content"><div class="prc-SegmentedControl-Text-7S2y2 segmentedControl-text" data-text="Blame">Blame</div></span></button></li></ul><div class="d-none"></div><div class="react-code-size-details-in-header Box__wO1jqt"><div class="text-mono Box_1__NgV1zw"><span>4.1 MB</span></div></div></div><div class="Box_3__OE5Y7F"><div class="d-none"></div><button data-component="IconButton" type="button" aria-haspopup="true" aria-expanded="false" tabindex="0" data-telemetry-action="copilot.spaces.open_add_to_space_menu" class="prc-Button-ButtonBase-9n-Xk prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="small" data-variant="default" aria-labelledby="_R_r9ecpala9lik5_" id="_R_39ecpala9lik5_"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-space" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M0 13.25V2.75C0 1.784.784 1 1.75 1H5c.551 0 1.07.26 1.4.7l.9 1.2a.25.25 0 0 0 .2.1h6.75c.966 0 1.75.784 1.75 1.75v3.638a.75.75 0 0 1-1.5 0V4.75a.25.25 0 0 0-.25-.25H7.5a1.75 1.75 0 0 1-1.4-.7l-.9-1.2a.25.25 0 0 0-.2-.1H1.75a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h5.663l.076.004a.75.75 0 0 1 0 1.492L7.413 15H1.75A1.75 1.75 0 0 1 0 13.25Z"></path><path d="M12.265 9.16a.248.248 0 0 1 .467 0l.237.649a3.726 3.726 0 0 0 2.219 2.218l.649.238a.249.249 0 0 1 0 .467l-.649.237a3.728 3.728 0 0 0-2.219 2.219l-.237.649a.249.249 0 0 1-.467 0l-.238-.649a3.726 3.726 0 0 0-2.218-2.219l-.649-.237a.248.248 0 0 1 0-.467l.649-.238a3.725 3.725 0 0 0 2.218-2.218l.238-.649Z"></path></svg></button><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="n" data-component="Tooltip" aria-hidden="true" id="_R_r9ecpala9lik5_">Add to space</span><button data-component="IconButton" type="button" data-testid="copilot-ask-menu" aria-expanded="false" class="prc-Button-ButtonBase-9n-Xk prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="small" data-variant="default" aria-labelledby="_R_1ucpala9lik5_" id="blob-view-header-copilot-icon"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-copilot" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M7.998 15.035c-4.562 0-7.873-2.914-7.998-3.749V9.338c.085-.628.677-1.686 1.588-2.065.013-.07.024-.143.036-.218.029-.183.06-.384.126-.612-.201-.508-.254-1.084-.254-1.656 0-.87.128-1.769.693-2.484.579-.733 1.494-1.124 2.724-1.261 1.206-.134 2.262.034 2.944.765.05.053.096.108.139.165.044-.057.094-.112.143-.165.682-.731 1.738-.899 2.944-.765 1.23.137 2.145.528 2.724 1.261.566.715.693 1.614.693 2.484 0 .572-.053 1.148-.254 1.656.066.228.098.429.126.612.012.076.024.148.037.218.924.385 1.522 1.471 1.591 2.095v1.872c0 .766-3.351 3.795-8.002 3.795Zm0-1.485c2.28 0 4.584-1.11 5.002-1.433V7.862l-.023-.116c-.49.21-1.075.291-1.727.291-1.146 0-2.059-.327-2.71-.991A3.222 3.222 0 0 1 8 6.303a3.24 3.24 0 0 1-.544.743c-.65.664-1.563.991-2.71.991-.652 0-1.236-.081-1.727-.291l-.023.116v4.255c.419.323 2.722 1.433 5.002 1.433ZM6.762 2.83c-.193-.206-.637-.413-1.682-.297-1.019.113-1.479.404-1.713.7-.247.312-.369.789-.369 1.554 0 .793.129 1.171.308 1.371.162.181.519.379 1.442.379.853 0 1.339-.235 1.638-.54.315-.322.527-.827.617-1.553.117-.935-.037-1.395-.241-1.614Zm4.155-.297c-1.044-.116-1.488.091-1.681.297-.204.219-.359.679-.242 1.614.091.726.303 1.231.618 1.553.299.305.784.54 1.638.54.922 0 1.28-.198 1.442-.379.179-.2.308-.578.308-1.371 0-.765-.123-1.242-.37-1.554-.233-.296-.693-.587-1.713-.7Z"></path><path d="M6.25 9.037a.75.75 0 0 1 .75.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 .75-.75Zm4.25.75v1.501a.75.75 0 0 1-1.5 0V9.787a.75.75 0 0 1 1.5 0Z"></path></svg></button><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="n" data-component="Tooltip" aria-hidden="true" id="_R_1ucpala9lik5_">Ask Copilot about this file</span><div class="react-blob-header-edit-and-raw-actions Box_4__C-NqPq"><div class="d-none"></div><div class="prc-ButtonGroup-ButtonGroup-vFUrY" data-component="ButtonGroup"><div class="prc-ButtonGroup-Item-PqvDl"><a data-component="LinkButton" href="https://github.com/HAKUKINGDOM/haku-mumerology/raw/refs/heads/main/index%20(4).html" download="true" data-testid="raw-button" data-telemetry-action="code_view.blob.raw" class="prc-Button-ButtonBase-9n-Xk linkButton__rBg5F1 LinkButton___5BTHO" data-loading="false" data-no-visuals="true" data-size="small" data-variant="default"><span data-component="buttonContent" data-align="center" class="prc-Button-ButtonContent-Iohp5"><span data-component="text" class="prc-Button-Label-FWkx3">Raw</span></span></a></div><div class="prc-ButtonGroup-Item-PqvDl"><button data-component="IconButton" type="button" data-testid="copy-raw-button" data-telemetry-action="code_view.blob.copy_raw" class="prc-Button-ButtonBase-9n-Xk prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="small" data-variant="default" aria-labelledby="_R_qaucpala9lik5_"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-copy" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg></button><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="n" data-component="Tooltip" aria-hidden="true" id="_R_qaucpala9lik5_">Copy raw file</span></div><div class="prc-ButtonGroup-Item-PqvDl"><button data-component="IconButton" type="button" data-testid="download-raw-button" class="prc-Button-ButtonBase-9n-Xk downloadButton__gSQP8w prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="small" data-variant="default" aria-labelledby="_R_eaucpala9lik5_"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-download" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"></path><path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"></path></svg></button><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="n" data-component="Tooltip" aria-hidden="true" id="_R_eaucpala9lik5_">Download raw file</span></div></div><div class="d-none"></div><div class="prc-ButtonGroup-ButtonGroup-vFUrY" data-component="ButtonGroup"><div class="prc-ButtonGroup-Item-PqvDl"><a data-component="IconButton" type="button" data-testid="edit-button" class="prc-Button-ButtonBase-9n-Xk linkButton__rBg5F1 prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="small" data-variant="default" aria-labelledby="_R_6iucpala9lik5_" href="/HAKUKINGDOM/haku-mumerology/edit/main/index%20(4).html" data-discover="true"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-pencil" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></a><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="nw" data-component="Tooltip" aria-hidden="true" id="_R_6iucpala9lik5_">Edit this file</span></div><div class="prc-ButtonGroup-Item-PqvDl"><button data-component="IconButton" type="button" data-testid="more-edit-button" data-telemetry-action="code_view.blob_header.open_edit_menu" aria-haspopup="true" aria-expanded="false" tabindex="0" class="prc-Button-ButtonBase-9n-Xk prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="small" data-variant="default" aria-labelledby="_R_7qiucpala9lik5_" id="_R_aiucpala9lik5_"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-triangle-down" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z"></path></svg></button><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="nw" data-component="Tooltip" aria-hidden="true" id="_R_7qiucpala9lik5_">More edit options</span></div></div></div><div class="react-blob-header-edit-and-raw-actions-combined"><button data-component="IconButton" type="button" title="More file actions" data-testid="more-file-actions-button" data-telemetry-action="code_view.blob_header.open_file_actions_menu" aria-haspopup="true" aria-expanded="false" tabindex="0" class="prc-Button-ButtonBase-9n-Xk js-blob-dropdown-click IconButton__0qsoRg prc-Button-IconButton-fyge7" data-loading="false" data-no-visuals="true" data-size="small" data-variant="invisible" aria-labelledby="_R_fkecpala9lik5_" id="_R_kecpala9lik5_"><svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-kebab-horizontal" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom"><path d="M8 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM1.5 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm13 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"></path></svg></button><span class="prc-TooltipV2-Tooltip-tLeuB" data-direction="nw" data-component="Tooltip" aria-hidden="true" id="_R_fkecpala9lik5_">Edit and raw actions</span></div></div></div></div><div></div></div><div class="blobContentWrapper__Nr-ksB" data-telemetry-action="code_view.blob.region"><section aria-labelledby="file-name-id-wide file-name-id-mobile" class="blobContentSection__g1-z7P blobContentSectionOverflow__u8aBMZ" style="margin-top:46px"><div class="tooLargeError__tKOZ2l" data-hpc="true" containertiming="hpc"><a class="prc-Link-Link-9ZwDx" data-component="Link" href="https://github.com/HAKUKINGDOM/haku-mumerology/raw/refs/heads/main/index%20(4).html">View raw</a><p>(Sorry about that, but we can’t show files that are this big right now.)</p></div></section></div></div></div> </div><!--/$--> <!-- --> </div></div></div></div></div></div><div class="scrollMarksContainer__STmjRv" id="find-result-marks-container"></div><div class="d-none"></div><div class="d-none"></div></div> <!-- --> <!-- --> </div>
+</react-app>
+
+
+
+
+  </div>
+
+</turbo-frame>
+
+    </main>
+  </div>
+
+  </div>
+
+  
+            <footer class="footer f6 color-fg-muted color-border-subtle tmp-pt-7 tmp-pb-6 p-responsive" role="contentinfo"  >
+  <h2 class='sr-only'>Footer</h2>
+
+  
+
+
+  <div class="d-flex flex-justify-center flex-items-center flex-column-reverse flex-lg-row flex-wrap flex-lg-nowrap">
+    <div class="d-flex flex-items-center flex-shrink-0 mx-2">
+      <a aria-label="GitHub Homepage" class="footer-octicon mr-2" href="https://github.com">
+        <svg aria-hidden="true" data-component="Octicon" height="24" viewBox="0 0 24 24" version="1.1" width="24" data-view-component="true" class="octicon octicon-mark-github">
+    <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"></path>
+</svg>
+</a>
+      <span>
+        &copy; 2026 GitHub,&nbsp;Inc.
+      </span>
+    </div>
+
+    <nav aria-label="Footer">
+      <h3 class="sr-only" id="sr-footer-heading">Footer navigation</h3>
+
+      <ul class="list-style-none d-flex flex-justify-center flex-wrap mb-2 mb-lg-0" aria-labelledby="sr-footer-heading">
+
+
+          <li class="mx-2">
+            <a data-analytics-event="{&quot;category&quot;:&quot;Footer&quot;,&quot;action&quot;:&quot;go to Terms&quot;,&quot;label&quot;:&quot;text:terms&quot;}" href="https://docs.github.com/site-policy/github-terms/github-terms-of-service" data-view-component="true" class="Link--secondary Link">Terms</a>
+          </li>
+
+          <li class="mx-2">
+            <a data-analytics-event="{&quot;category&quot;:&quot;Footer&quot;,&quot;action&quot;:&quot;go to privacy&quot;,&quot;label&quot;:&quot;text:privacy&quot;}" href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" data-view-component="true" class="Link--secondary Link">Privacy</a>
+          </li>
+
+
+            <li class="mx-2">
+              <a data-analytics-event="{&quot;category&quot;:&quot;Footer&quot;,&quot;action&quot;:&quot;go to security&quot;,&quot;label&quot;:&quot;text:security&quot;}" href="https://github.com/security" data-view-component="true" class="Link--secondary Link">Security</a>
+            </li>
+
+            <li class="mx-2">
+              <a data-analytics-event="{&quot;category&quot;:&quot;Footer&quot;,&quot;action&quot;:&quot;go to status&quot;,&quot;label&quot;:&quot;text:status&quot;}" href="https://www.githubstatus.com/" data-view-component="true" class="Link--secondary Link">Status</a>
+            </li>
+
+          <li class="mx-2">
+            <a data-analytics-event="{&quot;category&quot;:&quot;Footer&quot;,&quot;action&quot;:&quot;go to community&quot;,&quot;label&quot;:&quot;text:community&quot;}" href="https://github.community/" data-view-component="true" class="Link--secondary Link">Community</a>
+          </li>
+
+          <li class="mx-2">
+            <a data-analytics-event="{&quot;category&quot;:&quot;Footer&quot;,&quot;action&quot;:&quot;go to docs&quot;,&quot;label&quot;:&quot;text:docs&quot;}" href="https://docs.github.com/" data-view-component="true" class="Link--secondary Link">Docs</a>
+          </li>
+
+          <li class="mx-2">
+            <a data-analytics-event="{&quot;category&quot;:&quot;Footer&quot;,&quot;action&quot;:&quot;go to contact&quot;,&quot;label&quot;:&quot;text:contact&quot;}" href="https://support.github.com?tags=dotcom-footer" data-view-component="true" class="Link--secondary Link">Contact</a>
+          </li>
+
+          
+<li class="mx-2" >
+  <cookie-consent-link>
+    <button
+      type="button"
+      class="Link--secondary underline-on-hover border-0 p-0 color-bg-transparent"
+      data-action="click:cookie-consent-link#showConsentManagement"
+      data-analytics-event="{&quot;location&quot;:&quot;footer&quot;,&quot;action&quot;:&quot;cookies&quot;,&quot;context&quot;:&quot;subfooter&quot;,&quot;tag&quot;:&quot;link&quot;,&quot;label&quot;:&quot;cookies_link_subfooter_footer&quot;}"
+    >
+      Manage cookies
+    </button>
+  </cookie-consent-link>
+</li>
+
+  <li class="mx-2">
+    <cookie-consent-link>
+      <button
+        type="button"
+        class="Link--secondary underline-on-hover border-0 p-0 color-bg-transparent text-left"
+        data-action="click:cookie-consent-link#showConsentManagement"
+        data-analytics-event="{&quot;location&quot;:&quot;footer&quot;,&quot;action&quot;:&quot;dont_share_info&quot;,&quot;context&quot;:&quot;subfooter&quot;,&quot;tag&quot;:&quot;link&quot;,&quot;label&quot;:&quot;dont_share_info_link_subfooter_footer&quot;}"
+      >
+        Do not share my personal information
+      </button>
+    </cookie-consent-link>
+  </li>
+
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+
+
+    <ghcc-consent id="ghcc" class="position-fixed bottom-0 left-0" style="z-index: 999999"
+      data-locale="en"
+      data-initial-cookie-consent-allowed=""
+      data-cookie-consent-required="false"
+    ></ghcc-consent>
+
+
+
+
+  <div id="ajax-error-message" class="ajax-error-message flash flash-error" hidden>
+    <svg aria-hidden="true" data-component="Octicon" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-alert">
+    <path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path>
+</svg>
+    <button type="button" class="flash-close js-ajax-error-dismiss" aria-label="Dismiss error">
+      <svg aria-hidden="true" data-component="Octicon" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-x">
+    <path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8 9.06l-3.22 3.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"></path>
+</svg>
+    </button>
+    You can’t perform that action at this time.
+  </div>
+
+    <template id="site-details-dialog">
+  <details class="details-reset details-overlay details-overlay-dark lh-default color-fg-default hx_rsm" open>
+    <summary role="button" aria-label="Close dialog"></summary>
+    <details-dialog class="Box Box--overlay d-flex flex-column anim-fade-in fast hx_rsm-dialog hx_rsm-modal">
+      <button class="Box-btn-octicon m-0 btn-octicon position-absolute right-0 top-0" type="button" aria-label="Close dialog" data-close-dialog>
+        <svg aria-hidden="true" data-component="Octicon" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-x">
+    <path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8 9.06l-3.22 3.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"></path>
+</svg>
+      </button>
+      <div class="octocat-spinner tmp-my-6 js-details-dialog-spinner"></div>
+    </details-dialog>
+  </details>
+</template>
+
+    <div class="Popover js-hovercard-content position-absolute" style="display: none; outline: none;">
+  <div class="Popover-message Popover-message--bottom-left Popover-message--large Box color-shadow-large" style="width:360px;">
+  </div>
+</div>
+
+    <template id="snippet-clipboard-copy-button">
+  <div class="zeroclipboard-container position-absolute right-0 top-0">
+    <clipboard-copy aria-label="Copy code to clipboard" class="ClipboardButton btn js-clipboard-copy m-2 p-0" data-copy-feedback="Copied!" data-tooltip-direction="w">
+      <svg aria-hidden="true" data-component="Octicon" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-copy js-clipboard-copy-icon m-2 tmp-m-2">
+    <path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path>
+</svg>
+      <svg aria-hidden="true" data-component="Octicon" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-check js-clipboard-check-icon color-fg-success d-none m-2 tmp-m-2">
+    <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path>
+</svg>
+    </clipboard-copy>
+  </div>
+</template>
+<template id="snippet-clipboard-copy-button-unpositioned">
+  <div class="zeroclipboard-container">
+    <clipboard-copy aria-label="Copy code to clipboard" class="ClipboardButton btn btn-invisible js-clipboard-copy m-2 p-0 d-flex flex-justify-center flex-items-center" data-copy-feedback="Copied!" data-tooltip-direction="w">
+      <svg aria-hidden="true" data-component="Octicon" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-copy js-clipboard-copy-icon">
+    <path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path>
+</svg>
+      <svg aria-hidden="true" data-component="Octicon" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-check js-clipboard-check-icon color-fg-success d-none">
+    <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path>
+</svg>
+    </clipboard-copy>
+  </div>
+</template>
+
+
+    <style>
+      .user-mention[href$="/HAKUKINGDOM"] {
+        color: var(--color-user-mention-fg);
+        background-color: var(--bgColor-attention-muted, var(--color-attention-subtle));
+        border-radius: 2px;
+        margin-left: -2px;
+        margin-right: -2px;
       }
-      if (eM) expected += ' ／ 月:' + eM.join(',');
-    }
-    if (ok) pass++;
-    tb.insertAdjacentHTML('beforeend',
-      '<tr><td>' + name + '</td><td>' + y + '-' + m + '-' + d + ' / ' + ty + '年</td><td>' + expected + '</td><td>' + actual +
-      '</td><td class="' + (ok ? 'ok' : 'ng') + '">' + (ok ? '〇' : '✕') + '</td>' +
-      '<td><button class="sub" data-i="' + i + '">試す</button></td></tr>');
-  });
-  // 解説データがそろっているかの確認（運命数12種・誕生日数11種・年の運勢9種・月9種）
-  const need = {LIFE:[1,2,3,4,5,6,7,8,9,11,22,33], BIRTH:[1,2,3,4,5,6,7,8,9,11,22]};
-  const miss = [];
-  [['LIFE',LIFE],['BIRTH',BIRTH]].forEach(([nm,obj]) => need[nm].forEach(n => {
-    const t = obj[n]; if (!t || ['n','k','p','t','s','w','a'].some(f => !t[f])) miss.push(nm + n);
-  }));
-  for (let n = 1; n <= 9; n++){
-    if (!PY_TEXT[n] || ['k','t','c','w','a','m'].some(f => !PY_TEXT[n][f])) miss.push('PY' + n);
-    if (!PM_TEXT[n] || ['t','f','w','a','m'].some(f => !PM_TEXT[n][f])) miss.push('PM' + n);
-  }
-  if (Object.keys(LIFE).length !== 12 || Object.keys(BIRTH).length !== 11) miss.push('数');
-  const dok = miss.length === 0; if (dok) pass++;
-  tb.insertAdjacentHTML('beforeend', '<tr><td>解説データ（運命数12・誕生日数11・年9・月9）</td><td>—</td><td>すべてそろっている</td><td>' +
-    (dok ? 'すべてそろっている' : '不足：' + miss.join(',')) + '</td><td class="' + (dok ? 'ok' : 'ng') + '">' + (dok ? '〇' : '✕') + '</td><td></td></tr>');
-  document.getElementById('summary').textContent = pass + ' / ' + (TESTS.length + 1) + ' 件 OK';
-}
+      .user-mention[href$="/HAKUKINGDOM"]:before,
+      .user-mention[href$="/HAKUKINGDOM"]:after {
+        content: '';
+        display: inline-block;
+        width: 2px;
+      }
+    </style>
 
-document.getElementById('tbody').addEventListener('click', ev => {
-  const b = ev.target.closest('button[data-i]'); if (!b) return;
-  const t = TESTS[+b.dataset.i];
-  document.getElementById('y').value = t[1]; document.getElementById('m').value = t[2];
-  document.getElementById('d').value = t[3]; document.getElementById('py').value = t[4];
-  show(); window.scrollTo({top: 0, behavior: 'smooth'});
-});
 
-document.getElementById('py').value = new Date().getFullYear();
-document.getElementById('go').addEventListener('click', show);
-document.getElementById('runTests').addEventListener('click', runTests);
-runTests();
-</script>
-</body>
+    </div>
+    <div id="js-global-screen-reader-notice" class="sr-only mt-n1" aria-live="polite" aria-atomic="true" ></div>
+    <div id="js-global-screen-reader-notice-assertive" class="sr-only mt-n1" aria-live="assertive" aria-atomic="true"></div>
+  </body>
 </html>
+
